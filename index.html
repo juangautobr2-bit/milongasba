@@ -2289,6 +2289,7 @@
                     <div class="card-footer">
                         <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${m.owner}</span>
                         <div class="action-btns">
+                            <button class="btn-action-sm" onclick="copyMilonga('${m.id}')" title="Copiar milonga"><i class="fa-solid fa-copy"></i></button>
                             <button class="btn-action-sm" onclick="editMilonga('${m.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
                             <button class="btn-action-sm" onclick="deleteMilonga('${m.id}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                         </div>
@@ -2303,22 +2304,29 @@
             const milongaId = id || 'm_' + Date.now();
             const existing = id ? milongas.find(x => x.id === id) : null;
             const flyerBase64 = document.getElementById('mFlyerBase64').value;
+            const tipoSeleccionado = document.getElementById('mTipoPrecio').value;
+            const precioIngresado = document.getElementById('mPrecio').value.trim();
+
+            const precioFinal = tipoSeleccionado === 'A la gorra'
+                ? 'A la gorra'
+                : (precioIngresado || (existing ? existing.precio : ''));
 
             const data = {
+                ...(existing || {}),
                 id: milongaId,
-                nombre: document.getElementById('mNombre').value,
-                salon: document.getElementById('mSalon').value,
-                dia: document.getElementById('mDia').value,
-                organizador: document.getElementById('mOrganizador').value,
-                clase: document.getElementById('mClase').value,
-                milonga: document.getElementById('mMilonga').value,
-                artista: document.getElementById('mArtista').value,
-                tipo: document.getElementById('mTipoPrecio').value,
-                precio: document.getElementById('mTipoPrecio').value === 'A la gorra' ? 'A la gorra' : document.getElementById('mPrecio').value,
-                direccion: document.getElementById('mDireccion').value,
-                map_link: document.getElementById('mMapLink').value,
-                flyer_url: flyerBase64 || (existing ? existing.flyer_url : ''),
-                owner: existing ? existing.owner : currentUser.username
+                nombre: document.getElementById('mNombre').value.trim() || (existing ? existing.nombre : ''),
+                salon: document.getElementById('mSalon').value.trim() || (existing ? existing.salon : ''),
+                dia: document.getElementById('mDia').value || (existing ? existing.dia : 'Viernes'),
+                organizador: document.getElementById('mOrganizador').value.trim() || (existing ? existing.organizador : ''),
+                clase: document.getElementById('mClase').value.trim() || (existing ? (existing.clase || '') : ''),
+                milonga: document.getElementById('mMilonga').value.trim() || (existing ? existing.milonga : ''),
+                artista: document.getElementById('mArtista').value.trim() || (existing ? (existing.artista || '') : ''),
+                tipo: tipoSeleccionado || (existing ? existing.tipo : 'Con entrada'),
+                precio: precioFinal,
+                direccion: document.getElementById('mDireccion').value.trim() || (existing ? existing.direccion : ''),
+                map_link: document.getElementById('mMapLink').value.trim() || (existing ? (existing.map_link || existing.mapLink || '') : ''),
+                flyer_url: flyerBase64 || (existing ? (existing.flyer_url || existing.flyerUrl || '') : ''),
+                owner: existing ? existing.owner : (currentUser ? currentUser.username : 'admin')
             };
 
             const { error } = await window.supabaseClient.from('milongas').upsert(data);
@@ -2336,22 +2344,23 @@
             if (!m) return;
 
             document.getElementById('editMilongaId').value = m.id;
-            document.getElementById('mNombre').value = m.nombre;
-            document.getElementById('mSalon').value = m.salon;
-            document.getElementById('mDia').value = m.dia;
-            document.getElementById('mOrganizador').value = m.organizador;
-            document.getElementById('mClase').value = m.clase;
-            document.getElementById('mMilonga').value = m.milonga;
+            document.getElementById('mNombre').value = m.nombre || '';
+            document.getElementById('mSalon').value = m.salon || '';
+            document.getElementById('mDia').value = m.dia || 'Viernes';
+            document.getElementById('mOrganizador').value = m.organizador || '';
+            document.getElementById('mClase').value = m.clase || '';
+            document.getElementById('mMilonga').value = m.milonga || '';
             document.getElementById('mArtista').value = m.artista || '';
-            document.getElementById('mTipoPrecio').value = m.tipo;
-            document.getElementById('mPrecio').value = m.precio;
-            document.getElementById('mDireccion').value = m.direccion;
-            document.getElementById('mMapLink').value = m.map_link || m.mapLink;
+            document.getElementById('mTipoPrecio').value = m.tipo || 'Con entrada';
+            document.getElementById('mPrecio').value = m.precio || '';
+            document.getElementById('mDireccion').value = m.direccion || '';
+            document.getElementById('mMapLink').value = m.map_link || m.mapLink || '';
 
             const preview = document.getElementById('flyerPreview');
-            if (m.flyer_url) {
-                document.getElementById('mFlyerBase64').value = m.flyer_url;
-                preview.src = m.flyer_url;
+            const flyerVal = m.flyer_url || m.flyerUrl || '';
+            if (flyerVal) {
+                document.getElementById('mFlyerBase64').value = flyerVal;
+                preview.src = flyerVal;
                 preview.style.display = 'block';
             } else {
                 document.getElementById('mFlyerBase64').value = '';
@@ -2362,6 +2371,40 @@
             document.getElementById('formTitle').innerText = 'Editar Milonga';
             switchAdminTab('new');
         }
+
+        function copyMilonga(id) {
+            const m = milongas.find(x => x.id === id);
+            if (!m) return;
+
+            document.getElementById('editMilongaId').value = '';
+            document.getElementById('mNombre').value = `${m.nombre} (Copia)`;
+            document.getElementById('mSalon').value = m.salon || '';
+            document.getElementById('mDia').value = m.dia || 'Viernes';
+            document.getElementById('mOrganizador').value = m.organizador || '';
+            document.getElementById('mClase').value = m.clase || '';
+            document.getElementById('mMilonga').value = m.milonga || '';
+            document.getElementById('mArtista').value = m.artista || '';
+            document.getElementById('mTipoPrecio').value = m.tipo || 'Con entrada';
+            document.getElementById('mPrecio').value = m.precio || '';
+            document.getElementById('mDireccion').value = m.direccion || '';
+            document.getElementById('mMapLink').value = m.map_link || m.mapLink || '';
+
+            const preview = document.getElementById('flyerPreview');
+            const flyerVal = m.flyer_url || m.flyerUrl || '';
+            if (flyerVal) {
+                document.getElementById('mFlyerBase64').value = flyerVal;
+                preview.src = flyerVal;
+                preview.style.display = 'block';
+            } else {
+                document.getElementById('mFlyerBase64').value = '';
+                preview.style.display = 'none';
+            }
+
+            togglePrecioInput();
+            document.getElementById('formTitle').innerText = 'Copiar Milonga (Nuevo Evento)';
+            switchAdminTab('new');
+        }
+
 
         async function deleteMilonga(id) {
             if (confirm('¿Estás seguro de eliminar esta milonga?')) {
