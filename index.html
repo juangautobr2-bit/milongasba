@@ -1620,30 +1620,26 @@
                 return;
             }
 
-            listEl.innerHTML = milongueros.map(person => {
-                const cleanPhone = (person.whatsapp || '').replace(/\D/g, '');
-                const cleanIg = (person.ig || '').replace(/^@/, '');
-                return `
-                    <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.75rem 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                        <div>
-                            <div style="font-weight: 700; font-size: 0.88rem;">${person.nombre} ${person.apellido}</div>
-                            <div style="font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 0.85rem; flex-wrap: wrap; margin-top: 0.2rem;">
-                                <span><i class="fa-brands fa-whatsapp" style="color: var(--whatsapp);"></i> ${person.whatsapp}</span>
-                                <span><i class="fa-brands fa-instagram" style="color: var(--accent);"></i> ${person.ig}</span>
-                            </div>
-                        </div>
-                        <div style="display: flex; gap: 0.4rem;">
-                            ${cleanPhone ? `<a href="https://wa.me/${cleanPhone}" target="_blank" class="btn-action-sm" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
-                            ${cleanIg ? `<a href="https://instagram.com/${cleanIg}" target="_blank" class="btn-action-sm" title="Instagram"><i class="fa-brands fa-instagram"></i></a>` : ''}
+            listEl.innerHTML = milongueros.map(person => `
+                <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.75rem 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.88rem;">${person.nombre} ${person.apellido}</div>
+                        <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.15rem;">
+                            <i class="fa-solid fa-shield-halved" style="color: var(--accent);"></i> WhatsApp e Instagram visibles solo para el administrador
                         </div>
                     </div>
-                `;
-            }).join('');
+                    <span class="badge-price">Registrado/a/e</span>
+                </div>
+            `).join('');
         }
 
         function renderAdminMilongueros() {
             const container = document.getElementById('adminMilonguerosList');
             if (!container) return;
+            if (!currentUser || currentUser.role !== 'admin') {
+                container.innerHTML = `<div class="empty-state"><p>Solo el administrador puede ver los datos de WhatsApp e Instagram de los registrados.</p></div>`;
+                return;
+            }
 
             if (milongueros.length === 0) {
                 container.innerHTML = `<div class="empty-state"><p>No hay usuarios/as/es milongueros/as/es registrados/as/es todavía.</p></div>`;
