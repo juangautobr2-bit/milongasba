@@ -724,3 +724,1882 @@
 
         .tab-btn {
             background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        .tab-btn.active {
+            background: var(--accent) !important;
+            color: #ffffff !important;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+        }
+
+        table.data-table th, table.data-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table.data-table th {
+            background: var(--pill-bg);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand" onclick="switchView('public'); return false;" title="INFO milonguera.ba">
+                <img src="logo_transparente.png" alt="INFO milonguera.ba" class="header-logo">
+            </a>
+            <div class="nav-actions">
+                <button class="btn-icon" id="themeToggle" onclick="toggleTheme()" title="Cambiar Tema">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="btn-primary" id="authBtn" onclick="openLoginModal()">
+                    <i class="fa-solid fa-user-lock"></i> <span id="authBtnText">Ingresar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <!-- VISTA PUBLICA -->
+        <div id="publicView">
+            <div class="date-banner">
+                <h2 id="currentBannerDate">CARTELERA DEL DÍA VIERNES — 2026</h2>
+                <p>Agenda semanal de milongas de Buenos Aires • Galería de Flyers • Tienda / Servicios • Pases • Comunidad Milonguera</p>
+            </div>
+
+            <!-- SELECTOR DE MODO DE VISUALIZACIÓN -->
+            <div class="view-switcher">
+                <button class="switch-btn active" id="btnModeList" onclick="setPublicDisplayMode('list')">
+                    <i class="fa-solid fa-list-ul"></i> Cartelera por Día
+                </button>
+                <button class="switch-btn" id="btnModeFlyers" onclick="setPublicDisplayMode('flyers')">
+                    <i class="fa-solid fa-images"></i> Galería de Flyers
+                </button>
+                <button class="switch-btn" id="btnModeStore" onclick="setPublicDisplayMode('store')">
+                    <i class="fa-solid fa-bag-shopping"></i> Servicios / Tienda
+                </button>
+                <button class="switch-btn" id="btnModePasses" onclick="setPublicDisplayMode('passes')">
+                    <i class="fa-solid fa-ticket"></i> Súper Entradas / Abonos
+                </button>
+                <button class="switch-btn" id="btnModeCommunity" onclick="setPublicDisplayMode('community')">
+                    <i class="fa-solid fa-users"></i> Usuarios/as/es Milongueros/as/es
+                </button>
+            </div>
+
+            <!-- MODO 1: CARTELERA POR DÍA -->
+            <div id="listModeContainer">
+                <div class="controls-section">
+                    <div class="days-pills" id="daysPillsContainer"></div>
+                    <div class="filter-pills">
+                        <button class="pill-filter active" onclick="setFilter('todos', event)">Todas</button>
+                        <button class="pill-filter" onclick="setFilter('A la gorra', event)">A la gorra</button>
+                        <button class="pill-filter" onclick="setFilter('Con entrada', event)">Con entrada</button>
+                        <button class="pill-filter" onclick="setFilter('orquesta', event)">Con Orquesta/Show</button>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar por milonga, salón, organizador, artista u orquesta..." oninput="renderMilongas()">
+                </div>
+
+                <div id="hiddenMilongasBar" style="display: none; justify-content: space-between; align-items: center; background: var(--pill-bg); border: 1px solid var(--border-color); padding: 0.65rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.8rem; gap: 0.75rem; flex-wrap: wrap;">
+                    <span id="hiddenMilongasCountText">Hay milongas ocultas en este día.</span>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="button" class="pill-filter" id="btnToggleShowHidden" onclick="toggleShowHiddenMilongas()">
+                            Mostrar ocultas
+                        </button>
+                        <button type="button" class="pill-filter" onclick="restoreAllHiddenMilongas()">
+                            Restaurar todas
+                        </button>
+                    </div>
+                </div>
+
+                <div class="milongas-grid" id="milongasGrid"></div>
+            </div>
+
+            <!-- MODO 2: GRID VISUAL DE FLYERS / FOTOS -->
+            <div id="flyersModeContainer" style="display: none;">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchFlyerInput" placeholder="Filtrar flyers por nombre de milonga, día o salón..." oninput="renderFlyersGrid()">
+                </div>
+                <div class="flyers-grid" id="flyersGrid"></div>
+            </div>
+
+            <!-- MODO 3: TIENDA / SERVICIOS (PRÓXIMAMENTE) -->
+            <div id="storeModeContainer" style="display: none;">
+                <div class="coming-soon-banner">
+                    <span class="coming-soon-badge"><i class="fa-solid fa-clock"></i> PRÓXIMAMENTE</span>
+                    <div>
+                        <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem;">Sección Servicios — Próximamente</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-main);">
+                            Si querés sumar tus servicios como clases, zapatos, indumentaria, etc., hacelo al número de WhatsApp <strong>+54-11-2408-2960</strong>.
+                        </p>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+                        <a href="https://wa.me/5491124082960?text=Hola!%20Quiero%20sumar%20mis%20servicios%20(clases,%20zapatos,%20indumentaria,%20etc.)%20a%20la%20secci%C3%B3n%20Servicios%20de%20la%20Cartelera%20Milonguera." target="_blank" class="btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> Sumar servicios por WhatsApp (+54-11-2408-2960)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="controls-section">
+                    <div class="filter-pills" id="storeCategoryPills">
+                        <button class="pill-store-filter active" onclick="setStoreFilter('Todos', event)">Todos</button>
+                        <button class="pill-store-filter" onclick="setStoreFilter('Clases', event)"><i class="fa-solid fa-graduation-cap"></i> Clases / Seminarios</button>
+                        <button class="pill-store-filter" onclick="setStoreFilter('Zapatos', event)"><i class="fa-solid fa-shoe-prints"></i> Zapatos</button>
+                        <button class="pill-store-filter" onclick="setStoreFilter('Indumentaria', event)"><i class="fa-solid fa-shirt"></i> Indumentaria</button>
+                        <button class="pill-store-filter" onclick="setStoreFilter('Otros', event)"><i class="fa-solid fa-tag"></i> Otros Servicios</button>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchStoreInput" placeholder="Buscar clases, zapatos, ropa de tango, accesorios o servicios..." oninput="renderStoreItems()">
+                </div>
+
+                <div class="store-grid" id="storeGrid"></div>
+            </div>
+
+            <!-- MODO 4: GENERADOR DE SÚPER ENTRADAS Y ABONOS MENSUALES -->
+            <div id="passesModeContainer" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                    <div class="milonga-card" style="justify-content: flex-start;">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent);"></i> Generador de Pases con Descuento</h3>
+                                <div class="card-salon">Ahorrá combinando milongas o sacando tu abono mensual</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+                            <button type="button" class="pill-store-filter active" id="btnPassCombo" onclick="switchPassType('combo')" style="flex: 1; text-align: center;">
+                                <i class="fa-solid fa-layer-group"></i> Súper Entrada Combinada
+                            </button>
+                            <button type="button" class="pill-store-filter" id="btnPassMonthly" onclick="switchPassType('monthly')" style="flex: 1; text-align: center;">
+                                <i class="fa-solid fa-calendar-check"></i> Abono Mensual
+                            </button>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-user"></i> Nombre y Apellido del Titular</label>
+                                <input type="text" id="passHolderName" class="form-control" placeholder="Ej: Carlos Gardel" oninput="updatePassSummary()">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-id-card"></i> DNI o Teléfono (para validar en puerta)</label>
+                                <input type="text" id="passHolderId" class="form-control" placeholder="Ej: 32.456.789" oninput="updatePassSummary()">
+                            </div>
+                        </div>
+
+                        <div id="passComboSection">
+                            <div style="background: var(--pill-bg); padding: 0.75rem; border-radius: 6px; font-size: 0.78rem; margin-bottom: 1rem; border-left: 3px solid var(--accent);">
+                                <strong>Descuentos progresivos automáticos:</strong><br>
+                                • 2 milongas: <strong>15% OFF</strong>  | 
+                                • 3 milongas: <strong>25% OFF</strong>  | 
+                                • 4+ milongas: <strong>35% OFF</strong>
+                            </div>
+
+                            <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--text-muted); margin-bottom:0.5rem;">
+                                Seleccioná las milongas que querés incluir en tu Súper Entrada:
+                            </label>
+                            <div id="comboMilongasList" style="max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.25rem;"></div>
+                        </div>
+
+                        <div id="passMonthlySection" style="display: none;">
+                            <label style="display:block; font-size:0.78rem; font-weight:600; color:var(--text-muted); margin-bottom:0.5rem;">
+                                Elegí tu plan mensual para milongas adheridas:
+                            </label>
+                            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+                                <label style="display:flex; align-items:center; justify-content:space-between; padding:0.85rem; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; background:var(--bg-main);">
+                                    <div style="display:flex; align-items:center; gap:0.65rem;">
+                                        <input type="radio" name="monthlyPlan" value="4" data-price="18000" data-name="Abono Mensual 4 Milongas" checked onchange="updatePassSummary()">
+                                        <div>
+                                            <div style="font-weight:700; font-size:0.88rem;">Pase Habitual (4 Entradas / mes)</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">Ideal para salir 1 vez por semana (25% ahorro)</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge-price">$18.000</span>
+                                </label>
+
+                                <label style="display:flex; align-items:center; justify-content:space-between; padding:0.85rem; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; background:var(--bg-main);">
+                                    <div style="display:flex; align-items:center; gap:0.65rem;">
+                                        <input type="radio" name="monthlyPlan" value="8" data-price="32000" data-name="Abono Mensual 8 Milongas" onchange="updatePassSummary()">
+                                        <div>
+                                            <div style="font-weight:700; font-size:0.88rem;">Pase Milonguero (8 Entradas / mes)</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">2 salidas semanales a elección (33% ahorro)</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge-price">$32.000</span>
+                                </label>
+
+                                <label style="display:flex; align-items:center; justify-content:space-between; padding:0.85rem; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; background:var(--bg-main);">
+                                    <div style="display:flex; align-items:center; gap:0.65rem;">
+                                        <input type="radio" name="monthlyPlan" value="12" data-price="42000" data-name="Abono Full 12 Milongas" onchange="updatePassSummary()">
+                                        <div>
+                                            <div style="font-weight:700; font-size:0.88rem;">Pase Full Tango (12 Entradas / mes)</div>
+                                            <div style="font-size:0.75rem; color:var(--text-muted);">Máximo descuento para bailarines intensivos (42% ahorro)</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge-price">$42.000</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="milonga-card" style="justify-content: space-between; border: 2px solid var(--accent);">
+                        <div>
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3><i class="fa-solid fa-qrcode" style="color: var(--accent);"></i> Tu Pase Digital Único</h3>
+                                    <div class="card-salon">Presentalo en puerta desde tu celular</div>
+                                </div>
+                                <span class="badge-price" id="passDiscountBadge">0% OFF</span>
+                            </div>
+
+                            <div id="digitalTicketBox" style="background: var(--pill-bg); border: 1px dashed var(--accent); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                                    <span style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--accent);" id="ticketTypeLabel">SÚPER ENTRADA COMBINADA</span>
+                                    <span style="font-size:0.72rem; font-family:monospace; background:var(--bg-card); padding:0.2rem 0.5rem; border-radius:4px; border:1px solid var(--border-color);" id="ticketCodeLabel">CODE: #TANGO-2026</span>
+                                </div>
+
+                                <div style="font-size:1rem; font-weight:700; margin-bottom:0.2rem;" id="ticketHolderDisplay">Titular: Sin especificar</div>
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem;" id="ticketIdDisplay">Documento / ID: —</div>
+
+                                <div id="ticketItemsSummary" style="font-size:0.8rem; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color); padding:0.65rem 0; margin-bottom:0.75rem;">
+                                    Seleccioná al menos 1 milonga para calcular tu pase.
+                                </div>
+
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <div>
+                                        <div style="font-size:0.75rem; color:var(--text-muted); text-decoration:line-through;" id="ticketSubtotalDisplay">Valor regular: $0</div>
+                                        <div style="font-size:1.15rem; font-weight:700; color:var(--accent);" id="ticketTotalDisplay">Total Súper Pase: $0</div>
+                                    </div>
+                                    <img id="ticketQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=TANGO-CABA-2026" alt="QR Pase" style="width:78px; height:78px; border-radius:6px; border:1px solid var(--border-color); background:#fff; padding:4px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                            <button type="button" class="btn-primary" style="justify-content:center; padding:0.75rem;" onclick="generateAndSavePass()">
+                                <i class="fa-solid fa-ticket"></i> Generar Súper Entrada Oficial
+                            </button>
+                            <a id="btnSendPassWhatsapp" href="#" target="_blank" class="btn-whatsapp" style="justify-content:center; padding:0.7rem; font-size:0.85rem;">
+                                <i class="fa-brands fa-whatsapp"></i> Activar / Enviar Pase por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODO 5: USUARIOS/AS/ES MILONGUEROS/AS/ES -->
+            <div id="communityModeContainer" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                    <div class="milonga-card" style="justify-content: flex-start;">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h3><i class="fa-solid fa-user-plus" style="color: var(--accent);"></i> Registro de Usuarios/as/es Milongueros/as/es</h3>
+                                <div class="card-salon">Sumate a la comunidad milonguera de CABA</div>
+                            </div>
+                        </div>
+
+                        <form id="milongueroForm" onsubmit="registerMilonguero(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-user"></i> Nombre</label>
+                                    <input type="text" id="mNombreUsuario" class="form-control" required placeholder="Ej: Lucía">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fa-solid fa-user"></i> Apellido</label>
+                                    <input type="text" id="mApellidoUsuario" class="form-control" required placeholder="Ej: Fernández">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fa-brands fa-whatsapp"></i> WhatsApp</label>
+                                    <input type="text" id="mWhatsappUsuario" class="form-control" required placeholder="Ej: +54 11 5555-1234">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fa-brands fa-instagram"></i> Instagram (IG)</label>
+                                    <input type="text" id="mIgUsuario" class="form-control" required placeholder="Ej: @lucia.tango">
+                                </div>
+                            </div>
+
+                            <div class="modal-footer" style="margin-top: 0.75rem; padding-top: 0.75rem;">
+                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                                    <i class="fa-solid fa-check"></i> Registrarme en la Comunidad
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="milonga-card" style="justify-content: flex-start;">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h3><i class="fa-solid fa-address-book" style="color: var(--accent);"></i> Milongueros/as/es Registrados/as/es</h3>
+                                <div class="card-salon" id="milonguerosCountBadge">0 personas registradas</div>
+                            </div>
+                        </div>
+
+                        <div id="milonguerosPublicList" style="display: flex; flex-direction: column; gap: 0.65rem; max-height: 360px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA PANEL ADMIN / ORGANIZADOR -->
+        <div id="dashboardView" style="display: none;">
+            <div class="admin-nav">
+                <button class="tab-btn active" id="tabMilongas" onclick="switchAdminTab('milongas')">Mis Milongas</button>
+                <button class="tab-btn" id="tabNew" onclick="switchAdminTab('new')">+ Cargar Milonga</button>
+                <button class="tab-btn" id="tabStore" onclick="switchAdminTab('store')">Servicios / Tienda</button>
+                <button class="tab-btn" id="tabNewStore" onclick="switchAdminTab('newStore')">+ Publicar Servicio/Artículo</button>
+                <button class="tab-btn" id="tabMilongueros" onclick="switchAdminTab('milongueros')">Registrados Milongueros/as/es</button>
+                <button class="tab-btn" id="tabUsers" onclick="switchAdminTab('users')" style="display:none;">Usuarios</button>
+                <button class="tab-btn" onclick="logout()" style="margin-left: auto; color: var(--accent);">Cerrar Sesión</button>
+            </div>
+
+            <div id="sectionMilongas">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 id="dashboardTitle" style="font-size: 1rem; font-weight: 700;">Gestión de Eventos</h3>
+                    <button class="btn-primary" onclick="switchAdminTab('new')"><i class="fa-solid fa-plus"></i> Nueva Milonga</button>
+                </div>
+                <div class="milongas-grid" id="adminMilongasGrid"></div>
+            </div>
+
+            <div id="sectionNew" style="display: none;">
+                <div class="modal-card" style="max-width: 100%; box-shadow: none; border: 1px solid var(--border-color);">
+                    <h3 id="formTitle" style="margin-bottom: 1.25rem; font-size: 1rem; font-weight: 700;">Cargar Nueva Milonga</h3>
+                    <form id="milongaForm" onsubmit="saveMilonga(event)">
+                        <input type="hidden" id="editMilongaId">
+                        <input type="hidden" id="mFlyerBase64">
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-image"></i> Foto o Flyer de la Milonga (Se mostrará en la Galería Visual)</label>
+                            <div class="file-upload-box">
+                                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.4rem;"></i>
+                                <p style="font-size: 0.8rem; font-weight: 600;">Haz clic o arrastra aquí la imagen del flyer (JPG, PNG, WEBP)</p>
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">Se optimizará automáticamente para carga rápida</span>
+                                <input type="file" id="mFlyerInput" accept="image/*" onchange="handleImageUpload(event, 'mFlyerBase64', 'flyerPreview')">
+                                <img id="flyerPreview" class="preview-flyer" alt="Vista previa del flyer">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-compact-disc"></i> Nombre de la Milonga</label>
+                                <input type="text" id="mNombre" class="form-control" required placeholder="Ej: Milonga Malena">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-building"></i> Lugar o Salón</label>
+                                <input type="text" id="mSalon" class="form-control" required placeholder="Ej: Salón Marabú">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-calendar-day"></i> Día de la Semana</label>
+                                <select id="mDia" class="form-control" required>
+                                    <option value="Lunes">Lunes</option>
+                                    <option value="Martes">Martes</option>
+                                    <option value="Miércoles">Miércoles</option>
+                                    <option value="Jueves">Jueves</option>
+                                    <option value="Viernes">Viernes</option>
+                                    <option value="Sábado">Sábado</option>
+                                    <option value="Domingo">Domingo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-users"></i> Organizador(es)</label>
+                                <input type="text" id="mOrganizador" class="form-control" required placeholder="Ej: Juan Pérez y María Gómez">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-graduation-cap"></i> Horario de Clase</label>
+                                <input type="text" id="mClase" class="form-control" placeholder="Ej: 20:30 a 22:00 hs">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-music"></i> Horario de Milonga Social</label>
+                                <input type="text" id="mMilonga" class="form-control" required placeholder="Ej: 22:00 a 03:00 hs">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-drum"></i> Orquesta o Artista en Vivo</label>
+                                <input type="text" id="mArtista" class="form-control" placeholder="Ej: Orquesta Típica Sans Souci / DJ Marcelo">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-ticket"></i> Modalidad de Ingreso</label>
+                                <select id="mTipoPrecio" class="form-control" onchange="togglePrecioInput()" required>
+                                    <option value="A la gorra">A la gorra</option>
+                                    <option value="Con entrada">Con entrada</option>
+                                    <option value="Entrada Libre y Gratuita">Entrada Libre y Gratuita</option>
+                                    <option value="Con Entrada Sugerida">Con Entrada Sugerida</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="grupoPrecio">
+                            <label><i class="fa-solid fa-dollar-sign"></i> Monto / Precio de la Entrada</label>
+                            <input type="text" id="mPrecio" class="form-control" placeholder="Ej: $6.000 / $8.000 con consumición">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-location-dot"></i> Dirección en CABA</label>
+                                <input type="text" id="mDireccion" class="form-control" required placeholder="Ej: Maipú 365, CABA">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-map-location-dot"></i> Link de Google Maps</label>
+                                <input type="url" id="mMapLink" class="form-control" required placeholder="Ej: https://maps.app.goo.gl/...">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary" onclick="switchAdminTab('milongas')">Cancelar</button>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar Milonga</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="sectionStore" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1rem; font-weight: 700;">Servicios y Artículos Publicados</h3>
+                    <button class="btn-primary" onclick="switchAdminTab('newStore')"><i class="fa-solid fa-plus"></i> Publicar Servicio / Artículo</button>
+                </div>
+                <div class="store-grid" id="adminStoreGrid"></div>
+            </div>
+
+            <div id="sectionNewStore" style="display: none;">
+                <div class="modal-card" style="max-width: 100%; box-shadow: none; border: 1px solid var(--border-color);">
+                    <h3 id="storeFormTitle" style="margin-bottom: 1.25rem; font-size: 1rem; font-weight: 700;">Publicar Producto o Servicio</h3>
+                    <form id="storeForm" onsubmit="saveStoreItem(event)">
+                        <input type="hidden" id="editStoreId">
+                        <input type="hidden" id="sImageBase64">
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-camera"></i> Foto del Producto o Servicio</label>
+                            <div class="file-upload-box">
+                                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.4rem;"></i>
+                                <p style="font-size: 0.8rem; font-weight: 600;">Sube una imagen clara (JPG, PNG, WEBP)</p>
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">Se ajustará automáticamente para verse nítida</span>
+                                <input type="file" id="sImageInput" accept="image/*" onchange="handleImageUpload(event, 'sImageBase64', 'storeImagePreview')">
+                                <img id="storeImagePreview" class="preview-flyer" alt="Vista previa del producto">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-tag"></i> Título del Producto o Servicio</label>
+                                <input type="text" id="sTitulo" class="form-control" required placeholder="Ej: Zapatos de Tango Cuero Negro / Clases Particulares">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-layer-group"></i> Categoría</label>
+                                <select id="sCategoria" class="form-control" required>
+                                    <option value="Clases">Clases / Seminarios</option>
+                                    <option value="Zapatos">Zapatos</option>
+                                    <option value="Indumentaria">Indumentaria</option>
+                                    <option value="Otros">Otros Servicios / Accesorios</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-dollar-sign"></i> Precio / Valor</label>
+                                <input type="text" id="sPrecio" class="form-control" required placeholder="Ej: $85.000 / Consultar por clase">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-brands fa-whatsapp"></i> WhatsApp de Contacto (con código país, ej: 5491124082960)</label>
+                                <input type="text" id="sWhatsapp" class="form-control" required placeholder="Ej: 5491124082960">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-user-tie"></i> Vendedor / Marca / Profesor</label>
+                                <input type="text" id="sVendedor" class="form-control" required placeholder="Ej: Calzados Milonga / Prof. Laura Díaz">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-location-dot"></i> Zona / Barrio (Opcional)</label>
+                                <input type="text" id="sZona" class="form-control" placeholder="Ej: Palermo, CABA / Envíos a todo el país">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-align-left"></i> Descripción Detallada (Talles, horarios, modalidades, etc.)</label>
+                            <textarea id="sDescripcion" class="form-control" rows="3" required placeholder="Describe los detalles del producto, talles disponibles, días de clase o condiciones..."></textarea>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary" onclick="switchAdminTab('store')">Cancelar</button>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Publicar en Tienda</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="sectionMilongueros" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1rem; font-weight: 700;">Usuarios/as/es Milongueros/as/es Registrados/as/es</h3>
+                    <button type="button" class="btn-secondary" onclick="exportMilonguerosCSV()"><i class="fa-solid fa-download"></i> Exportar CSV</button>
+                </div>
+                <div id="adminMilonguerosList"></div>
+            </div>
+
+            <div id="sectionUsers" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="font-size: 1rem; font-weight: 700;">Gestión de Organizadores</h3>
+                    <button class="btn-primary" onclick="openUserModal()"><i class="fa-solid fa-user-plus"></i> Nuevo Usuario</button>
+                </div>
+                <div id="usersListContainer" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DETALLE DE FLYER / PRODUCTO AMPLIADO -->
+    <div class="modal-overlay" id="flyerDetailModal">
+        <div class="modal-card" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="modalFlyerTitle">Detalle</h3>
+                <button class="btn-action-sm" onclick="closeFlyerModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="modalFlyerBody"></div>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN UNIFICADO -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-lock"></i> Acceso al Sistema</h3>
+                <button class="btn-action-sm" onclick="closeLoginModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user"></i> Usuario</label>
+                    <input type="text" id="loginUser" class="form-control" required placeholder="Ingrese su usuario">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-key"></i> Contraseña</label>
+                    <input type="password" id="loginPass" class="form-control" required placeholder="Ingrese su contraseña">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeLoginModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Ingresar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL NUEVO/EDITAR USUARIO -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Crear Organizador / Usuario</h3>
+                <button class="btn-action-sm" onclick="closeUserModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveUser(event)">
+                <div class="form-group">
+                    <label>Nombre de Usuario</label>
+                    <input type="text" id="uUsername" class="form-control" required placeholder="Ej: marilu_tango">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="text" id="uPassword" class="form-control" required placeholder="Ej: clave123">
+                </div>
+                <div class="form-group">
+                    <label>Rol en el Sistema</label>
+                    <select id="uRole" class="form-control">
+                        <option value="organizer">Organizador / Vendedor</option>
+                        <option value="admin">Administrador General</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeUserModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Cartelera Semanal de Milongas CABA, Servicios, Pases y Comunidad • Base de Datos Supabase Cloud</p>
+    </footer>
+
+    <!-- Supabase SDK e Inicialización -->
+    <script type="module">
+        const SUPABASE_URL = "https://ccamfdmhzlbekzuzunpn.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_i7y7fxAdSLk9SVGvwR61WA_sC9GSkXp";
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        window.supabaseClient = supabase;
+
+        window.milongas = [];
+        window.storeItems = JSON.parse(localStorage.getItem('tango_store_items')) || [];
+        window.milongueros = JSON.parse(localStorage.getItem('tango_milongueros_users')) || [];
+        window.users = [
+            { username: 'admin', pass: 'admin2026', role: 'admin' },
+            { username: 'malena', pass: 'tango2026', role: 'organizer' }
+        ];
+        window.currentUser = JSON.parse(localStorage.getItem('tango_current_user')) || null;
+        window.daysList = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+        
+        const todayIndex = new Date().getDay();
+        window.activeDay = window.daysList[todayIndex] || 'Viernes';
+        window.orderedDaysList = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+        window.activeFilter = 'todos';
+        window.activeStoreFilter = 'Todos';
+
+        async function initSupabaseData() {
+            try {
+                const { data: milongasData, error: mError } = await supabase.from('milongas').select('*');
+                if (mError) {
+                    console.warn("Aviso al cargar milongas:", mError.message);
+                } else if (milongasData && milongasData.length > 0) {
+                    window.milongas = milongasData;
+                }
+
+                const { data: storeData, error: sError } = await supabase.from('ventas').select('*');
+                if (!sError && storeData) {
+                    window.storeItems = storeData;
+                    localStorage.setItem('tango_store_items', JSON.stringify(storeData));
+                } else if (sError) {
+                    console.warn("Tabla 'ventas' en Supabase aún no creada o vacía, usando almacenamiento local:", sError.message);
+                }
+
+                const { data: milonguerosData, error: mlError } = await supabase.from('milongueros').select('*');
+                if (!mlError && milonguerosData && milonguerosData.length > 0) {
+                    window.milongueros = milonguerosData;
+                    localStorage.setItem('tango_milongueros_users', JSON.stringify(milonguerosData));
+                }
+
+                const { data: usersData, error: uError } = await supabase.from('users').select('*');
+                if (uError) {
+                    console.warn("Aviso al cargar usuarios (usando respaldo local):", uError.message);
+                } else if (usersData && usersData.length > 0) {
+                    window.users = usersData;
+                }
+            } catch (e) {
+                console.error("Error general de conexión con Supabase:", e.message);
+            }
+
+            const savedTheme = localStorage.getItem('tango_theme') || 'light';
+            document.documentElement.className = savedTheme;
+            updateThemeIcon(savedTheme);
+
+            const banner = document.getElementById('currentBannerDate');
+            if(banner) banner.innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
+
+            renderDaysPills();
+            renderMilongas();
+            renderFlyersGrid();
+            renderStoreItems();
+            renderComboMilongasList();
+            updatePassSummary();
+            renderMilonguerosPublicList();
+            updateAuthUI();
+        }
+
+        window.initSupabaseData = initSupabaseData;
+        window.onload = initSupabaseData;
+    </script>
+
+    <script>
+        /* ==========================================
+           OCULTAR MILONGAS QUE YA PASARON
+           ========================================== */
+        let hiddenMilongaIds = JSON.parse(localStorage.getItem('tango_hidden_milongas')) || [];
+        let showHiddenMilongas = false;
+
+        function hidePassedMilonga(id) {
+            if (!hiddenMilongaIds.includes(id)) {
+                hiddenMilongaIds.push(id);
+                localStorage.setItem('tango_hidden_milongas', JSON.stringify(hiddenMilongaIds));
+            }
+            renderMilongas();
+        }
+
+        function toggleShowHiddenMilongas() {
+            showHiddenMilongas = !showHiddenMilongas;
+            const btn = document.getElementById('btnToggleShowHidden');
+            if (btn) btn.innerText = showHiddenMilongas ? 'Ocultar marcadas' : 'Mostrar ocultas';
+            renderMilongas();
+        }
+
+        function restoreAllHiddenMilongas() {
+            hiddenMilongaIds = [];
+            showHiddenMilongas = false;
+            localStorage.setItem('tango_hidden_milongas', JSON.stringify(hiddenMilongaIds));
+            renderMilongas();
+        }
+
+        /* ==========================================
+           NAVEGACIÓN PÚBLICA
+           ========================================== */
+        function setPublicDisplayMode(mode) {
+            const listDiv = document.getElementById('listModeContainer');
+            const flyersDiv = document.getElementById('flyersModeContainer');
+            const storeDiv = document.getElementById('storeModeContainer');
+            const passesDiv = document.getElementById('passesModeContainer');
+            const communityDiv = document.getElementById('communityModeContainer');
+
+            const btnList = document.getElementById('btnModeList');
+            const btnFlyers = document.getElementById('btnModeFlyers');
+            const btnStore = document.getElementById('btnModeStore');
+            const btnPasses = document.getElementById('btnModePasses');
+            const btnCommunity = document.getElementById('btnModeCommunity');
+
+            listDiv.style.display = 'none';
+            flyersDiv.style.display = 'none';
+            storeDiv.style.display = 'none';
+            if (passesDiv) passesDiv.style.display = 'none';
+            if (communityDiv) communityDiv.style.display = 'none';
+
+            btnList.classList.remove('active');
+            btnFlyers.classList.remove('active');
+            btnStore.classList.remove('active');
+            if (btnPasses) btnPasses.classList.remove('active');
+            if (btnCommunity) btnCommunity.classList.remove('active');
+
+            if (mode === 'list') {
+                listDiv.style.display = 'block';
+                btnList.classList.add('active');
+                renderMilongas();
+            } else if (mode === 'flyers') {
+                flyersDiv.style.display = 'block';
+                btnFlyers.classList.add('active');
+                renderFlyersGrid();
+            } else if (mode === 'store') {
+                storeDiv.style.display = 'block';
+                btnStore.classList.add('active');
+                renderStoreItems();
+            } else if (mode === 'passes') {
+                passesDiv.style.display = 'block';
+                btnPasses.classList.add('active');
+                renderComboMilongasList();
+                updatePassSummary();
+            } else if (mode === 'community') {
+                communityDiv.style.display = 'block';
+                btnCommunity.classList.add('active');
+                renderMilonguerosPublicList();
+            }
+        }
+
+        function handleImageUpload(event, hiddenInputId, previewImgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 700;
+                    const scale = Math.min(1, MAX_WIDTH / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.8);
+
+                    document.getElementById(hiddenInputId).value = compressedBase64;
+                    const preview = document.getElementById(previewImgId);
+                    preview.src = compressedBase64;
+                    preview.style.display = 'block';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ==========================================
+           USUARIOS/AS/ES MILONGUEROS/AS/ES
+           ========================================== */
+        async function registerMilonguero(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('mNombreUsuario').value.trim();
+            const apellido = document.getElementById('mApellidoUsuario').value.trim();
+            const whatsapp = document.getElementById('mWhatsappUsuario').value.trim();
+            let ig = document.getElementById('mIgUsuario').value.trim();
+
+            if (!nombre || !apellido || !whatsapp || !ig) {
+                alert('Por favor completá nombre, apellido, WhatsApp e Instagram.');
+                return;
+            }
+
+            if (!ig.startsWith('@')) {
+                ig = '@' + ig;
+            }
+
+            const newEntry = {
+                id: 'ml_' + Date.now(),
+                nombre,
+                apellido,
+                whatsapp,
+                ig,
+                fecha_registro: new Date().toLocaleDateString('es-AR')
+            };
+
+            if (window.supabaseClient) {
+                const { error } = await window.supabaseClient.from('milongueros').insert(newEntry);
+                if (error) {
+                    console.warn("Guardando registro de milonguero localmente:", error.message);
+                }
+            }
+
+            milongueros.unshift(newEntry);
+            localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
+
+            document.getElementById('milongueroForm').reset();
+            renderMilonguerosPublicList();
+            alert(`¡Listo, ${nombre}! Quedaste registrado/a/e en la comunidad milonguera.`);
+        }
+
+        function renderMilonguerosPublicList() {
+            const listEl = document.getElementById('milonguerosPublicList');
+            const countEl = document.getElementById('milonguerosCountBadge');
+            if (!listEl) return;
+
+            if (countEl) {
+                countEl.innerText = `${milongueros.length} persona(s) registrada(s)`;
+            }
+
+            if (milongueros.length === 0) {
+                listEl.innerHTML = `<div class="empty-state" style="padding: 1.5rem;"><p>Aún no hay registros. ¡Sé el/la/le primero/a/e en sumarte!</p></div>`;
+                return;
+            }
+
+            listEl.innerHTML = milongueros.map(person => `
+                <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.75rem 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <div style="font-weight: 700; font-size: 0.88rem;">${person.nombre} ${person.apellido}</div>
+                    <span class="badge-price">Registrado/a/e</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminMilongueros() {
+            const container = document.getElementById('adminMilonguerosList');
+            if (!container) return;
+            if (!currentUser || currentUser.role !== 'admin') {
+                container.innerHTML = `<div class="empty-state"><p>Solo el administrador puede ver los datos de WhatsApp e Instagram de los registrados.</p></div>`;
+                return;
+            }
+
+            if (milongueros.length === 0) {
+                container.innerHTML = `<div class="empty-state"><p>No hay usuarios/as/es milongueros/as/es registrados/as/es todavía.</p></div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>WhatsApp</th>
+                                <th>Instagram</th>
+                                <th>Fecha</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${milongueros.map(p => `
+                                <tr>
+                                    <td>${p.nombre}</td>
+                                    <td>${p.apellido}</td>
+                                    <td>${p.whatsapp}</td>
+                                    <td>${p.ig}</td>
+                                    <td>${p.fecha_registro || '—'}</td>
+                                    <td>
+                                        <button class="btn-action-sm" onclick="deleteMilonguero('${p.id}')" title="Eliminar registro"><i class="fa-solid fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function deleteMilonguero(id) {
+            if (!confirm('¿Eliminar este registro de usuario/a/e milonguero/a/e?')) return;
+            if (window.supabaseClient) {
+                await window.supabaseClient.from('milongueros').delete().eq('id', id);
+            }
+            milongueros = milongueros.filter(m => m.id !== id);
+            localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
+            renderAdminMilongueros();
+            renderMilonguerosPublicList();
+        }
+
+        function exportMilonguerosCSV() {
+            if (milongueros.length === 0) {
+                alert('No hay registros para exportar.');
+                return;
+            }
+            const headers = ['Nombre', 'Apellido', 'WhatsApp', 'Instagram', 'Fecha'];
+            const rows = milongueros.map(m => [m.nombre, m.apellido, m.whatsapp, m.ig, m.fecha_registro || '']);
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows].map(e => e.join(',')).join('\n');
+            const link = document.createElement('a');
+            link.setAttribute('href', encodeURI(csvContent));
+            link.setAttribute('download', 'milongueros_registrados.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /* ==========================================
+           GENERADOR DE SÚPER ENTRADAS Y ABONOS
+           ========================================== */
+        let currentPassMode = 'combo';
+        let generatedTicketCode = 'TANGO-' + Math.floor(1000 + Math.random() * 9000);
+
+        function switchPassType(type) {
+            currentPassMode = type;
+            document.getElementById('btnPassCombo').classList.toggle('active', type === 'combo');
+            document.getElementById('btnPassMonthly').classList.toggle('active', type === 'monthly');
+            document.getElementById('passComboSection').style.display = type === 'combo' ? 'block' : 'none';
+            document.getElementById('passMonthlySection').style.display = type === 'monthly' ? 'block' : 'none';
+            updatePassSummary();
+        }
+
+        function extractNumericPrice(m) {
+            if (!m || m.tipo === 'A la gorra' || m.tipo === 'Entrada Libre y Gratuita') return 0;
+            const digits = (m.precio || '').replace(/\./g, '').match(/\d+/);
+            return digits ? parseInt(digits[0], 10) : 5000;
+        }
+
+        function renderComboMilongasList() {
+            const container = document.getElementById('comboMilongasList');
+            if (!container) return;
+
+            const paidMilongas = milongas.filter(m => m.tipo !== 'Entrada Libre y Gratuita');
+            if (paidMilongas.length === 0) {
+                container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">No hay milongas cargadas en la cartelera todavía.</div>`;
+                return;
+            }
+
+            container.innerHTML = paidMilongas.map(m => {
+                const numPrice = extractNumericPrice(m);
+                const priceLabel = numPrice > 0 ? `$${numPrice.toLocaleString('es-AR')}` : m.tipo;
+                return `
+                    <label style="display:flex; align-items:center; justify-content:space-between; padding:0.65rem 0.8rem; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; background:var(--bg-main);">
+                        <div style="display:flex; align-items:center; gap:0.6rem;">
+                            <input type="checkbox" class="combo-milonga-chk" value="${m.id}" data-price="${numPrice}" data-title="${m.nombre} (${m.dia})" onchange="updatePassSummary()">
+                            <div>
+                                <div style="font-weight:600; font-size:0.83rem;">${m.nombre}</div>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">${m.dia} • ${m.salon}</div>
+                            </div>
+                        </div>
+                        <span class="badge-price">${priceLabel}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function updatePassSummary() {
+            const holderName = document.getElementById('passHolderName')?.value.trim() || 'Sin especificar';
+            const holderId = document.getElementById('passHolderId')?.value.trim() || '—';
+
+            document.getElementById('ticketHolderDisplay').innerText = `Titular: ${holderName}`;
+            document.getElementById('ticketIdDisplay').innerText = `Documento / ID: ${holderId}`;
+            document.getElementById('ticketCodeLabel').innerText = `CODE: #${generatedTicketCode}`;
+
+            let subtotal = 0;
+            let total = 0;
+            let discountPct = 0;
+            let summaryHtml = '';
+            let waDetails = '';
+
+            if (currentPassMode === 'combo') {
+                document.getElementById('ticketTypeLabel').innerText = 'SÚPER ENTRADA COMBINADA';
+                const checked = Array.from(document.querySelectorAll('.combo-milonga-chk:checked'));
+                const count = checked.length;
+
+                if (count === 2) discountPct = 15;
+                else if (count === 3) discountPct = 25;
+                else if (count >= 4) discountPct = 35;
+
+                checked.forEach(chk => {
+                    subtotal += parseInt(chk.dataset.price || '0', 10);
+                });
+
+                total = Math.round(subtotal * (1 - discountPct / 100));
+
+                if (count === 0) {
+                    summaryHtml = 'Seleccioná al menos 1 milonga para armar tu Súper Entrada.';
+                } else {
+                    summaryHtml = `<strong>${count} milonga(s) incluidas:</strong><br>` +
+                        checked.map(c => `• ${c.dataset.title}`).join('<br>');
+                    waDetails = checked.map(c => `- ${c.dataset.title}`).join('\n');
+                }
+            } else {
+                document.getElementById('ticketTypeLabel').innerText = 'ABONO MENSUAL MILONGUERO';
+                const selectedPlan = document.querySelector('input[name="monthlyPlan"]:checked');
+                if (selectedPlan) {
+                    const entries = selectedPlan.value;
+                    total = parseInt(selectedPlan.dataset.price, 10);
+                    subtotal = Math.round(total * 1.4);
+                    discountPct = entries === '4' ? 25 : (entries === '8' ? 33 : 42);
+                    summaryHtml = `<strong>${selectedPlan.dataset.name}</strong><br>• Válido por 30 días en milongas adheridas<br>• Acceso prioritario sin fila`;
+                    waDetails = `${selectedPlan.dataset.name} (${entries} ingresos mensuales)`;
+                }
+            }
+
+            document.getElementById('passDiscountBadge').innerText = `${discountPct}% OFF`;
+            document.getElementById('ticketItemsSummary').innerHTML = summaryHtml;
+            document.getElementById('ticketSubtotalDisplay').innerText = `Valor regular: $${subtotal.toLocaleString('es-AR')}`;
+            document.getElementById('ticketTotalDisplay').innerText = `Total Súper Pase: $${total.toLocaleString('es-AR')}`;
+
+            const qrPayload = encodeURIComponent(`PASE:${generatedTicketCode}|TITULAR:${holderName}|DNI:${holderId}|TOTAL:$${total}`);
+            document.getElementById('ticketQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qrPayload}`;
+
+            const waMessage = encodeURIComponent(
+                `🎟️ *SOLICITUD DE SÚPER ENTRADA / ABONO*\n` +
+                `Código: *#${generatedTicketCode}*\n` +
+                `Titular: ${holderName} (${holderId})\n` +
+                `Detalle:\n${waDetails}\n` +
+                `Descuento aplicado: ${discountPct}% OFF\n` +
+                `Total a abonar: *$${total.toLocaleString('es-AR')}*`
+            );
+            document.getElementById('btnSendPassWhatsapp').href = `https://wa.me/5491124082960?text=${waMessage}`;
+        }
+
+        function generateAndSavePass() {
+            const holderName = document.getElementById('passHolderName').value.trim();
+            if (!holderName) {
+                alert('Por favor, ingresá el nombre y apellido del titular de la entrada.');
+                document.getElementById('passHolderName').focus();
+                return;
+            }
+            generatedTicketCode = 'TANGO-' + Math.floor(1000 + Math.random() * 9000);
+            updatePassSummary();
+            alert(`¡Súper Entrada #${generatedTicketCode} generada a nombre de ${holderName}! Ya podés hacer captura de pantalla o enviarla por WhatsApp.`);
+        }
+
+        /* ==========================================
+           LÓGICA DE TIENDA / SERVICIOS (PÚBLICO)
+           ========================================== */
+        function setStoreFilter(category, ev) {
+            activeStoreFilter = category;
+            document.querySelectorAll('.pill-store-filter').forEach(btn => btn.classList.remove('active'));
+            if(ev && ev.target) ev.target.closest('button').classList.add('active');
+            renderStoreItems();
+        }
+
+        function renderStoreItems() {
+            const grid = document.getElementById('storeGrid');
+            if (!grid) return;
+
+            const query = (document.getElementById('searchStoreInput')?.value || '').toLowerCase();
+
+            let filtered = storeItems.filter(item => {
+                const matchCat = activeStoreFilter === 'Todos' || item.categoria === activeStoreFilter;
+                const matchText = !query ||
+                    item.titulo.toLowerCase().includes(query) ||
+                    item.descripcion.toLowerCase().includes(query) ||
+                    item.vendedor.toLowerCase().includes(query) ||
+                    (item.zona && item.zona.toLowerCase().includes(query));
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-bag-shopping" style="font-size: 2rem; margin-bottom: 0.65rem; color: var(--accent);"></i>
+                        <p style="font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem;">Servicios — Próximamente</p>
+                        <p>Si querés sumar tus servicios como clases, zapatos, indumentaria, etc., hacelo al número de WhatsApp <strong>+54-11-2408-2960</strong>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const imgSrc = item.imagen_url || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80';
+                const cleanPhone = (item.whatsapp || '5491124082960').replace(/\D/g, '');
+                const waText = encodeURIComponent(`Hola! Vi tu publicación "${item.titulo}" en la Cartelera Milonguera CABA y me gustaría consultar.`);
+                const waLink = `https://wa.me/${cleanPhone}?text=${waText}`;
+
+                return `
+                    <div class="store-card">
+                        <div class="store-img-container" onclick="openStoreDetail('${item.id}')">
+                            <span class="flyer-day-badge">${item.categoria}</span>
+                            <img src="${imgSrc}" alt="${item.titulo}">
+                        </div>
+                        <div class="flyer-info">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+                                <h4>${item.titulo}</h4>
+                                <span class="badge-price">${item.precio}</span>
+                            </div>
+                            <p class="store-desc">${item.descripcion}</p>
+                            <div class="flyer-meta"><i class="fa-solid fa-user-tie"></i> <span>${item.vendedor}</span></div>
+                            ${item.zona ? `<div class="flyer-meta"><i class="fa-solid fa-location-dot"></i> <span>${item.zona}</span></div>` : ''}
+                            <div class="card-footer" style="margin-top: 0.6rem; padding-top: 0.6rem;">
+                                <a href="${waLink}" target="_blank" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Consultar</a>
+                                <div class="action-btns">
+                                    <button class="btn-action-sm" onclick="openStoreDetail('${item.id}')" title="Ver detalle"><i class="fa-solid fa-expand"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openStoreDetail(id) {
+            const item = storeItems.find(x => x.id === id);
+            if (!item) return;
+            const imgSrc = item.imagen_url || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80';
+            const cleanPhone = (item.whatsapp || '5491124082960').replace(/\D/g, '');
+            const waText = encodeURIComponent(`Hola! Vi tu publicación "${item.titulo}" en la Cartelera Milonguera CABA y me gustaría consultar.`);
+            const waLink = `https://wa.me/${cleanPhone}?text=${waText}`;
+
+            document.getElementById('modalFlyerTitle').innerText = `${item.titulo} (${item.categoria})`;
+            document.getElementById('modalFlyerBody').innerHTML = `
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <img src="${imgSrc}" style="max-width: 100%; max-height: 380px; border-radius: 6px; border: 1px solid var(--border-color);">
+                </div>
+                <div class="card-details">
+                    <div class="detail-row"><i class="fa-solid fa-dollar-sign"></i> <span><strong>Precio:</strong> ${item.precio}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-user-tie"></i> <span><strong>Ofrece:</strong> ${item.vendedor}</span></div>
+                    ${item.zona ? `<div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span><strong>Ubicación / Envíos:</strong> ${item.zona}</span></div>` : ''}
+                    <div style="margin-top: 0.5rem; padding: 0.75rem; background: var(--pill-bg); border-radius: 6px; color: var(--text-main); font-size: 0.85rem; white-space: pre-line;">
+                        ${item.descripcion}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="${waLink}" target="_blank" class="btn-whatsapp" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;"><i class="fa-brands fa-whatsapp"></i> Contactar por WhatsApp</a>
+                </div>
+            `;
+            document.getElementById('flyerDetailModal').classList.add('active');
+        }
+
+        /* ==========================================
+           LÓGICA DE FLYERS Y MILONGAS
+           ========================================== */
+        function renderFlyersGrid() {
+            const grid = document.getElementById('flyersGrid');
+            if (!grid) return;
+
+            const query = (document.getElementById('searchFlyerInput')?.value || '').toLowerCase();
+            let items = milongas.filter(m => {
+                const matchText = !query || 
+                    m.nombre.toLowerCase().includes(query) || 
+                    m.dia.toLowerCase().includes(query) || 
+                    m.salon.toLowerCase().includes(query);
+                return matchText;
+            });
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-images" style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent);"></i><p>No se encontraron flyers cargados con ese criterio.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = items.map(m => {
+                const imgSrc = m.flyer_url || 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
+                return `
+                    <div class="flyer-card">
+                        <div class="flyer-img-container" onclick="openFlyerDetail('${m.id}')">
+                            <span class="flyer-day-badge">${m.dia}</span>
+                            <img src="${imgSrc}" alt="${m.nombre}">
+                        </div>
+                        <div class="flyer-info">
+                            <h4>${m.nombre}</h4>
+                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${m.salon}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${m.milonga}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion}</span></div>
+                            <div class="card-footer" style="margin-top: 0.5rem; padding-top: 0.5rem;">
+                                <span class="badge-price">${m.tipo}</span>
+                                <div class="action-btns">
+                                    <button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ver ficha completa"><i class="fa-solid fa-expand"></i></button>
+                                    <button class="btn-action-sm" onclick="shareMilonga('${m.id}')" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openFlyerDetail(id) {
+            const m = milongas.find(x => x.id === id);
+            if (!m) return;
+            const imgSrc = m.flyer_url || 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
+            document.getElementById('modalFlyerTitle').innerText = `${m.nombre} (${m.dia})`;
+            document.getElementById('modalFlyerBody').innerHTML = `
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <img src="${imgSrc}" style="max-width: 100%; max-height: 420px; border-radius: 6px; border: 1px solid var(--border-color);">
+                </div>
+                <div class="card-details">
+                    <div class="detail-row"><i class="fa-solid fa-building"></i> <span><strong>Salón:</strong> ${m.salon}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Clase:</strong> ${m.clase || 'Sin clase previa'}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Milonga:</strong> ${m.milonga}</span></div>
+                    ${m.artista ? `<div class="detail-row"><i class="fa-solid fa-drum"></i> <span><strong>Artista/Orquesta:</strong> ${m.artista}</span></div>` : ''}
+                    <div class="detail-row"><i class="fa-solid fa-ticket"></i> <span><strong>Entrada:</strong> ${m.tipo} (${m.precio})</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-users"></i> <span><strong>Organiza:</strong> ${m.organizador}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion}</span></div>
+                </div>
+                <div class="modal-footer">
+                    <a href="${m.map_link || m.mapLink}" target="_blank" class="btn-primary"><i class="fa-solid fa-map-location-dot"></i> Abrir en Google Maps</a>
+                </div>
+            `;
+            document.getElementById('flyerDetailModal').classList.add('active');
+        }
+
+        function closeFlyerModal() {
+            document.getElementById('flyerDetailModal').classList.remove('active');
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.className;
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.className = next;
+            localStorage.setItem('tango_theme', next);
+            updateThemeIcon(next);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            if(icon) icon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+
+        function renderDaysPills() {
+            const container = document.getElementById('daysPillsContainer');
+            if(!container) return;
+            container.innerHTML = orderedDaysList.map(day => `
+                <button class="pill-day ${day === activeDay ? 'active' : ''}" onclick="selectDay('${day}')">${day}</button>
+            `).join('');
+        }
+
+        function selectDay(day) {
+            activeDay = day;
+            renderDaysPills();
+            const banner = document.getElementById('currentBannerDate');
+            if(banner) banner.innerText = `CARTELERA DEL DÍA ${day.toUpperCase()} — 2026`;
+            renderMilongas();
+        }
+
+        function setFilter(value, ev) {
+            activeFilter = value;
+            document.querySelectorAll('.filter-pills .pill-filter').forEach(btn => btn.classList.remove('active'));
+            if(ev && ev.target) ev.target.classList.add('active');
+            renderMilongas();
+        }
+
+        function renderMilongas() {
+            const searchInput = document.getElementById('searchInput');
+            const query = searchInput ? searchInput.value.toLowerCase() : '';
+            const grid = document.getElementById('milongasGrid');
+            if(!grid) return;
+
+            let filtered = milongas.filter(m => m.dia === activeDay);
+
+            const hiddenInDay = filtered.filter(m => hiddenMilongaIds.includes(m.id));
+            const hiddenBar = document.getElementById('hiddenMilongasBar');
+            const countText = document.getElementById('hiddenMilongasCountText');
+
+            if (hiddenBar && countText) {
+                if (hiddenInDay.length > 0) {
+                    hiddenBar.style.display = 'flex';
+                    countText.innerText = `${hiddenInDay.length} milonga(s) oculta(s) en ${activeDay} (marcadas como ya pasadas).`;
+                } else {
+                    hiddenBar.style.display = 'none';
+                }
+            }
+
+            if (!showHiddenMilongas) {
+                filtered = filtered.filter(m => !hiddenMilongaIds.includes(m.id));
+            }
+
+            if (activeFilter === 'A la gorra') {
+                filtered = filtered.filter(m => m.tipo === 'A la gorra');
+            } else if (activeFilter === 'Con entrada') {
+                filtered = filtered.filter(m => m.tipo === 'Con entrada');
+            } else if (activeFilter === 'orquesta') {
+                filtered = filtered.filter(m => m.artista && m.artista.trim() !== '' && m.artista.toLowerCase() !== 'sin artista');
+            }
+
+            if (query) {
+                filtered = filtered.filter(m => 
+                    m.nombre.toLowerCase().includes(query) ||
+                    m.salon.toLowerCase().includes(query) ||
+                    m.organizador.toLowerCase().includes(query) ||
+                    (m.artista && m.artista.toLowerCase().includes(query)) ||
+                    m.direccion.toLowerCase().includes(query)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-compact-disc fa-spin" style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent);"></i><p>No hay milongas programadas para el día ${activeDay} con los filtros seleccionados.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(m => {
+                const isHidden = hiddenMilongaIds.includes(m.id);
+                return `
+                    <div class="milonga-card" style="${isHidden ? 'opacity: 0.65; border-style: dashed;' : ''}">
+                        <div>
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3>${m.nombre}</h3>
+                                    <div class="card-salon"><i class="fa-solid fa-building"></i> ${m.salon}</div>
+                                </div>
+                                <span class="badge-price">${m.tipo} (${m.precio})</span>
+                            </div>
+                            <div class="card-details">
+                                <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Clase:</strong> ${m.clase || 'Sin clase previa'}</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Milonga:</strong> ${m.milonga}</span></div>
+                                ${m.artista ? `<div class="detail-row"><i class="fa-solid fa-drum"></i> <span><strong>Artista/Orquesta:</strong> ${m.artista}</span></div>` : ''}
+                                <div class="detail-row"><i class="fa-solid fa-users"></i> <span><strong>Org:</strong> ${m.organizador}</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion}</span></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="${m.map_link || m.mapLink}" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps</a>
+                            <div class="action-btns">
+                                ${m.flyer_url ? `<button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ver Flyer"><i class="fa-solid fa-image"></i></button>` : ''}
+                                <button class="btn-action-sm" onclick="shareMilonga('${m.id}')" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                                <button class="btn-action-sm" onclick="hidePassedMilonga('${m.id}')" title="Ocultar milonga (ya pasó)"><i class="fa-solid fa-eye-slash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================
+           AUTENTICACIÓN Y PANEL ADMIN
+           ========================================== */
+        function openLoginModal() {
+            if (currentUser) {
+                switchView('dashboard');
+                return;
+            }
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value.trim();
+
+            const found = users.find(x => x.username === u && x.pass === p);
+            if (found) {
+                currentUser = found;
+                localStorage.setItem('tango_current_user', JSON.stringify(currentUser));
+                closeLoginModal();
+                updateAuthUI();
+                switchView('dashboard');
+            } else {
+                alert('Usuario o contraseña incorrectos.');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('tango_current_user');
+            updateAuthUI();
+            switchView('public');
+        }
+
+        function updateAuthUI() {
+            const btnText = document.getElementById('authBtnText');
+            if (btnText) {
+                if (currentUser) {
+                    btnText.innerText = `${currentUser.username} (${currentUser.role === 'admin' ? 'Admin' : 'Org'})`;
+                } else {
+                    btnText.innerText = 'Ingresar';
+                }
+            }
+        }
+
+        function switchView(view) {
+            if (view === 'public') {
+                document.getElementById('publicView').style.display = 'block';
+                document.getElementById('dashboardView').style.display = 'none';
+                renderMilongas();
+                renderFlyersGrid();
+                renderStoreItems();
+                renderMilonguerosPublicList();
+            } else {
+                if (!currentUser) {
+                    openLoginModal();
+                    return;
+                }
+                document.getElementById('publicView').style.display = 'none';
+                document.getElementById('dashboardView').style.display = 'block';
+
+                const usersTab = document.getElementById('tabUsers');
+                if (usersTab) {
+                    usersTab.style.display = currentUser.role === 'admin' ? 'inline-block' : 'none';
+                }
+                switchAdminTab('milongas');
+            }
+        }
+
+        function switchAdminTab(tab) {
+            document.getElementById('sectionMilongas').style.display = tab === 'milongas' ? 'block' : 'none';
+            document.getElementById('sectionNew').style.display = tab === 'new' ? 'block' : 'none';
+            document.getElementById('sectionStore').style.display = tab === 'store' ? 'block' : 'none';
+            document.getElementById('sectionNewStore').style.display = tab === 'newStore' ? 'block' : 'none';
+            document.getElementById('sectionMilongueros').style.display = tab === 'milongueros' ? 'block' : 'none';
+            document.getElementById('sectionUsers').style.display = tab === 'users' ? 'block' : 'none';
+
+            document.getElementById('tabMilongas').className = `tab-btn ${tab === 'milongas' ? 'active' : ''}`;
+            document.getElementById('tabNew').className = `tab-btn ${tab === 'new' ? 'active' : ''}`;
+            document.getElementById('tabStore').className = `tab-btn ${tab === 'store' ? 'active' : ''}`;
+            document.getElementById('tabNewStore').className = `tab-btn ${tab === 'newStore' ? 'active' : ''}`;
+            document.getElementById('tabMilongueros').className = `tab-btn ${tab === 'milongueros' ? 'active' : ''}`;
+            
+            const usersTabBtn = document.getElementById('tabUsers');
+            if(usersTabBtn && usersTabBtn.style.display !== 'none') {
+                usersTabBtn.className = `tab-btn ${tab === 'users' ? 'active' : ''}`;
+            }
+
+            if (tab === 'new') {
+                document.getElementById('formTitle').innerText = 'Cargar Nueva Milonga';
+                document.getElementById('milongaForm').reset();
+                document.getElementById('editMilongaId').value = '';
+                document.getElementById('mFlyerBase64').value = '';
+                document.getElementById('flyerPreview').style.display = 'none';
+            }
+
+            if (tab === 'newStore') {
+                document.getElementById('storeFormTitle').innerText = 'Publicar Producto o Servicio';
+                document.getElementById('storeForm').reset();
+                document.getElementById('editStoreId').value = '';
+                document.getElementById('sImageBase64').value = '';
+                document.getElementById('storeImagePreview').style.display = 'none';
+            }
+
+            if (tab === 'milongas') {
+                renderAdminMilongas();
+            } else if (tab === 'store') {
+                renderAdminStore();
+            } else if (tab === 'milongueros') {
+                renderAdminMilongueros();
+            } else if (tab === 'users') {
+                renderUsersList();
+            }
+        }
+
+        function togglePrecioInput() {
+            const tipo = document.getElementById('mTipoPrecio').value;
+            const grupo = document.getElementById('grupoPrecio');
+            if(grupo) grupo.style.display = tipo === 'A la gorra' ? 'none' : 'block';
+        }
+
+        /* ==========================================
+           CRUD ADMIN: MILONGAS
+           ========================================== */
+        function renderAdminMilongas() {
+            const grid = document.getElementById('adminMilongasGrid');
+            if(!grid) return;
+            let list = milongas;
+            if (currentUser && currentUser.role !== 'admin') {
+                list = milongas.filter(m => m.owner === currentUser.username);
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><p>No has cargado ninguna milonga todavía.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(m => `
+                <div class="milonga-card">
+                    <div>
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h3>${m.nombre} (${m.dia})</h3>
+                                <div class="card-salon"><i class="fa-solid fa-building"></i> ${m.salon}</div>
+                            </div>
+                            <span class="badge-price">${m.tipo}</span>
+                        </div>
+                        <div class="card-details">
+                            <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span>${m.clase || 'Sin clase'}</span></div>
+                            <div class="detail-row"><i class="fa-solid fa-music"></i> <span>${m.milonga}</span></div>
+                            <div class="detail-row"><i class="fa-solid fa-image"></i> <span>${m.flyer_url ? 'Con flyer cargado' : 'Sin foto/flyer'}</span></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${m.owner}</span>
+                        <div class="action-btns">
+                            <button class="btn-action-sm" onclick="copyMilonga('${m.id}')" title="Copiar milonga"><i class="fa-solid fa-copy"></i></button>
+                            <button class="btn-action-sm" onclick="editMilonga('${m.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-action-sm" onclick="deleteMilonga('${m.id}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function saveMilonga(event) {
+            event.preventDefault();
+            const id = document.getElementById('editMilongaId').value;
+            const milongaId = id || 'm_' + Date.now();
+            const existing = id ? milongas.find(x => x.id === id) : null;
+            const flyerBase64 = document.getElementById('mFlyerBase64').value;
+            const tipoSeleccionado = document.getElementById('mTipoPrecio').value;
+            const precioIngresado = document.getElementById('mPrecio').value.trim();
+
+            const precioFinal = tipoSeleccionado === 'A la gorra'
+                ? 'A la gorra'
+                : (precioIngresado || (existing ? existing.precio : ''));
+
+            const data = {
+                ...(existing || {}),
+                id: milongaId,
+                nombre: document.getElementById('mNombre').value.trim() || (existing ? existing.nombre : ''),
+                salon: document.getElementById('mSalon').value.trim() || (existing ? existing.salon : ''),
+                dia: document.getElementById('mDia').value || (existing ? existing.dia : 'Viernes'),
+                organizador: document.getElementById('mOrganizador').value.trim() || (existing ? existing.organizador : ''),
+                clase: document.getElementById('mClase').value.trim() || (existing ? (existing.clase || '') : ''),
+                milonga: document.getElementById('mMilonga').value.trim() || (existing ? existing.milonga : ''),
+                artista: document.getElementById('mArtista').value.trim() || (existing ? (existing.artista || '') : ''),
+                tipo: tipoSeleccionado || (existing ? existing.tipo : 'Con entrada'),
+                precio: precioFinal,
+                direccion: document.getElementById('mDireccion').value.trim() || (existing ? existing.direccion : ''),
+                map_link: document.getElementById('mMapLink').value.trim() || (existing ? (existing.map_link || existing.mapLink || '') : ''),
+                flyer_url: flyerBase64 || (existing ? (existing.flyer_url || existing.flyerUrl || '') : ''),
+                owner: existing ? existing.owner : (currentUser ? currentUser.username : 'admin')
+            };
+
+            const { error } = await window.supabaseClient.from('milongas').upsert(data);
+            if (error) {
+                alert('Error al guardar en Supabase: ' + error.message);
+                return;
+            }
+
+            alert('Milonga y flyer guardados con éxito.');
+            location.reload();
+        }
+
+        function editMilonga(id) {
+            const m = milongas.find(x => x.id === id);
+            if (!m) return;
+
+            document.getElementById('editMilongaId').value = m.id;
+            document.getElementById('mNombre').value = m.nombre || '';
+            document.getElementById('mSalon').value = m.salon || '';
+            document.getElementById('mDia').value = m.dia || 'Viernes';
+            document.getElementById('mOrganizador').value = m.organizador || '';
+            document.getElementById('mClase').value = m.clase || '';
+            document.getElementById('mMilonga').value = m.milonga || '';
+            document.getElementById('mArtista').value = m.artista || '';
+            document.getElementById('mTipoPrecio').value = m.tipo || 'Con entrada';
+            document.getElementById('mPrecio').value = m.precio || '';
+            document.getElementById('mDireccion').value = m.direccion || '';
+            document.getElementById('mMapLink').value = m.map_link || m.mapLink || '';
+
+            const preview = document.getElementById('flyerPreview');
+            const flyerVal = m.flyer_url || m.flyerUrl || '';
+            if (flyerVal) {
+                document.getElementById('mFlyerBase64').value = flyerVal;
+                preview.src = flyerVal;
+                preview.style.display = 'block';
+            } else {
+                document.getElementById('mFlyerBase64').value = '';
+                preview.style.display = 'none';
+            }
+
+            togglePrecioInput();
+            document.getElementById('formTitle').innerText = 'Editar Milonga';
+            switchAdminTab('new');
+        }
+
+        function copyMilonga(id) {
+            const m = milongas.find(x => x.id === id);
+            if (!m) return;
+
+            document.getElementById('editMilongaId').value = '';
+            document.getElementById('mNombre').value = `${m.nombre} (Copia)`;
+            document.getElementById('mSalon').value = m.salon || '';
+            document.getElementById('mDia').value = m.dia || 'Viernes';
+            document.getElementById('mOrganizador').value = m.organizador || '';
+            document.getElementById('mClase').value = m.clase || '';
+            document.getElementById('mMilonga').value = m.milonga || '';
+            document.getElementById('mArtista').value = m.artista || '';
+            document.getElementById('mTipoPrecio').value = m.tipo || 'Con entrada';
+            document.getElementById('mPrecio').value = m.precio || '';
+            document.getElementById('mDireccion').value = m.direccion || '';
+            document.getElementById('mMapLink').value = m.map_link || m.mapLink || '';
+
+            const preview = document.getElementById('flyerPreview');
+            const flyerVal = m.flyer_url || m.flyerUrl || '';
+            if (flyerVal) {
+                document.getElementById('mFlyerBase64').value = flyerVal;
+                preview.src = flyerVal;
+                preview.style.display = 'block';
+            } else {
+                document.getElementById('mFlyerBase64').value = '';
+                preview.style.display = 'none';
+            }
+
+            togglePrecioInput();
+            document.getElementById('formTitle').innerText = 'Copiar Milonga (Nuevo Evento)';
+            switchAdminTab('new');
+        }
+
+        async function deleteMilonga(id) {
+            if (confirm('¿Estás seguro de eliminar esta milonga?')) {
+                const { error } = await window.supabaseClient.from('milongas').delete().eq('id', id);
+                if (error) {
+                    alert('Error al eliminar: ' + error.message);
+                    return;
+                }
+                location.reload();
+            }
+        }
+
+        /* ==========================================
+           CRUD ADMIN: TIENDA / PRODUCTOS Y SERVICIOS
+           ========================================== */
+        function renderAdminStore() {
+            const grid = document.getElementById('adminStoreGrid');
+            if(!grid) return;
+
+            let list = storeItems;
+            if (currentUser && currentUser.role !== 'admin') {
+                list = storeItems.filter(item => item.owner === currentUser.username);
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><p>No has publicado ningún producto o servicio en la tienda todavía.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => `
+                <div class="milonga-card">
+                    <div>
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <h3>${item.titulo}</h3>
+                                <div class="card-salon"><i class="fa-solid fa-layer-group"></i> ${item.categoria}</div>
+                            </div>
+                            <span class="badge-price">${item.precio}</span>
+                        </div>
+                        <div class="card-details">
+                            <div class="detail-row"><i class="fa-solid fa-user-tie"></i> <span>${item.vendedor}</span></div>
+                            <div class="detail-row"><i class="fa-brands fa-whatsapp"></i> <span>${item.whatsapp}</span></div>
+                            <div class="detail-row"><i class="fa-solid fa-image"></i> <span>${item.imagen_url ? 'Con imagen cargada' : 'Sin imagen'}</span></div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${item.owner}</span>
+                        <div class="action-btns">
+                            <button class="btn-action-sm" onclick="editStoreItem('${item.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-action-sm" onclick="deleteStoreItem('${item.id}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function saveStoreItem(event) {
+            event.preventDefault();
+            const id = document.getElementById('editStoreId').value;
+            const itemId = id || 's_' + Date.now();
+            const existing = id ? storeItems.find(x => x.id === id) : null;
+            const imgBase64 = document.getElementById('sImageBase64').value;
+
+            const data = {
+                id: itemId,
+                titulo: document.getElementById('sTitulo').value,
+                categoria: document.getElementById('sCategoria').value,
+                precio: document.getElementById('sPrecio').value,
+                whatsapp: document.getElementById('sWhatsapp').value,
+                vendedor: document.getElementById('sVendedor').value,
+                zona: document.getElementById('sZona').value,
+                descripcion: document.getElementById('sDescripcion').value,
+                imagen_url: imgBase64 || (existing ? existing.imagen_url : ''),
+                owner: existing ? existing.owner : currentUser.username
+            };
+
+            const { error } = await window.supabaseClient.from('ventas').upsert(data);
+            
+            if (error) {
+                console.warn("Guardando localmente porque la tabla 'ventas' en Supabase dio aviso:", error.message);
+                if (existing) {
+                    const idx = storeItems.findIndex(x => x.id === id);
+                    storeItems[idx] = data;
+                } else {
+                    storeItems.unshift(data);
+                }
+                localStorage.setItem('tango_store_items', JSON.stringify(storeItems));
+                alert('Publicación guardada localmente con éxito.');
+                switchAdminTab('store');
+                return;
+            }
+
+            alert('Producto o servicio publicado en Supabase con éxito.');
+            location.reload();
+        }
+
+        function editStoreItem(id) {
+            const item = storeItems.find(x => x.id === id);
+            if (!item) return;
+
+            document.getElementById('editStoreId').value = item.id;
+            document.getElementById('sTitulo').value = item.titulo;
+            document.getElementById('sCategoria').value = item.categoria;
+            document.getElementById('sPrecio').value = item.precio;
+            document.getElementById('sWhatsapp').value = item.whatsapp;
+            document.getElementById('sVendedor').value = item.vendedor;
+            document.getElementById('sZona').value = item.zona || '';
+            document.getElementById('sDescripcion').value = item.descripcion;
+
+            const preview = document.getElementById('storeImagePreview');
+            if (item.imagen_url) {
+                document.getElementById('sImageBase64').value = item.imagen_url;
+                preview.src = item.imagen_url;
+                preview.style.display = 'block';
+            } else {
+                document.getElementById('sImageBase64').value = '';
+                preview.style.display = 'none';
+            }
+
+            document.getElementById('storeFormTitle').innerText = 'Editar Producto / Servicio';
+            switchAdminTab('newStore');
+        }
+
+        async function deleteStoreItem(id) {
+            if (confirm('¿Estás seguro de eliminar esta publicación de la tienda?')) {
+                const { error } = await window.supabaseClient.from('ventas').delete().eq('id', id);
+                if (error) {
+                    storeItems = storeItems.filter(x => x.id !== id);
+                    localStorage.setItem('tango_store_items', JSON.stringify(storeItems));
+                    renderAdminStore();
+                    return;
+                }
+                location.reload();
+            }
+        }
+
+        /* ==========================================
+           CRUD ADMIN: USUARIOS
+           ========================================== */
+        function renderUsersList() {
+            const container = document.getElementById('usersListContainer');
+            if(!container) return;
+            container.innerHTML = users.map(u => `
+                <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1rem; border-radius: 6px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>${u.username}</strong> <span style="font-size: 0.75rem; color: var(--accent);">(${u.role})</span>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Pass: ${u.pass}</div>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn-action-sm" onclick="deleteUser('${u.username}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openUserModal() {
+            const modal = document.getElementById('userModal');
+            if (modal.classList) {
+                modal.classList.add('active');
+            } else {
+                modal.className += ' active';
+            }
+        }
+
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('active');
+        }
+
+        async function saveUser(event) {
+            event.preventDefault();
+            const username = document.getElementById('uUsername').value.trim();
+            const pass = document.getElementById('uPassword').value.trim();
+            const role = document.getElementById('uRole').value;
+
+            if (users.some(x => x.username === username)) {
+                alert('El usuario ya existe.');
+                return;
+            }
+
+            const { error } = await window.supabaseClient.from('users').insert({ username, pass, role });
+            if (error) {
+                alert('Error al crear usuario: ' + error.message);
+                return;
+            }
+
+            closeUserModal();
+            location.reload();
+        }
+
+        async function deleteUser(username) {
+            if (username === 'admin') {
+                alert('No se puede eliminar al administrador principal.');
+                return;
+            }
+            if (confirm(`¿Eliminar usuario ${username}?`)) {
+                const { error } = await window.supabaseClient.from('users').delete().eq('username', username);
+                if (error) {
+                    alert('Error al eliminar usuario: ' + error.message);
+                    return;
+                }
+                location.reload();
+            }
+        }
+
+        function shareMilonga(id) {
+            const m = milongas.find(x => x.id === id);
+            if (!m) return;
+            const text = `🕺 Milonga: ${m.nombre}\n📍 Salón: ${m.salon} (${m.direccion})\n📅 Día: ${m.dia}\n🎓 Clase: ${m.clase || 'Sin clase'}\n💃 Milonga: ${m.milonga}\n💵 Ingreso: ${m.tipo} (${m.precio})\n🗺️ Mapa: ${m.map_link || m.mapLink}`;
+            
+            if (navigator.share) {
+                navigator.share({ title: m.nombre, text: text }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text);
+                alert('¡Información copiada al portapapeles para compartir por WhatsApp!');
+            }
+        }
+    </script>
+</body>
+</html>
