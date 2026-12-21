@@ -174,14 +174,9 @@
             color: #ffffff !important;
         }
 
-        .btn-primary:hover:not(:disabled) {
+        .btn-primary:hover {
             background-color: var(--accent-hover);
             border-color: var(--accent-hover);
-        }
-
-        .btn-primary:disabled, .btn-secondary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
         }
 
         .btn-whatsapp {
@@ -320,7 +315,7 @@
 
         .search-bar input {
             width: 100%;
-            padding: 0.8rem 2.6rem 0.8rem 2.75rem;
+            padding: 0.8rem 1rem 0.8rem 2.75rem;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 999px;
@@ -333,31 +328,13 @@
             border-color: var(--accent);
         }
 
-        .search-bar i.fa-magnifying-glass {
+        .search-bar i {
             position: absolute;
             left: 1.05rem;
             top: 50%;
             transform: translateY(-50%);
             color: var(--accent);
             font-size: 0.88rem;
-        }
-
-        .search-clear-btn {
-            position: absolute;
-            right: 0.85rem;
-            top: 50%;
-            transform: translateY(-50%);
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 0.85rem;
-            display: none;
-            padding: 0.25rem;
-        }
-
-        .search-clear-btn:hover {
-            color: var(--accent);
         }
 
         .milongas-grid {
@@ -826,74 +803,6 @@
             letter-spacing: 0.06em;
         }
 
-        /* Toast notification */
-        .toast-container {
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            z-index: 2000;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            max-width: 360px;
-        }
-
-        .toast {
-            background: var(--bg-card);
-            border: 1px solid var(--accent);
-            color: var(--text-main);
-            padding: 0.8rem 1.1rem;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-            font-size: 0.8rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            animation: toastIn 0.2s ease;
-        }
-
-        .toast.error {
-            border-color: #ef4444;
-        }
-
-        .toast i {
-            color: var(--accent);
-        }
-
-        .toast.error i {
-            color: #ef4444;
-        }
-
-        @keyframes toastIn {
-            from { transform: translateY(10px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Skeleton loading */
-        .skeleton-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 1.35rem;
-            height: 230px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skeleton-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            transform: translateX(-100%);
-            background: linear-gradient(90deg, transparent, rgba(200, 169, 106, 0.07), transparent);
-            animation: shimmer 1.4s infinite;
-        }
-
-        @keyframes shimmer {
-            100% { transform: translateX(100%); }
-        }
-
         footer {
             text-align: center;
             padding: 1.5rem;
@@ -916,7 +825,7 @@
                 </div>
             </a>
             <div class="nav-actions">
-                <button class="btn-icon" id="themeToggle" onclick="toggleTheme()" title="Cambiar Tema" aria-label="Cambiar Tema">
+                <button class="btn-icon" id="themeToggle" onclick="toggleTheme()" title="Cambiar Tema">
                     <i class="fa-solid fa-sun" id="themeIcon"></i>
                 </button>
                 <button class="btn-primary" id="authBtn" onclick="openLoginModal()">
@@ -935,7 +844,7 @@
             </div>
 
             <!-- SELECTOR DE MODO DE VISUALIZACIÓN -->
-            <div class="view-switcher" role="tablist">
+            <div class="view-switcher">
                 <button class="switch-btn active" id="btnModeList" onclick="setPublicDisplayMode('list')">
                     <i class="fa-solid fa-list-ul"></i> Cartelera por Día
                 </button>
@@ -957,7 +866,7 @@
             <div id="listModeContainer">
                 <div class="controls-section">
                     <div class="days-pills" id="daysPillsContainer"></div>
-                    <div class="filter-pills" id="filterPillsContainer">
+                    <div class="filter-pills">
                         <button class="pill-filter active" onclick="setFilter('todos', event)">Todas</button>
                         <button class="pill-filter" onclick="setFilter('A la gorra', event)">A la gorra</button>
                         <button class="pill-filter" onclick="setFilter('Con entrada', event)">Con entrada</button>
@@ -967,10 +876,7 @@
 
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar por milonga, salón, organizador, artista u orquesta..." oninput="handleSearchInput('searchInput', 'clearSearchBtn', renderMilongas)">
-                    <button type="button" class="search-clear-btn" id="clearSearchBtn" onclick="clearSearch('searchInput', 'clearSearchBtn', renderMilongas)" title="Limpiar búsqueda">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <input type="text" id="searchInput" placeholder="Buscar por milonga, salón, organizador, artista u orquesta..." oninput="renderMilongas()">
                 </div>
 
                 <div id="hiddenMilongasBar" style="display: none; justify-content: space-between; align-items: center; background: var(--bg-surface); border: 1px solid var(--border-color); padding: 0.65rem 1rem; border-radius: 10px; margin-bottom: 1rem; font-size: 0.8rem; gap: 0.75rem; flex-wrap: wrap;">
@@ -985,21 +891,14 @@
                     </div>
                 </div>
 
-                <div class="milongas-grid" id="milongasGrid">
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                </div>
+                <div class="milongas-grid" id="milongasGrid"></div>
             </div>
 
             <!-- MODO 2: GRID VISUAL DE FLYERS / FOTOS -->
             <div id="flyersModeContainer" style="display: none;">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchFlyerInput" placeholder="Filtrar flyers por nombre de milonga, día o salón..." oninput="handleSearchInput('searchFlyerInput', 'clearFlyerSearchBtn', renderFlyersGrid)">
-                    <button type="button" class="search-clear-btn" id="clearFlyerSearchBtn" onclick="clearSearch('searchFlyerInput', 'clearFlyerSearchBtn', renderFlyersGrid)" title="Limpiar búsqueda">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <input type="text" id="searchFlyerInput" placeholder="Filtrar flyers por nombre de milonga, día o salón..." oninput="renderFlyersGrid()">
                 </div>
                 <div class="flyers-grid" id="flyersGrid"></div>
             </div>
@@ -1015,7 +914,7 @@
                         </p>
                     </div>
                     <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
-                        <a href="https://wa.me/5491124082960?text=Hola!%20Quiero%20sumar%20mis%20servicios%20(clases,%20zapatos,%20indumentaria,%20etc.)%20a%20la%20secci%C3%B3n%20Servicios%20de%20la%20Cartelera%20Milonguera." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                        <a href="https://wa.me/5491124082960?text=Hola!%20Quiero%20sumar%20mis%20servicios%20(clases,%20zapatos,%20indumentaria,%20etc.)%20a%20la%20secci%C3%B3n%20Servicios%20de%20la%20Cartelera%20Milonguera." target="_blank" class="btn-whatsapp">
                             <i class="fa-brands fa-whatsapp"></i> Sumar servicios por WhatsApp (+54-11-2408-2960)
                         </a>
                     </div>
@@ -1033,10 +932,7 @@
 
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchStoreInput" placeholder="Buscar clases, zapatos, ropa de tango, accesorios o servicios..." oninput="handleSearchInput('searchStoreInput', 'clearStoreSearchBtn', renderStoreItems)">
-                    <button type="button" class="search-clear-btn" id="clearStoreSearchBtn" onclick="clearSearch('searchStoreInput', 'clearStoreSearchBtn', renderStoreItems)" title="Limpiar búsqueda">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <input type="text" id="searchStoreInput" placeholder="Buscar clases, zapatos, ropa de tango, accesorios o servicios..." oninput="renderStoreItems()">
                 </div>
 
                 <div class="store-grid" id="storeGrid"></div>
@@ -1165,7 +1061,7 @@
                             <button type="button" class="btn-primary" style="justify-content:center; padding:0.75rem;" onclick="generateAndSavePass()">
                                 <i class="fa-solid fa-ticket"></i> Generar Súper Entrada Oficial
                             </button>
-                            <a id="btnSendPassWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="justify-content:center; padding:0.7rem; font-size:0.82rem;">
+                            <a id="btnSendPassWhatsapp" href="#" target="_blank" class="btn-whatsapp" style="justify-content:center; padding:0.7rem; font-size:0.82rem;">
                                 <i class="fa-brands fa-whatsapp"></i> Activar / Enviar Pase por WhatsApp
                             </a>
                         </div>
@@ -1208,7 +1104,7 @@
                             </div>
 
                             <div class="modal-footer" style="margin-top: 0.75rem; padding-top: 0.75rem;">
-                                <button type="submit" id="btnRegisterMilonguero" class="btn-primary" style="width: 100%; justify-content: center;">
+                                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
                                     <i class="fa-solid fa-check"></i> Registrarme en la Comunidad
                                 </button>
                             </div>
@@ -1342,7 +1238,7 @@
 
                         <div class="modal-footer">
                             <button type="button" class="btn-secondary" onclick="switchAdminTab('milongas')">Cancelar</button>
-                            <button type="submit" id="btnSaveMilonga" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar Milonga</button>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Guardar Milonga</button>
                         </div>
                     </form>
                 </div>
@@ -1419,7 +1315,7 @@
 
                         <div class="modal-footer">
                             <button type="button" class="btn-secondary" onclick="switchAdminTab('store')">Cancelar</button>
-                            <button type="submit" id="btnSaveStore" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Publicar en Tienda</button>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Publicar en Tienda</button>
                         </div>
                     </form>
                 </div>
@@ -1444,22 +1340,22 @@
     </main>
 
     <!-- MODAL DETALLE DE FLYER / PRODUCTO AMPLIADO -->
-    <div class="modal-overlay" id="flyerDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="flyerDetailModal">
         <div class="modal-card" style="max-width: 600px;">
             <div class="modal-header">
                 <h3 id="modalFlyerTitle">Detalle</h3>
-                <button type="button" class="btn-action-sm" onclick="closeFlyerModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+                <button class="btn-action-sm" onclick="closeFlyerModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div id="modalFlyerBody"></div>
         </div>
     </div>
 
     <!-- MODAL LOGIN UNIFICADO (SIN SELECTOR DE ROL) -->
-    <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="loginModal">
         <div class="modal-card">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-user-lock" style="color: var(--accent);"></i> Acceso al Sistema</h3>
-                <button type="button" class="btn-action-sm" onclick="closeLoginModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+                <button class="btn-action-sm" onclick="closeLoginModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">
                 Ingresá con tu usuario y contraseña. Los accesos de organizador son dados de alta exclusivamente por el administrador.
@@ -1467,11 +1363,11 @@
             <form onsubmit="handleLogin(event)">
                 <div class="form-group">
                     <label><i class="fa-solid fa-user"></i> Usuario</label>
-                    <input type="text" id="loginUser" class="form-control" required placeholder="Ingrese su usuario" autocomplete="username">
+                    <input type="text" id="loginUser" class="form-control" required placeholder="Ingrese su usuario">
                 </div>
                 <div class="form-group">
                     <label><i class="fa-solid fa-key"></i> Contraseña</label>
-                    <input type="password" id="loginPass" class="form-control" required placeholder="Ingrese su contraseña" autocomplete="current-password">
+                    <input type="password" id="loginPass" class="form-control" required placeholder="Ingrese su contraseña">
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-secondary" onclick="closeLoginModal()">Cancelar</button>
@@ -1482,11 +1378,11 @@
     </div>
 
     <!-- MODAL NUEVO/EDITAR USUARIO (EXCLUSIVO ADMIN) -->
-    <div class="modal-overlay" id="userModal" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="userModal">
         <div class="modal-card">
             <div class="modal-header">
                 <h3 id="userModalTitle">Alta de Organizador / Usuario</h3>
-                <button type="button" class="btn-action-sm" onclick="closeUserModal()" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+                <button class="btn-action-sm" onclick="closeUserModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="saveUser(event)">
                 <div class="form-group">
@@ -1495,7 +1391,7 @@
                 </div>
                 <div class="form-group">
                     <label>Contraseña</label>
-                    <input type="password" id="uPassword" class="form-control" required placeholder="Ej: clave123">
+                    <input type="text" id="uPassword" class="form-control" required placeholder="Ej: clave123">
                 </div>
                 <div class="form-group">
                     <label>Rol en el Sistema</label>
@@ -1512,8 +1408,6 @@
         </div>
     </div>
 
-    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
     <footer>
         <p>© 2026 Info Milonguera BA — Cartelera Semanal de Milongas CABA, Servicios, Pases y Comunidad • Supabase Cloud</p>
     </footer>
@@ -1527,15 +1421,15 @@
         window.supabaseClient = supabase;
 
         window.milongas = [];
-        window.storeItems = JSON.parse(localStorage.getItem('tango_store_items') || '[]');
-        window.milongueros = JSON.parse(localStorage.getItem('tango_milongueros_users') || '[]');
+        window.storeItems = JSON.parse(localStorage.getItem('tango_store_items')) || [];
+        window.milongueros = JSON.parse(localStorage.getItem('tango_milongueros_users')) || [];
         window.users = [
             { username: 'admin', pass: 'admin2026', role: 'admin' },
             { username: 'malena', pass: 'tango2026', role: 'organizer' }
         ];
-        window.currentUser = JSON.parse(localStorage.getItem('tango_current_user') || 'null');
+        window.currentUser = JSON.parse(localStorage.getItem('tango_current_user')) || null;
         window.daysList = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-
+        
         const todayIndex = new Date().getDay();
         window.activeDay = window.daysList[todayIndex] || 'Viernes';
         window.orderedDaysList = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -1544,29 +1438,28 @@
 
         async function initSupabaseData() {
             try {
-                const [milongasRes, storeRes, milonguerosRes, usersRes] = await Promise.allSettled([
-                    supabase.from('milongas').select('*'),
-                    supabase.from('ventas').select('*'),
-                    supabase.from('milongueros').select('*'),
-                    supabase.from('users').select('*')
-                ]);
-
-                if (milongasRes.status === 'fulfilled' && !milongasRes.value.error && Array.isArray(milongasRes.value.data)) {
-                    window.milongas = milongasRes.value.data;
+                const { data: milongasData, error: mError } = await supabase.from('milongas').select('*');
+                if (mError) {
+                    console.warn("Aviso al cargar milongas:", mError.message);
+                } else if (milongasData && milongasData.length > 0) {
+                    window.milongas = milongasData;
                 }
 
-                if (storeRes.status === 'fulfilled' && !storeRes.value.error && Array.isArray(storeRes.value.data)) {
-                    window.storeItems = storeRes.value.data;
-                    localStorage.setItem('tango_store_items', JSON.stringify(window.storeItems));
+                const { data: storeData, error: sError } = await supabase.from('ventas').select('*');
+                if (!sError && storeData) {
+                    window.storeItems = storeData;
+                    localStorage.setItem('tango_store_items', JSON.stringify(storeData));
                 }
 
-                if (milonguerosRes.status === 'fulfilled' && !milonguerosRes.value.error && Array.isArray(milonguerosRes.value.data)) {
-                    window.milongueros = milonguerosRes.value.data;
-                    localStorage.setItem('tango_milongueros_users', JSON.stringify(window.milongueros));
+                const { data: milonguerosData, error: mlError } = await supabase.from('milongueros').select('*');
+                if (!mlError && milonguerosData && milonguerosData.length > 0) {
+                    window.milongueros = milonguerosData;
+                    localStorage.setItem('tango_milongueros_users', JSON.stringify(milonguerosData));
                 }
 
-                if (usersRes.status === 'fulfilled' && !usersRes.value.error && Array.isArray(usersRes.value.data) && usersRes.value.data.length > 0) {
-                    window.users = usersRes.value.data;
+                const { data: usersData, error: uError } = await supabase.from('users').select('*');
+                if (!uError && usersData && usersData.length > 0) {
+                    window.users = usersData;
                 }
             } catch (e) {
                 console.error("Error general de conexión con Supabase:", e.message);
@@ -1577,7 +1470,7 @@
             updateThemeIcon(savedTheme);
 
             const banner = document.getElementById('currentBannerDate');
-            if (banner) banner.innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
+            if(banner) banner.innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
 
             renderDaysPills();
             renderMilongas();
@@ -1590,73 +1483,17 @@
         }
 
         window.initSupabaseData = initSupabaseData;
-        window.addEventListener('DOMContentLoaded', initSupabaseData);
+        window.onload = initSupabaseData;
     </script>
 
     <script>
-        const FALLBACK_FLYER_IMG = 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
-        const FALLBACK_STORE_IMG = 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80';
-
-        let hiddenMilongaIds = JSON.parse(localStorage.getItem('tango_hidden_milongas') || '[]');
+        let hiddenMilongaIds = JSON.parse(localStorage.getItem('tango_hidden_milongas')) || [];
         let showHiddenMilongas = false;
-
-        function escapeHtml(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function sanitizeUrl(url) {
-            const raw = String(url ?? '').trim();
-            if (!raw) return '#';
-            if (raw.startsWith('data:image/')) return raw;
-            try {
-                const parsed = new URL(raw);
-                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
-            } catch (_) {}
-            return '#';
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
-            const toast = document.createElement('div');
-            toast.className = `toast ${type === 'error' ? 'error' : ''}`;
-            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transform = 'translateY(6px)';
-                setTimeout(() => toast.remove(), 220);
-            }, 3200);
-        }
-
-        function handleSearchInput(inputId, btnId, callback) {
-            const input = document.getElementById(inputId);
-            const btn = document.getElementById(btnId);
-            if (btn && input) {
-                btn.style.display = input.value.trim().length > 0 ? 'block' : 'none';
-            }
-            callback();
-        }
-
-        function clearSearch(inputId, btnId, callback) {
-            const input = document.getElementById(inputId);
-            const btn = document.getElementById(btnId);
-            if (input) input.value = '';
-            if (btn) btn.style.display = 'none';
-            callback();
-        }
 
         function hidePassedMilonga(id) {
             if (!hiddenMilongaIds.includes(id)) {
                 hiddenMilongaIds.push(id);
                 localStorage.setItem('tango_hidden_milongas', JSON.stringify(hiddenMilongaIds));
-                showToast('Milonga ocultada para este día.');
             }
             renderMilongas();
         }
@@ -1672,44 +1509,61 @@
             hiddenMilongaIds = [];
             showHiddenMilongas = false;
             localStorage.setItem('tango_hidden_milongas', JSON.stringify(hiddenMilongaIds));
-            showToast('Todas las milongas fueron restauradas.');
             renderMilongas();
         }
 
         function setPublicDisplayMode(mode) {
-            const sections = {
-                list: ['listModeContainer', 'btnModeList'],
-                flyers: ['flyersModeContainer', 'btnModeFlyers'],
-                store: ['storeModeContainer', 'btnModeStore'],
-                passes: ['passesModeContainer', 'btnModePasses'],
-                community: ['communityModeContainer', 'btnModeCommunity']
-            };
+            const listDiv = document.getElementById('listModeContainer');
+            const flyersDiv = document.getElementById('flyersModeContainer');
+            const storeDiv = document.getElementById('storeModeContainer');
+            const passesDiv = document.getElementById('passesModeContainer');
+            const communityDiv = document.getElementById('communityModeContainer');
 
-            Object.entries(sections).forEach(([key, [divId, btnId]]) => {
-                const div = document.getElementById(divId);
-                const btn = document.getElementById(btnId);
-                const active = key === mode;
-                if (div) div.style.display = active ? 'block' : 'none';
-                if (btn) btn.classList.toggle('active', active);
-            });
+            const btnList = document.getElementById('btnModeList');
+            const btnFlyers = document.getElementById('btnModeFlyers');
+            const btnStore = document.getElementById('btnModeStore');
+            const btnPasses = document.getElementById('btnModePasses');
+            const btnCommunity = document.getElementById('btnModeCommunity');
 
-            if (mode === 'list') renderMilongas();
-            else if (mode === 'flyers') renderFlyersGrid();
-            else if (mode === 'store') renderStoreItems();
-            else if (mode === 'passes') {
+            listDiv.style.display = 'none';
+            flyersDiv.style.display = 'none';
+            storeDiv.style.display = 'none';
+            if (passesDiv) passesDiv.style.display = 'none';
+            if (communityDiv) communityDiv.style.display = 'none';
+
+            btnList.classList.remove('active');
+            btnFlyers.classList.remove('active');
+            btnStore.classList.remove('active');
+            if (btnPasses) btnPasses.classList.remove('active');
+            if (btnCommunity) btnCommunity.classList.remove('active');
+
+            if (mode === 'list') {
+                listDiv.style.display = 'block';
+                btnList.classList.add('active');
+                renderMilongas();
+            } else if (mode === 'flyers') {
+                flyersDiv.style.display = 'block';
+                btnFlyers.classList.add('active');
+                renderFlyersGrid();
+            } else if (mode === 'store') {
+                storeDiv.style.display = 'block';
+                btnStore.classList.add('active');
+                renderStoreItems();
+            } else if (mode === 'passes') {
+                passesDiv.style.display = 'block';
+                btnPasses.classList.add('active');
                 renderComboMilongasList();
                 updatePassSummary();
-            } else if (mode === 'community') renderMilonguerosPublicList();
+            } else if (mode === 'community') {
+                communityDiv.style.display = 'block';
+                btnCommunity.classList.add('active');
+                renderMilonguerosPublicList();
+            }
         }
 
         function handleImageUpload(event, hiddenInputId, previewImgId) {
-            const file = event.target.files?.[0];
+            const file = event.target.files[0];
             if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                showToast('Seleccioná un archivo de imagen válido.', 'error');
-                return;
-            }
 
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -1718,8 +1572,8 @@
                     const canvas = document.createElement('canvas');
                     const MAX_WIDTH = 700;
                     const scale = Math.min(1, MAX_WIDTH / img.width);
-                    canvas.width = Math.round(img.width * scale);
-                    canvas.height = Math.round(img.height * scale);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
 
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -1737,14 +1591,13 @@
 
         async function registerMilonguero(event) {
             event.preventDefault();
-            const btn = document.getElementById('btnRegisterMilonguero');
             const nombre = document.getElementById('mNombreUsuario').value.trim();
             const apellido = document.getElementById('mApellidoUsuario').value.trim();
             const whatsapp = document.getElementById('mWhatsappUsuario').value.trim();
             let ig = document.getElementById('mIgUsuario').value.trim();
 
             if (!nombre || !apellido || !whatsapp || !ig) {
-                showToast('Completá nombre, apellido, WhatsApp e Instagram.', 'error');
+                alert('Por favor completá nombre, apellido, WhatsApp e Instagram.');
                 return;
             }
 
@@ -1759,22 +1612,17 @@
                 fecha_registro: new Date().toLocaleDateString('es-AR')
             };
 
-            if (btn) btn.disabled = true;
-            try {
-                if (window.supabaseClient) {
-                    const { error } = await window.supabaseClient.from('milongueros').insert(newEntry);
-                    if (error) console.warn("Guardando registro localmente:", error.message);
-                }
-
-                milongueros.unshift(newEntry);
-                localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
-
-                document.getElementById('milongueroForm').reset();
-                renderMilonguerosPublicList();
-                showToast(`¡Listo, ${nombre}! Quedaste registrado/a/e en la comunidad.`);
-            } finally {
-                if (btn) btn.disabled = false;
+            if (window.supabaseClient) {
+                const { error } = await window.supabaseClient.from('milongueros').insert(newEntry);
+                if (error) console.warn("Guardando registro localmente:", error.message);
             }
+
+            milongueros.unshift(newEntry);
+            localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
+
+            document.getElementById('milongueroForm').reset();
+            renderMilonguerosPublicList();
+            alert(`¡Listo, ${nombre}! Quedaste registrado/a/e en la comunidad milonguera.`);
         }
 
         function renderMilonguerosPublicList() {
@@ -1791,7 +1639,7 @@
 
             listEl.innerHTML = milongueros.map(person => `
                 <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.75rem 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                    <div style="font-weight: 600; font-size: 0.86rem;">${escapeHtml(person.nombre)} ${escapeHtml(person.apellido)}</div>
+                    <div style="font-weight: 600; font-size: 0.86rem;">${person.nombre} ${person.apellido}</div>
                     <span class="badge-price">Registrado/a/e</span>
                 </div>
             `).join('');
@@ -1826,13 +1674,13 @@
                         <tbody>
                             ${milongueros.map(p => `
                                 <tr>
-                                    <td>${escapeHtml(p.nombre)}</td>
-                                    <td>${escapeHtml(p.apellido)}</td>
-                                    <td>${escapeHtml(p.whatsapp)}</td>
-                                    <td>${escapeHtml(p.ig)}</td>
-                                    <td>${escapeHtml(p.fecha_registro || '—')}</td>
+                                    <td>${p.nombre}</td>
+                                    <td>${p.apellido}</td>
+                                    <td>${p.whatsapp}</td>
+                                    <td>${p.ig}</td>
+                                    <td>${p.fecha_registro || '—'}</td>
                                     <td>
-                                        <button type="button" class="btn-action-sm" onclick="deleteMilonguero('${escapeHtml(p.id)}')" title="Eliminar registro"><i class="fa-solid fa-trash"></i></button>
+                                        <button class="btn-action-sm" onclick="deleteMilonguero('${p.id}')" title="Eliminar registro"><i class="fa-solid fa-trash"></i></button>
                                     </td>
                                 </tr>
                             `).join('')}
@@ -1849,28 +1697,22 @@
             localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
             renderAdminMilongueros();
             renderMilonguerosPublicList();
-            showToast('Registro eliminado.');
         }
 
         function exportMilonguerosCSV() {
             if (milongueros.length === 0) {
-                showToast('No hay registros para exportar.', 'error');
+                alert('No hay registros para exportar.');
                 return;
             }
-            const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
             const headers = ['Nombre', 'Apellido', 'WhatsApp', 'Instagram', 'Fecha'];
             const rows = milongueros.map(m => [m.nombre, m.apellido, m.whatsapp, m.ig, m.fecha_registro || '']);
-            const csvContent = '\uFEFF' + [headers, ...rows].map(r => r.map(csvCell).join(',')).join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows].map(e => e.join(',')).join('\n');
             const link = document.createElement('a');
-            link.href = url;
-            link.download = 'milongueros_registrados.csv';
+            link.setAttribute('href', encodeURI(csvContent));
+            link.setAttribute('download', 'milongueros_registrados.csv');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-            showToast('CSV exportado correctamente.');
         }
 
         let currentPassMode = 'combo';
@@ -1907,13 +1749,13 @@
                 return `
                     <label style="display:flex; align-items:center; justify-content:space-between; padding:0.65rem 0.8rem; border:1px solid var(--border-color); border-radius:10px; cursor:pointer; background:var(--bg-main);">
                         <div style="display:flex; align-items:center; gap:0.6rem;">
-                            <input type="checkbox" class="combo-milonga-chk" value="${escapeHtml(m.id)}" data-price="${numPrice}" data-title="${escapeHtml(m.nombre)} (${escapeHtml(m.dia)})" onchange="updatePassSummary()">
+                            <input type="checkbox" class="combo-milonga-chk" value="${m.id}" data-price="${numPrice}" data-title="${m.nombre} (${m.dia})" onchange="updatePassSummary()">
                             <div>
-                                <div style="font-weight:600; font-size:0.83rem;">${escapeHtml(m.nombre)}</div>
-                                <div style="font-size:0.72rem; color:var(--text-muted);">${escapeHtml(m.dia)} • ${escapeHtml(m.salon)}</div>
+                                <div style="font-weight:600; font-size:0.83rem;">${m.nombre}</div>
+                                <div style="font-size:0.72rem; color:var(--text-muted);">${m.dia} • ${m.salon}</div>
                             </div>
                         </div>
-                        <span class="badge-price">${escapeHtml(priceLabel)}</span>
+                        <span class="badge-price">${priceLabel}</span>
                     </label>
                 `;
             }).join('');
@@ -1948,7 +1790,7 @@
                 if (count === 0) {
                     summaryHtml = 'Seleccioná al menos 1 milonga para armar tu Súper Entrada.';
                 } else {
-                    summaryHtml = `<strong>${count} milonga(s) incluidas:</strong><br>` + checked.map(c => `• ${escapeHtml(c.dataset.title)}`).join('<br>');
+                    summaryHtml = `<strong>${count} milonga(s) incluidas:</strong><br>` + checked.map(c => `• ${c.dataset.title}`).join('<br>');
                     waDetails = checked.map(c => `- ${c.dataset.title}`).join('\n');
                 }
             } else {
@@ -1959,7 +1801,7 @@
                     total = parseInt(selectedPlan.dataset.price, 10);
                     subtotal = Math.round(total * 1.4);
                     discountPct = entries === '4' ? 25 : (entries === '8' ? 33 : 42);
-                    summaryHtml = `<strong>${escapeHtml(selectedPlan.dataset.name)}</strong><br>• Válido por 30 días en milongas adheridas<br>• Acceso prioritario sin fila`;
+                    summaryHtml = `<strong>${selectedPlan.dataset.name}</strong><br>• Válido por 30 días en milongas adheridas<br>• Acceso prioritario sin fila`;
                     waDetails = `${selectedPlan.dataset.name} (${entries} ingresos mensuales)`;
                 }
             }
@@ -1986,19 +1828,19 @@
         function generateAndSavePass() {
             const holderName = document.getElementById('passHolderName').value.trim();
             if (!holderName) {
-                showToast('Ingresá el nombre y apellido del titular.', 'error');
+                alert('Por favor, ingresá el nombre y apellido del titular de la entrada.');
                 document.getElementById('passHolderName').focus();
                 return;
             }
             generatedTicketCode = 'TANGO-' + Math.floor(1000 + Math.random() * 9000);
             updatePassSummary();
-            showToast(`¡Súper Entrada #${generatedTicketCode} generada para ${holderName}!`);
+            alert(`¡Súper Entrada #${generatedTicketCode} generada a nombre de ${holderName}!`);
         }
 
         function setStoreFilter(category, ev) {
             activeStoreFilter = category;
             document.querySelectorAll('.pill-store-filter').forEach(btn => btn.classList.remove('active'));
-            if (ev && ev.target) ev.target.closest('button').classList.add('active');
+            if(ev && ev.target) ev.target.closest('button').classList.add('active');
             renderStoreItems();
         }
 
@@ -2007,12 +1849,12 @@
             if (!grid) return;
             const query = (document.getElementById('searchStoreInput')?.value || '').toLowerCase();
 
-            const filtered = storeItems.filter(item => {
+            let filtered = storeItems.filter(item => {
                 const matchCat = activeStoreFilter === 'Todos' || item.categoria === activeStoreFilter;
                 const matchText = !query ||
-                    (item.titulo || '').toLowerCase().includes(query) ||
-                    (item.descripcion || '').toLowerCase().includes(query) ||
-                    (item.vendedor || '').toLowerCase().includes(query) ||
+                    item.titulo.toLowerCase().includes(query) ||
+                    item.descripcion.toLowerCase().includes(query) ||
+                    item.vendedor.toLowerCase().includes(query) ||
                     (item.zona && item.zona.toLowerCase().includes(query));
                 return matchCat && matchText;
             });
@@ -2029,29 +1871,29 @@
             }
 
             grid.innerHTML = filtered.map(item => {
-                const imgSrc = sanitizeUrl(item.imagen_url) !== '#' ? sanitizeUrl(item.imagen_url) : FALLBACK_STORE_IMG;
+                const imgSrc = item.imagen_url || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80';
                 const cleanPhone = (item.whatsapp || '5491124082960').replace(/\D/g, '');
                 const waText = encodeURIComponent(`Hola! Vi tu publicación "${item.titulo}" en Info Milonguera BA y me gustaría consultar.`);
                 const waLink = `https://wa.me/${cleanPhone}?text=${waText}`;
 
                 return `
                     <div class="store-card">
-                        <div class="store-img-container" onclick="openStoreDetail('${escapeHtml(item.id)}')">
-                            <span class="flyer-day-badge">${escapeHtml(item.categoria)}</span>
-                            <img src="${imgSrc}" alt="${escapeHtml(item.titulo)}" loading="lazy">
+                        <div class="store-img-container" onclick="openStoreDetail('${item.id}')">
+                            <span class="flyer-day-badge">${item.categoria}</span>
+                            <img src="${imgSrc}" alt="${item.titulo}">
                         </div>
                         <div class="flyer-info">
                             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
-                                <h4>${escapeHtml(item.titulo)}</h4>
-                                <span class="badge-price">${escapeHtml(item.precio)}</span>
+                                <h4>${item.titulo}</h4>
+                                <span class="badge-price">${item.precio}</span>
                             </div>
-                            <p class="store-desc">${escapeHtml(item.descripcion)}</p>
-                            <div class="flyer-meta"><i class="fa-solid fa-user-tie"></i> <span>${escapeHtml(item.vendedor)}</span></div>
-                            ${item.zona ? `<div class="flyer-meta"><i class="fa-solid fa-location-dot"></i> <span>${escapeHtml(item.zona)}</span></div>` : ''}
+                            <p class="store-desc">${item.descripcion}</p>
+                            <div class="flyer-meta"><i class="fa-solid fa-user-tie"></i> <span>${item.vendedor}</span></div>
+                            ${item.zona ? `<div class="flyer-meta"><i class="fa-solid fa-location-dot"></i> <span>${item.zona}</span></div>` : ''}
                             <div class="card-footer" style="margin-top: 0.6rem; padding-top: 0.6rem;">
-                                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Consultar</a>
+                                <a href="${waLink}" target="_blank" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Consultar</a>
                                 <div class="action-btns">
-                                    <button type="button" class="btn-action-sm" onclick="openStoreDetail('${escapeHtml(item.id)}')" title="Ver detalle"><i class="fa-solid fa-expand"></i></button>
+                                    <button class="btn-action-sm" onclick="openStoreDetail('${item.id}')" title="Ver detalle"><i class="fa-solid fa-expand"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -2063,7 +1905,7 @@
         function openStoreDetail(id) {
             const item = storeItems.find(x => x.id === id);
             if (!item) return;
-            const imgSrc = sanitizeUrl(item.imagen_url) !== '#' ? sanitizeUrl(item.imagen_url) : FALLBACK_STORE_IMG;
+            const imgSrc = item.imagen_url || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80';
             const cleanPhone = (item.whatsapp || '5491124082960').replace(/\D/g, '');
             const waText = encodeURIComponent(`Hola! Vi tu publicación "${item.titulo}" en Info Milonguera BA y me gustaría consultar.`);
             const waLink = `https://wa.me/${cleanPhone}?text=${waText}`;
@@ -2071,18 +1913,18 @@
             document.getElementById('modalFlyerTitle').innerText = `${item.titulo} (${item.categoria})`;
             document.getElementById('modalFlyerBody').innerHTML = `
                 <div style="text-align: center; margin-bottom: 1rem;">
-                    <img src="${imgSrc}" alt="${escapeHtml(item.titulo)}" style="max-width: 100%; max-height: 380px; border-radius: 10px; border: 1px solid var(--border-color);">
+                    <img src="${imgSrc}" style="max-width: 100%; max-height: 380px; border-radius: 10px; border: 1px solid var(--border-color);">
                 </div>
                 <div class="card-details">
-                    <div class="detail-row"><i class="fa-solid fa-dollar-sign"></i> <span><strong>Precio:</strong> ${escapeHtml(item.precio)}</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-user-tie"></i> <span><strong>Ofrece:</strong> ${escapeHtml(item.vendedor)}</span></div>
-                    ${item.zona ? `<div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span><strong>Ubicación / Envíos:</strong> ${escapeHtml(item.zona)}</span></div>` : ''}
+                    <div class="detail-row"><i class="fa-solid fa-dollar-sign"></i> <span><strong>Precio:</strong> ${item.precio}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-user-tie"></i> <span><strong>Ofrece:</strong> ${item.vendedor}</span></div>
+                    ${item.zona ? `<div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span><strong>Ubicación / Envíos:</strong> ${item.zona}</span></div>` : ''}
                     <div style="margin-top: 0.5rem; padding: 0.75rem; background: var(--bg-surface); border-radius: 10px; color: var(--text-main); font-size: 0.85rem; white-space: pre-line;">
-                        ${escapeHtml(item.descripcion)}
+                        ${item.descripcion}
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;"><i class="fa-brands fa-whatsapp"></i> Contactar por WhatsApp</a>
+                    <a href="${waLink}" target="_blank" class="btn-whatsapp" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;"><i class="fa-brands fa-whatsapp"></i> Contactar por WhatsApp</a>
                 </div>
             `;
             document.getElementById('flyerDetailModal').classList.add('active');
@@ -2092,12 +1934,7 @@
             const grid = document.getElementById('flyersGrid');
             if (!grid) return;
             const query = (document.getElementById('searchFlyerInput')?.value || '').toLowerCase();
-            const items = milongas.filter(m =>
-                !query ||
-                (m.nombre || '').toLowerCase().includes(query) ||
-                (m.dia || '').toLowerCase().includes(query) ||
-                (m.salon || '').toLowerCase().includes(query)
-            );
+            let items = milongas.filter(m => !query || m.nombre.toLowerCase().includes(query) || m.dia.toLowerCase().includes(query) || m.salon.toLowerCase().includes(query));
 
             if (items.length === 0) {
                 grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-images" style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent);"></i><p>No se encontraron flyers cargados con ese criterio.</p></div>`;
@@ -2105,23 +1942,23 @@
             }
 
             grid.innerHTML = items.map(m => {
-                const imgSrc = sanitizeUrl(m.flyer_url) !== '#' ? sanitizeUrl(m.flyer_url) : FALLBACK_FLYER_IMG;
+                const imgSrc = m.flyer_url || 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
                 return `
                     <div class="flyer-card">
-                        <div class="flyer-img-container" onclick="openFlyerDetail('${escapeHtml(m.id)}')">
-                            <span class="flyer-day-badge">${escapeHtml(m.dia)}</span>
-                            <img src="${imgSrc}" alt="${escapeHtml(m.nombre)}" loading="lazy">
+                        <div class="flyer-img-container" onclick="openFlyerDetail('${m.id}')">
+                            <span class="flyer-day-badge">${m.dia}</span>
+                            <img src="${imgSrc}" alt="${m.nombre}">
                         </div>
                         <div class="flyer-info">
-                            <h4>${escapeHtml(m.nombre)}</h4>
-                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${escapeHtml(m.salon)}</span></div>
-                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${escapeHtml(m.milonga)}</span></div>
-                            <div class="flyer-meta"><i class="fa-solid fa-location-dot"></i> <span>${escapeHtml(m.direccion)}</span></div>
+                            <h4>${m.nombre}</h4>
+                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${m.salon}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${m.milonga}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion}</span></div>
                             <div class="card-footer" style="margin-top: 0.5rem; padding-top: 0.5rem;">
-                                <span class="badge-price">${escapeHtml(m.tipo)}</span>
+                                <span class="badge-price">${m.tipo}</span>
                                 <div class="action-btns">
-                                    <button type="button" class="btn-action-sm" onclick="openFlyerDetail('${escapeHtml(m.id)}')" title="Ver ficha completa"><i class="fa-solid fa-expand"></i></button>
-                                    <button type="button" class="btn-action-sm" onclick="shareMilonga('${escapeHtml(m.id)}')" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                                    <button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ver ficha completa"><i class="fa-solid fa-expand"></i></button>
+                                    <button class="btn-action-sm" onclick="shareMilonga('${m.id}')" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -2133,25 +1970,23 @@
         function openFlyerDetail(id) {
             const m = milongas.find(x => x.id === id);
             if (!m) return;
-            const imgSrc = sanitizeUrl(m.flyer_url) !== '#' ? sanitizeUrl(m.flyer_url) : FALLBACK_FLYER_IMG;
-            const mapHref = sanitizeUrl(m.map_link || m.mapLink);
-
+            const imgSrc = m.flyer_url || 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
             document.getElementById('modalFlyerTitle').innerText = `${m.nombre} (${m.dia})`;
             document.getElementById('modalFlyerBody').innerHTML = `
                 <div style="text-align: center; margin-bottom: 1rem;">
-                    <img src="${imgSrc}" alt="${escapeHtml(m.nombre)}" style="max-width: 100%; max-height: 420px; border-radius: 10px; border: 1px solid var(--border-color);">
+                    <img src="${imgSrc}" style="max-width: 100%; max-height: 420px; border-radius: 10px; border: 1px solid var(--border-color);">
                 </div>
                 <div class="card-details">
-                    <div class="detail-row"><i class="fa-solid fa-building"></i> <span><strong>Salón:</strong> ${escapeHtml(m.salon)}</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Clase:</strong> ${escapeHtml(m.clase || 'Sin clase previa')}</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Milonga:</strong> ${escapeHtml(m.milonga)}</span></div>
-                    ${m.artista ? `<div class="detail-row"><i class="fa-solid fa-drum"></i> <span><strong>Artista/Orquesta:</strong> ${escapeHtml(m.artista)}</span></div>` : ''}
-                    <div class="detail-row"><i class="fa-solid fa-ticket"></i> <span><strong>Entrada:</strong> ${escapeHtml(m.tipo)} (${escapeHtml(m.precio || '')})</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-users"></i> <span><strong>Organiza:</strong> ${escapeHtml(m.organizador)}</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${escapeHtml(m.direccion)}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-building"></i> <span><strong>Salón:</strong> ${m.salon}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Clase:</strong> ${m.clase || 'Sin clase previa'}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Milonga:</strong> ${m.milonga}</span></div>
+                    ${m.artista ? `<div class="detail-row"><i class="fa-solid fa-drum"></i> <span><strong>Artista/Orquesta:</strong> ${m.artista}</span></div>` : ''}
+                    <div class="detail-row"><i class="fa-solid fa-ticket"></i> <span><strong>Entrada:</strong> ${m.tipo} (${m.precio})</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-users"></i> <span><strong>Organiza:</strong> ${m.organizador}</span></div>
+                    <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion}</span></div>
                 </div>
                 <div class="modal-footer">
-                    <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="btn-primary"><i class="fa-solid fa-map-location-dot"></i> Abrir en Google Maps</a>
+                    <a href="${m.map_link || m.mapLink}" target="_blank" class="btn-primary"><i class="fa-solid fa-map-location-dot"></i> Abrir en Google Maps</a>
                 </div>
             `;
             document.getElementById('flyerDetailModal').classList.add('active');
@@ -2171,14 +2006,14 @@
 
         function updateThemeIcon(theme) {
             const icon = document.getElementById('themeIcon');
-            if (icon) icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            if(icon) icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         }
 
         function renderDaysPills() {
             const container = document.getElementById('daysPillsContainer');
-            if (!container) return;
+            if(!container) return;
             container.innerHTML = orderedDaysList.map(day => `
-                <button type="button" class="pill-day ${day === activeDay ? 'active' : ''}" onclick="selectDay('${day}')">${day}</button>
+                <button class="pill-day ${day === activeDay ? 'active' : ''}" onclick="selectDay('${day}')">${day}</button>
             `).join('');
         }
 
@@ -2186,14 +2021,14 @@
             activeDay = day;
             renderDaysPills();
             const banner = document.getElementById('currentBannerDate');
-            if (banner) banner.innerText = `CARTELERA DEL DÍA ${day.toUpperCase()} — 2026`;
+            if(banner) banner.innerText = `CARTELERA DEL DÍA ${day.toUpperCase()} — 2026`;
             renderMilongas();
         }
 
         function setFilter(value, ev) {
             activeFilter = value;
-            document.querySelectorAll('#filterPillsContainer .pill-filter').forEach(btn => btn.classList.remove('active'));
-            if (ev && ev.target) ev.target.closest('button').classList.add('active');
+            document.querySelectorAll('.filter-pills .pill-filter').forEach(btn => btn.classList.remove('active'));
+            if(ev && ev.target) ev.target.classList.add('active');
             renderMilongas();
         }
 
@@ -2201,7 +2036,7 @@
             const searchInput = document.getElementById('searchInput');
             const query = searchInput ? searchInput.value.toLowerCase() : '';
             const grid = document.getElementById('milongasGrid');
-            if (!grid) return;
+            if(!grid) return;
 
             let filtered = milongas.filter(m => m.dia === activeDay);
 
@@ -2225,48 +2060,46 @@
             else if (activeFilter === 'orquesta') filtered = filtered.filter(m => m.artista && m.artista.trim() !== '' && m.artista.toLowerCase() !== 'sin artista');
 
             if (query) {
-                filtered = filtered.filter(m =>
-                    (m.nombre || '').toLowerCase().includes(query) ||
-                    (m.salon || '').toLowerCase().includes(query) ||
-                    (m.organizador || '').toLowerCase().includes(query) ||
+                filtered = filtered.filter(m => 
+                    m.nombre.toLowerCase().includes(query) ||
+                    m.salon.toLowerCase().includes(query) ||
+                    m.organizador.toLowerCase().includes(query) ||
                     (m.artista && m.artista.toLowerCase().includes(query)) ||
-                    (m.direccion || '').toLowerCase().includes(query)
+                    m.direccion.toLowerCase().includes(query)
                 );
             }
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-compact-disc" style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent);"></i><p>No hay milongas programadas para el día ${escapeHtml(activeDay)} con los filtros seleccionados.</p></div>`;
+                grid.innerHTML = `<div class="empty-state"><i class="fa-solid fa-compact-disc fa-spin" style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent);"></i><p>No hay milongas programadas para el día ${activeDay} con los filtros seleccionados.</p></div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(m => {
                 const isHidden = hiddenMilongaIds.includes(m.id);
-                const mapHref = sanitizeUrl(m.map_link || m.mapLink);
-                const priceBadge = m.precio && m.precio !== m.tipo ? `${m.tipo} (${m.precio})` : m.tipo;
                 return `
                     <div class="milonga-card" style="${isHidden ? 'opacity: 0.65; border-style: dashed;' : ''}">
                         <div>
                             <div class="card-header">
                                 <div class="card-title-group">
-                                    <h3>${escapeHtml(m.nombre)}</h3>
-                                    <div class="card-salon"><i class="fa-solid fa-building"></i> ${escapeHtml(m.salon)}</div>
+                                    <h3>${m.nombre}</h3>
+                                    <div class="card-salon"><i class="fa-solid fa-building"></i> ${m.salon}</div>
                                 </div>
-                                <span class="badge-price">${escapeHtml(priceBadge)}</span>
+                                <span class="badge-price">${m.tipo} (${m.precio})</span>
                             </div>
                             <div class="card-details">
-                                <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Clase:</strong> ${escapeHtml(m.clase || 'Sin clase previa')}</span></div>
-                                <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Milonga:</strong> ${escapeHtml(m.milonga)}</span></div>
-                                ${m.artista ? `<div class="detail-row"><i class="fa-solid fa-drum"></i> <span><strong>Artista/Orquesta:</strong> ${escapeHtml(m.artista)}</span></div>` : ''}
-                                <div class="detail-row"><i class="fa-solid fa-users"></i> <span><strong>Org:</strong> ${escapeHtml(m.organizador)}</span></div>
-                                <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${escapeHtml(m.direccion)}</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span><strong>Clase:</strong> ${m.clase || 'Sin clase previa'}</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Milonga:</strong> ${m.milonga}</span></div>
+                                ${m.artista ? `<div class="detail-row"><i class="fa-solid fa-drum"></i> <span><strong>Artista/Orquesta:</strong> ${m.artista}</span></div>` : ''}
+                                <div class="detail-row"><i class="fa-solid fa-users"></i> <span><strong>Org:</strong> ${m.organizador}</span></div>
+                                <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion}</span></div>
                             </div>
                         </div>
                         <div class="card-footer">
-                            <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="map-link"><i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps</a>
+                            <a href="${m.map_link || m.mapLink}" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps</a>
                             <div class="action-btns">
-                                ${m.flyer_url ? `<button type="button" class="btn-action-sm" onclick="openFlyerDetail('${escapeHtml(m.id)}')" title="Ver Flyer"><i class="fa-solid fa-image"></i></button>` : ''}
-                                <button type="button" class="btn-action-sm" onclick="shareMilonga('${escapeHtml(m.id)}')" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
-                                <button type="button" class="btn-action-sm" onclick="hidePassedMilonga('${escapeHtml(m.id)}')" title="Ocultar milonga (ya pasó)"><i class="fa-solid fa-eye-slash"></i></button>
+                                ${m.flyer_url ? `<button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ver Flyer"><i class="fa-solid fa-image"></i></button>` : ''}
+                                <button class="btn-action-sm" onclick="shareMilonga('${m.id}')" title="Compartir"><i class="fa-solid fa-share-nodes"></i></button>
+                                <button class="btn-action-sm" onclick="hidePassedMilonga('${m.id}')" title="Ocultar milonga (ya pasó)"><i class="fa-solid fa-eye-slash"></i></button>
                             </div>
                         </div>
                     </div>
@@ -2297,10 +2130,9 @@
                 localStorage.setItem('tango_current_user', JSON.stringify(currentUser));
                 closeLoginModal();
                 updateAuthUI();
-                showToast(`Bienvenido/a, ${found.username}.`);
                 switchView('dashboard');
             } else {
-                showToast('Usuario o contraseña incorrectos.', 'error');
+                alert('Usuario o contraseña incorrectos.');
             }
         }
 
@@ -2308,7 +2140,6 @@
             currentUser = null;
             localStorage.removeItem('tango_current_user');
             updateAuthUI();
-            showToast('Sesión cerrada.');
             switchView('public');
         }
 
@@ -2355,9 +2186,9 @@
             document.getElementById('tabStore').className = `tab-btn ${tab === 'store' ? 'active' : ''}`;
             document.getElementById('tabNewStore').className = `tab-btn ${tab === 'newStore' ? 'active' : ''}`;
             document.getElementById('tabMilongueros').className = `tab-btn ${tab === 'milongueros' ? 'active' : ''}`;
-
+            
             const usersTabBtn = document.getElementById('tabUsers');
-            if (usersTabBtn && usersTabBtn.style.display !== 'none') usersTabBtn.className = `tab-btn ${tab === 'users' ? 'active' : ''}`;
+            if(usersTabBtn && usersTabBtn.style.display !== 'none') usersTabBtn.className = `tab-btn ${tab === 'users' ? 'active' : ''}`;
 
             if (tab === 'new') {
                 document.getElementById('formTitle').innerText = 'Cargar Nueva Milonga';
@@ -2365,7 +2196,6 @@
                 document.getElementById('editMilongaId').value = '';
                 document.getElementById('mFlyerBase64').value = '';
                 document.getElementById('flyerPreview').style.display = 'none';
-                togglePrecioInput();
             }
 
             if (tab === 'newStore') {
@@ -2385,12 +2215,12 @@
         function togglePrecioInput() {
             const tipo = document.getElementById('mTipoPrecio').value;
             const grupo = document.getElementById('grupoPrecio');
-            if (grupo) grupo.style.display = tipo === 'A la gorra' ? 'none' : 'block';
+            if(grupo) grupo.style.display = tipo === 'A la gorra' ? 'none' : 'block';
         }
 
         function renderAdminMilongas() {
             const grid = document.getElementById('adminMilongasGrid');
-            if (!grid) return;
+            if(!grid) return;
             let list = milongas;
             if (currentUser && currentUser.role !== 'admin') list = milongas.filter(m => m.owner === currentUser.username);
 
@@ -2404,23 +2234,23 @@
                     <div>
                         <div class="card-header">
                             <div class="card-title-group">
-                                <h3>${escapeHtml(m.nombre)} (${escapeHtml(m.dia)})</h3>
-                                <div class="card-salon"><i class="fa-solid fa-building"></i> ${escapeHtml(m.salon)}</div>
+                                <h3>${m.nombre} (${m.dia})</h3>
+                                <div class="card-salon"><i class="fa-solid fa-building"></i> ${m.salon}</div>
                             </div>
-                            <span class="badge-price">${escapeHtml(m.tipo)}</span>
+                            <span class="badge-price">${m.tipo}</span>
                         </div>
                         <div class="card-details">
-                            <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span>${escapeHtml(m.clase || 'Sin clase')}</span></div>
-                            <div class="detail-row"><i class="fa-solid fa-music"></i> <span>${escapeHtml(m.milonga)}</span></div>
+                            <div class="detail-row"><i class="fa-solid fa-graduation-cap"></i> <span>${m.clase || 'Sin clase'}</span></div>
+                            <div class="detail-row"><i class="fa-solid fa-music"></i> <span>${m.milonga}</span></div>
                             <div class="detail-row"><i class="fa-solid fa-image"></i> <span>${m.flyer_url ? 'Con flyer cargado' : 'Sin foto/flyer'}</span></div>
                         </div>
                     </div>
                     <div class="card-footer">
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${escapeHtml(m.owner || 'admin')}</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${m.owner}</span>
                         <div class="action-btns">
-                            <button type="button" class="btn-action-sm" onclick="copyMilonga('${escapeHtml(m.id)}')" title="Copiar milonga"><i class="fa-solid fa-copy"></i></button>
-                            <button type="button" class="btn-action-sm" onclick="editMilonga('${escapeHtml(m.id)}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                            <button type="button" class="btn-action-sm" onclick="deleteMilonga('${escapeHtml(m.id)}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                            <button class="btn-action-sm" onclick="copyMilonga('${m.id}')" title="Copiar milonga"><i class="fa-solid fa-copy"></i></button>
+                            <button class="btn-action-sm" onclick="editMilonga('${m.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-action-sm" onclick="deleteMilonga('${m.id}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 </div>
@@ -2429,7 +2259,6 @@
 
         async function saveMilonga(event) {
             event.preventDefault();
-            const btn = document.getElementById('btnSaveMilonga');
             const id = document.getElementById('editMilongaId').value;
             const milongaId = id || 'm_' + Date.now();
             const existing = id ? milongas.find(x => x.id === id) : null;
@@ -2444,46 +2273,37 @@
             const data = {
                 ...(existing || {}),
                 id: milongaId,
-                nombre: document.getElementById('mNombre').value.trim(),
-                salon: document.getElementById('mSalon').value.trim(),
-                dia: document.getElementById('mDia').value,
-                organizador: document.getElementById('mOrganizador').value.trim(),
-                clase: document.getElementById('mClase').value.trim(),
-                milonga: document.getElementById('mMilonga').value.trim(),
-                artista: document.getElementById('mArtista').value.trim(),
-                tipo: tipoSeleccionado,
+                nombre: document.getElementById('mNombre').value.trim() || (existing ? existing.nombre : ''),
+                salon: document.getElementById('mSalon').value.trim() || (existing ? existing.salon : ''),
+                dia: document.getElementById('mDia').value || (existing ? existing.dia : 'Viernes'),
+                organizador: document.getElementById('mOrganizador').value.trim() || (existing ? existing.organizador : ''),
+                clase: document.getElementById('mClase').value.trim() || (existing ? (existing.clase || '') : ''),
+                milonga: document.getElementById('mMilonga').value.trim() || (existing ? existing.milonga : ''),
+                artista: document.getElementById('mArtista').value.trim() || (existing ? (existing.artista || '') : ''),
+                tipo: tipoSeleccionado || (existing ? existing.tipo : 'Con entrada'),
                 precio: precioFinal,
-                direccion: document.getElementById('mDireccion').value.trim(),
-                map_link: document.getElementById('mMapLink').value.trim(),
+                direccion: document.getElementById('mDireccion').value.trim() || (existing ? existing.direccion : ''),
+                map_link: document.getElementById('mMapLink').value.trim() || (existing ? (existing.map_link || existing.mapLink || '') : ''),
                 flyer_url: flyerBase64 || (existing ? (existing.flyer_url || existing.flyerUrl || '') : ''),
                 owner: existing ? existing.owner : (currentUser ? currentUser.username : 'admin')
             };
 
-            if (btn) btn.disabled = true;
-            try {
-                const { error } = await window.supabaseClient.from('milongas').upsert(data);
-                if (error) {
-                    showToast('Error al guardar en Supabase: ' + error.message, 'error');
-                    return;
-                }
-
-                const idx = milongas.findIndex(x => x.id === milongaId);
-                if (idx >= 0) milongas[idx] = data;
-                else milongas.unshift(data);
-
-                showToast('Milonga y flyer guardados con éxito.');
-                renderAdminMilongas();
-                renderMilongas();
-                renderFlyersGrid();
-                switchAdminTab('milongas');
-            } finally {
-                if (btn) btn.disabled = false;
+            const { error } = await window.supabaseClient.from('milongas').upsert(data);
+            if (error) {
+                alert('Error al guardar en Supabase: ' + error.message);
+                return;
             }
+
+            alert('Milonga y flyer guardados con éxito.');
+            location.reload();
         }
 
-        function populateMilongaForm(m, isCopy) {
-            document.getElementById('editMilongaId').value = isCopy ? '' : m.id;
-            document.getElementById('mNombre').value = isCopy ? `${m.nombre} (Copia)` : (m.nombre || '');
+        function editMilonga(id) {
+            const m = milongas.find(x => x.id === id);
+            if (!m) return;
+
+            document.getElementById('editMilongaId').value = m.id;
+            document.getElementById('mNombre').value = m.nombre || '';
             document.getElementById('mSalon').value = m.salon || '';
             document.getElementById('mDia').value = m.dia || 'Viernes';
             document.getElementById('mOrganizador').value = m.organizador || '';
@@ -2507,37 +2327,57 @@
             }
 
             togglePrecioInput();
-            document.getElementById('formTitle').innerText = isCopy ? 'Copiar Milonga (Nuevo Evento)' : 'Editar Milonga';
+            document.getElementById('formTitle').innerText = 'Editar Milonga';
             switchAdminTab('new');
-        }
-
-        function editMilonga(id) {
-            const m = milongas.find(x => x.id === id);
-            if (m) populateMilongaForm(m, false);
         }
 
         function copyMilonga(id) {
             const m = milongas.find(x => x.id === id);
-            if (m) populateMilongaForm(m, true);
+            if (!m) return;
+
+            document.getElementById('editMilongaId').value = '';
+            document.getElementById('mNombre').value = `${m.nombre} (Copia)`;
+            document.getElementById('mSalon').value = m.salon || '';
+            document.getElementById('mDia').value = m.dia || 'Viernes';
+            document.getElementById('mOrganizador').value = m.organizador || '';
+            document.getElementById('mClase').value = m.clase || '';
+            document.getElementById('mMilonga').value = m.milonga || '';
+            document.getElementById('mArtista').value = m.artista || '';
+            document.getElementById('mTipoPrecio').value = m.tipo || 'Con entrada';
+            document.getElementById('mPrecio').value = m.precio || '';
+            document.getElementById('mDireccion').value = m.direccion || '';
+            document.getElementById('mMapLink').value = m.map_link || m.mapLink || '';
+
+            const preview = document.getElementById('flyerPreview');
+            const flyerVal = m.flyer_url || m.flyerUrl || '';
+            if (flyerVal) {
+                document.getElementById('mFlyerBase64').value = flyerVal;
+                preview.src = flyerVal;
+                preview.style.display = 'block';
+            } else {
+                document.getElementById('mFlyerBase64').value = '';
+                preview.style.display = 'none';
+            }
+
+            togglePrecioInput();
+            document.getElementById('formTitle').innerText = 'Copiar Milonga (Nuevo Evento)';
+            switchAdminTab('new');
         }
 
         async function deleteMilonga(id) {
-            if (!confirm('¿Estás seguro de eliminar esta milonga?')) return;
-            const { error } = await window.supabaseClient.from('milongas').delete().eq('id', id);
-            if (error) {
-                showToast('Error al eliminar: ' + error.message, 'error');
-                return;
+            if (confirm('¿Estás seguro de eliminar esta milonga?')) {
+                const { error } = await window.supabaseClient.from('milongas').delete().eq('id', id);
+                if (error) {
+                    alert('Error al eliminar: ' + error.message);
+                    return;
+                }
+                location.reload();
             }
-            milongas = milongas.filter(x => x.id !== id);
-            showToast('Milonga eliminada.');
-            renderAdminMilongas();
-            renderMilongas();
-            renderFlyersGrid();
         }
 
         function renderAdminStore() {
             const grid = document.getElementById('adminStoreGrid');
-            if (!grid) return;
+            if(!grid) return;
 
             let list = storeItems;
             if (currentUser && currentUser.role !== 'admin') list = storeItems.filter(item => item.owner === currentUser.username);
@@ -2552,22 +2392,22 @@
                     <div>
                         <div class="card-header">
                             <div class="card-title-group">
-                                <h3>${escapeHtml(item.titulo)}</h3>
-                                <div class="card-salon"><i class="fa-solid fa-layer-group"></i> ${escapeHtml(item.categoria)}</div>
+                                <h3>${item.titulo}</h3>
+                                <div class="card-salon"><i class="fa-solid fa-layer-group"></i> ${item.categoria}</div>
                             </div>
-                            <span class="badge-price">${escapeHtml(item.precio)}</span>
+                            <span class="badge-price">${item.precio}</span>
                         </div>
                         <div class="card-details">
-                            <div class="detail-row"><i class="fa-solid fa-user-tie"></i> <span>${escapeHtml(item.vendedor)}</span></div>
-                            <div class="detail-row"><i class="fa-brands fa-whatsapp"></i> <span>${escapeHtml(item.whatsapp)}</span></div>
+                            <div class="detail-row"><i class="fa-solid fa-user-tie"></i> <span>${item.vendedor}</span></div>
+                            <div class="detail-row"><i class="fa-brands fa-whatsapp"></i> <span>${item.whatsapp}</span></div>
                             <div class="detail-row"><i class="fa-solid fa-image"></i> <span>${item.imagen_url ? 'Con imagen cargada' : 'Sin imagen'}</span></div>
                         </div>
                     </div>
                     <div class="card-footer">
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${escapeHtml(item.owner || 'admin')}</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Por: ${item.owner}</span>
                         <div class="action-btns">
-                            <button type="button" class="btn-action-sm" onclick="editStoreItem('${escapeHtml(item.id)}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                            <button type="button" class="btn-action-sm" onclick="deleteStoreItem('${escapeHtml(item.id)}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                            <button class="btn-action-sm" onclick="editStoreItem('${item.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-action-sm" onclick="deleteStoreItem('${item.id}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 </div>
@@ -2576,7 +2416,6 @@
 
         async function saveStoreItem(event) {
             event.preventDefault();
-            const btn = document.getElementById('btnSaveStore');
             const id = document.getElementById('editStoreId').value;
             const itemId = id || 's_' + Date.now();
             const existing = id ? storeItems.find(x => x.id === id) : null;
@@ -2584,39 +2423,31 @@
 
             const data = {
                 id: itemId,
-                titulo: document.getElementById('sTitulo').value.trim(),
+                titulo: document.getElementById('sTitulo').value,
                 categoria: document.getElementById('sCategoria').value,
-                precio: document.getElementById('sPrecio').value.trim(),
-                whatsapp: document.getElementById('sWhatsapp').value.trim(),
-                vendedor: document.getElementById('sVendedor').value.trim(),
-                zona: document.getElementById('sZona').value.trim(),
-                descripcion: document.getElementById('sDescripcion').value.trim(),
+                precio: document.getElementById('sPrecio').value,
+                whatsapp: document.getElementById('sWhatsapp').value,
+                vendedor: document.getElementById('sVendedor').value,
+                zona: document.getElementById('sZona').value,
+                descripcion: document.getElementById('sDescripcion').value,
                 imagen_url: imgBase64 || (existing ? existing.imagen_url : ''),
-                owner: existing ? existing.owner : (currentUser ? currentUser.username : 'admin')
+                owner: existing ? existing.owner : currentUser.username
             };
 
-            if (btn) btn.disabled = true;
-            try {
-                const { error } = await window.supabaseClient.from('ventas').upsert(data);
-                if (error) {
-                    console.warn("Guardando localmente:", error.message);
-                    const idx = storeItems.findIndex(x => x.id === itemId);
-                    if (idx >= 0) storeItems[idx] = data;
-                    else storeItems.unshift(data);
-                    localStorage.setItem('tango_store_items', JSON.stringify(storeItems));
-                    showToast('Publicación guardada localmente.');
-                } else {
-                    const idx = storeItems.findIndex(x => x.id === itemId);
-                    if (idx >= 0) storeItems[idx] = data;
-                    else storeItems.unshift(data);
-                    showToast('Producto o servicio publicado en Supabase.');
-                }
-                renderAdminStore();
-                renderStoreItems();
+            const { error } = await window.supabaseClient.from('ventas').upsert(data);
+            
+            if (error) {
+                console.warn("Guardando localmente:", error.message);
+                if (existing) storeItems[storeItems.findIndex(x => x.id === id)] = data;
+                else storeItems.unshift(data);
+                localStorage.setItem('tango_store_items', JSON.stringify(storeItems));
+                alert('Publicación guardada localmente con éxito.');
                 switchAdminTab('store');
-            } finally {
-                if (btn) btn.disabled = false;
+                return;
             }
+
+            alert('Producto o servicio publicado en Supabase con éxito.');
+            location.reload();
         }
 
         function editStoreItem(id) {
@@ -2624,13 +2455,13 @@
             if (!item) return;
 
             document.getElementById('editStoreId').value = item.id;
-            document.getElementById('sTitulo').value = item.titulo || '';
-            document.getElementById('sCategoria').value = item.categoria || 'Otros';
-            document.getElementById('sPrecio').value = item.precio || '';
-            document.getElementById('sWhatsapp').value = item.whatsapp || '';
-            document.getElementById('sVendedor').value = item.vendedor || '';
+            document.getElementById('sTitulo').value = item.titulo;
+            document.getElementById('sCategoria').value = item.categoria;
+            document.getElementById('sPrecio').value = item.precio;
+            document.getElementById('sWhatsapp').value = item.whatsapp;
+            document.getElementById('sVendedor').value = item.vendedor;
             document.getElementById('sZona').value = item.zona || '';
-            document.getElementById('sDescripcion').value = item.descripcion || '';
+            document.getElementById('sDescripcion').value = item.descripcion;
 
             const preview = document.getElementById('storeImagePreview');
             if (item.imagen_url) {
@@ -2647,32 +2478,29 @@
         }
 
         async function deleteStoreItem(id) {
-            if (!confirm('¿Estás seguro de eliminar esta publicación de la tienda?')) return;
-            const { error } = await window.supabaseClient.from('ventas').delete().eq('id', id);
-            if (error) {
-                storeItems = storeItems.filter(x => x.id !== id);
-                localStorage.setItem('tango_store_items', JSON.stringify(storeItems));
-                showToast('Publicación eliminada localmente.');
-                renderAdminStore();
-                renderStoreItems();
-                return;
+            if (confirm('¿Estás seguro de eliminar esta publicación de la tienda?')) {
+                const { error } = await window.supabaseClient.from('ventas').delete().eq('id', id);
+                if (error) {
+                    storeItems = storeItems.filter(x => x.id !== id);
+                    localStorage.setItem('tango_store_items', JSON.stringify(storeItems));
+                    renderAdminStore();
+                    return;
+                }
+                location.reload();
             }
-            storeItems = storeItems.filter(x => x.id !== id);
-            showToast('Publicación eliminada.');
-            renderAdminStore();
-            renderStoreItems();
         }
 
         function renderUsersList() {
             const container = document.getElementById('usersListContainer');
-            if (!container) return;
+            if(!container) return;
             container.innerHTML = users.map(u => `
                 <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
                     <div>
-                        <strong>${escapeHtml(u.username)}</strong> <span style="font-size: 0.72rem; color: var(--accent);">(${escapeHtml(u.role)})</span>
+                        <strong>${u.username}</strong> <span style="font-size: 0.72rem; color: var(--accent);">(${u.role})</span>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Pass: ${u.pass}</div>
                     </div>
                     <div class="action-btns">
-                        <button type="button" class="btn-action-sm" onclick="deleteUser('${escapeHtml(u.username)}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                        <button class="btn-action-sm" onclick="deleteUser('${u.username}')" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>
             `).join('');
@@ -2693,64 +2521,47 @@
             const role = document.getElementById('uRole').value;
 
             if (users.some(x => x.username === username)) {
-                showToast('El usuario ya existe.', 'error');
+                alert('El usuario ya existe.');
                 return;
             }
 
             const { error } = await window.supabaseClient.from('users').insert({ username, pass, role });
             if (error) {
-                showToast('Error al crear usuario: ' + error.message, 'error');
+                alert('Error al crear usuario: ' + error.message);
                 return;
             }
 
-            users.push({ username, pass, role });
             closeUserModal();
-            renderUsersList();
-            showToast(`Usuario ${username} creado.`);
+            location.reload();
         }
 
         async function deleteUser(username) {
             if (username === 'admin') {
-                showToast('No se puede eliminar al administrador principal.', 'error');
+                alert('No se puede eliminar al administrador principal.');
                 return;
             }
-            if (!confirm(`¿Eliminar usuario ${username}?`)) return;
-            const { error } = await window.supabaseClient.from('users').delete().eq('username', username);
-            if (error) {
-                showToast('Error al eliminar usuario: ' + error.message, 'error');
-                return;
+            if (confirm(`¿Eliminar usuario ${username}?`)) {
+                const { error } = await window.supabaseClient.from('users').delete().eq('username', username);
+                if (error) {
+                    alert('Error al eliminar usuario: ' + error.message);
+                    return;
+                }
+                location.reload();
             }
-            users = users.filter(u => u.username !== username);
-            renderUsersList();
-            showToast(`Usuario ${username} eliminado.`);
         }
 
         function shareMilonga(id) {
             const m = milongas.find(x => x.id === id);
             if (!m) return;
             const text = `🕺 Milonga: ${m.nombre}\n📍 Salón: ${m.salon} (${m.direccion})\n📅 Día: ${m.dia}\n🎓 Clase: ${m.clase || 'Sin clase'}\n💃 Milonga: ${m.milonga}\n💵 Ingreso: ${m.tipo} (${m.precio})\n🗺️ Mapa: ${m.map_link || m.mapLink}`;
-
+            
             if (navigator.share) {
-                navigator.share({ title: m.nombre, text }).catch(() => {});
-            } else if (navigator.clipboard) {
-                navigator.clipboard.writeText(text).then(() => showToast('¡Información copiada para compartir!'));
+                navigator.share({ title: m.nombre, text: text }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text);
+                alert('¡Información copiada al portapapeles para compartir por WhatsApp!');
             }
         }
-
-        // Cerrar modales con Escape o clic fuera
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeFlyerModal();
-                closeLoginModal();
-                closeUserModal();
-            }
-        });
-
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
-                if (e.target === overlay) overlay.classList.remove('active');
-            });
-        });
     </script>
 </body>
 </html>
