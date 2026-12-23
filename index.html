@@ -1093,6 +1093,35 @@
                 <button class="tab-btn" onclick="logout()" style="margin-left: auto; color: var(--accent);">Cerrar Sesión</button>
             </div>
 
+            <div id="admin-visibility-panel" style="background: #1a1a1a; padding: 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #333;">
+  <h3 style="margin-top: 0; color: #f4c430;">👁️ Visibilidad de Secciones (ON / OFF)</h3>
+  <p style="font-size: 0.9rem; color: #aaa;">Apagá o prendé qué secciones ven los usuarios en la app.</p>
+
+  <div style="display: grid; gap: 10px; max-width: 400px;">
+    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+      <span>🛍️ Servicios / Tienda</span>
+      <input type="checkbox" class="section-toggle" data-section-id="servicios_tienda" checked>
+    </label>
+    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+      <span>🎟️ Súper Entradas / Abonos</span>
+      <input type="checkbox" class="section-toggle" data-section-id="super_entradas" checked>
+    </label>
+    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+      <span>👥 Usuarios Milongueros</span>
+      <input type="checkbox" class="section-toggle" data-section-id="usuarios_milongueros" checked>
+    </label>
+    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+      <span>📅 Cartelera por Día</span>
+      <input type="checkbox" class="section-toggle" data-section-id="cartelera_dia" checked>
+    </label>
+    <label style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+      <span>🖼️ Galería de Flyers</span>
+      <input type="checkbox" class="section-toggle" data-section-id="galeria_flyers" checked>
+    </label>
+  </div>
+</div>
+
+
             <div id="sectionMilongas">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                     <h3 id="dashboardTitle" style="font-size: 1rem; font-weight: 700;">Gestión de Eventos</h3>
@@ -2600,6 +2629,83 @@
                 alert('¡Información copiada al portapapeles para compartir por WhatsApp!');
             }
         }
+
+        // Mapeá cada clave con el ID del contenedor/botón de menú en tu HTML
+const SECTION_DOM_MAP = {
+  servicios_tienda: ['seccion-tienda', 'nav-tienda'],
+  super_entradas: ['seccion-entradas', 'nav-entradas'],
+  usuarios_milongueros: ['seccion-milongueros', 'nav-milongueros'],
+  cartelera_dia: ['seccion-cartelera', 'nav-cartelera'],
+  galeria_flyers: ['seccion-flyers', 'nav-flyers']
+};
+
+// Aplica la visibilidad en pantalla y sincroniza los checkboxes del admin
+function applySectionVisibility(configMap) {
+  Object.entries(SECTION_DOM_MAP).forEach(([key, domIds]) => {
+    const isVisible = configMap[key] !== false; // Por defecto true
+
+    // Ocultar o mostrar secciones y pestañas del menú
+    domIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = isVisible ? '' : 'none';
+    });
+
+    // Actualizar estado del checkbox en el panel de admin
+    const toggle = document.querySelector(`.section-toggle[data-section-id="${key}"]`);
+    if (toggle) toggle.checked = isVisible;
+  });
+}
+
+// Cargar configuración al iniciar la app
+async function loadSectionVisibility() {
+  let configMap = JSON.parse(localStorage.getItem('tango_section_visibility') || '{}');
+
+  try {
+    const { data, error } = await supabase.from('app_config').select('id, visible');
+    if (!error && data) {
+      data.forEach(row => {
+        configMap[row.id] = row.visible;
+      });
+      localStorage.setItem('tango_section_visibility', JSON.stringify(configMap));
+    }
+  } catch (err) {
+    console.warn('No se pudo leer app_config de Supabase, usando caché local:', err);
+  }
+
+  applySectionVisibility(configMap);
+}
+
+// Guardar cambio cuando el admin prende o apaga un interruptor
+document.querySelectorAll('.section-toggle').forEach(toggle => {
+  toggle.addEventListener('change', async (e) => {
+    const sectionId = e.target.dataset.sectionId;
+    const isVisible = e.target.checked;
+
+    // 1. Actualizar UI y caché local inmediatamente
+    const configMap = JSON.parse(localStorage.getItem('tango_section_visibility') || '{}');
+    configMap[sectionId] = isVisible;
+    localStorage.setItem('tango_section_visibility', JSON.stringify(configMap));
+    applySectionVisibility(configMap);
+
+    // 2. Guardar en Supabase
+    try {
+      const { error } = await supabase
+        .from('app_config')
+        .upsert({ id: sectionId, visible: isVisible, updated_at: new Date().toISOString() });
+
+      if (error) {
+        console.error('Error guardando visibilidad en Supabase:', error);
+        alert('No se pudo guardar el cambio en la base de datos (revisá tu sesión o políticas RLS).');
+      }
+    } catch (err) {
+      console.error('Error de red al guardar visibilidad:', err);
+    }
+  });
+});
+
+// Ejecutar al cargar la página
+document.addEventListener('DOMContentLoaded', loadSectionVisibility);
+
     </script>
 </body>
 </html>
