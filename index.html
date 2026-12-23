@@ -162,7 +162,7 @@
         }
 
         main {
-            max-width: 1200px;
+            max-width: 1120px;
             width: 100%;
             margin: 0 auto;
             padding: 2rem 1.5rem;
@@ -243,8 +243,8 @@
         .controls-section {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2rem;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
         }
 
         @media(min-width: 768px) {
@@ -259,7 +259,8 @@
             display: flex;
             gap: 0.4rem;
             overflow-x: auto;
-            padding-bottom: 0.5rem;
+            padding-bottom: 0.35rem;
+            flex-wrap: wrap;
         }
 
         .pill-day {
@@ -301,7 +302,7 @@
 
         .search-bar {
             position: relative;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
         .search-bar input {
@@ -324,7 +325,194 @@
             font-size: 0.9rem;
         }
 
-        .milongas-grid, .flyers-grid, .store-grid {
+        /* === CARTELERA EDITORIAL (SOLO TEXTO, COMPACTA Y ESCANEABLE) === */
+        .editorial-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .slot-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .slot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.65rem 1.1rem;
+            background: var(--pill-bg);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .slot-count {
+            font-variant-numeric: tabular-nums;
+            padding: 0.1rem 0.5rem;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+        }
+
+        .editorial-row {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editorial-row:last-child {
+            border-bottom: none;
+        }
+
+        .editorial-row-main {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: inherit;
+            text-align: left;
+            padding: 0.95rem 1.1rem;
+            display: grid;
+            grid-template-columns: 78px 1fr auto;
+            gap: 0.9rem;
+            align-items: start;
+            cursor: pointer;
+        }
+
+        .editorial-row-main:hover {
+            background: rgba(37, 99, 235, 0.04);
+        }
+
+        .editorial-time {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+            padding-top: 0.1rem;
+        }
+
+        .editorial-body {
+            min-width: 0;
+        }
+
+        .editorial-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .editorial-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 0.18rem;
+        }
+
+        .editorial-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.45rem;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .editorial-tag {
+            padding: 0.14rem 0.5rem;
+            border-radius: 4px;
+            background: var(--pill-bg);
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        .editorial-side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.45rem;
+        }
+
+        .badge-price {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 0.24rem 0.55rem;
+            border-radius: 4px;
+            background: var(--pill-bg);
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .editorial-chevron {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            transition: transform 0.2s ease;
+        }
+
+        .editorial-row.open .editorial-chevron {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        .editorial-drawer {
+            display: none;
+            padding: 0 1.1rem 1rem calc(78px + 2rem);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .editorial-row.open .editorial-drawer {
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .editorial-row-main {
+                grid-template-columns: 64px 1fr auto;
+                gap: 0.65rem;
+                padding: 0.85rem 0.85rem;
+            }
+            .editorial-drawer {
+                padding: 0 0.85rem 0.9rem 0.85rem;
+            }
+        }
+
+        .drawer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.7rem;
+        }
+
+        .btn-mini {
+            background: var(--pill-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.38rem 0.72rem;
+            border-radius: 5px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-mini:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .flyers-grid, .store-grid, .milongas-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 1.25rem;
@@ -343,102 +531,6 @@
         .milonga-card {
             padding: 1.25rem;
             justify-content: space-between;
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
-            gap: 0.5rem;
-        }
-
-        .card-title-group h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 0.15rem;
-        }
-
-        .card-salon {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .badge-price {
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            background: var(--pill-bg);
-            color: var(--accent);
-            border: 1px solid var(--border-color);
-            white-space: nowrap;
-        }
-
-        .card-details {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-
-        .detail-row {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .detail-row i {
-            width: 16px;
-            color: var(--accent);
-            text-align: center;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid var(--border-color);
-            padding-top: 0.75rem;
-            margin-top: auto;
-        }
-
-        .map-link {
-            font-size: 0.78rem;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .action-btns {
-            display: flex;
-            gap: 0.4rem;
-        }
-
-        .btn-action-sm {
-            background: none;
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            width: 30px;
-            height: 30px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 0.8rem;
         }
 
         .flyer-img-container, .store-img-container {
@@ -462,11 +554,6 @@
             object-fit: cover;
             display: block;
             transition: transform 0.3s ease;
-        }
-
-        .flyer-card:hover .flyer-img-container img,
-        .store-card:hover .store-img-container img {
-            transform: scale(1.03);
         }
 
         .flyer-day-badge {
@@ -512,9 +599,8 @@
         }
 
         .empty-state {
-            grid-column: 1 / -1;
             text-align: center;
-            padding: 3rem;
+            padding: 2.5rem 1.5rem;
             color: var(--text-muted);
             font-size: 0.9rem;
             background: var(--bg-card);
@@ -702,6 +788,7 @@
         .admin-nav { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; flex-wrap: wrap; }
         .tab-btn { background: none; border: none; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 0.4rem 0.8rem; border-radius: 4px; }
         .tab-btn.active { background: var(--accent) !important; color: #ffffff !important; }
+        .btn-action-sm { background: none; border: 1px solid var(--border-color); color: var(--text-muted); width: 30px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.8rem; }
         footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border-color); font-size: 0.75rem; color: var(--text-muted); background: var(--bg-card); }
     </style>
 </head>
@@ -727,7 +814,7 @@
         <div id="publicView">
             <div class="date-banner">
                 <h2 id="currentBannerDate">CARTELERA DEL DÍA VIERNES — 2026</h2>
-                <p>Agenda semanal de milongas de Buenos Aires • Galería de Flyers • Tienda / Servicios • Pases • Comunidad Milonguera</p>
+                <p>Índice tipográfico por franja horaria • Galería de Flyers • Tienda / Servicios • Pases • Comunidad Milonguera</p>
             </div>
 
             <div class="view-switcher">
@@ -760,9 +847,9 @@
                 </div>
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar por milonga, salón, organizador, artista u orquesta..." oninput="renderMilongas()">
+                    <input type="text" id="searchInput" placeholder="Buscar por milonga, salón, horario, artista u orquesta..." oninput="renderMilongas()">
                 </div>
-                <div class="milongas-grid" id="milongasGrid"></div>
+                <div class="editorial-feed" id="milongasGrid"></div>
             </div>
 
             <div id="flyersModeContainer" style="display: none;">
@@ -943,469 +1030,4 @@
         const SECTION_DOM_MAP = {
             cartelera_dia: { containerId: 'listModeContainer', btnId: 'btnModeList', label: 'CARTELERA POR DÍA' },
             galeria_flyers: { containerId: 'flyersModeContainer', btnId: 'btnModeFlyers', label: 'GALERÍA DE FLYERS' },
-            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TIENDA' },
-            super_entradas: { containerId: 'passesModeContainer', btnId: 'btnModePasses', label: 'SÚPER ENTRADAS / ABONOS' },
-            usuarios_milongueros: { containerId: 'communityModeContainer', btnId: 'btnModeCommunity', label: 'USUARIOS MILONGUEROS' }
-        };
-
-        window.milongas = [];
-        window.storeItems = JSON.parse(localStorage.getItem('tango_store_items')) || [];
-        window.milongueros = JSON.parse(localStorage.getItem('tango_milongueros_users')) || [];
-        window.users = [
-            { username: 'admin', pass: 'admin2026', role: 'admin' },
-            { username: 'malena', pass: 'tango2026', role: 'organizer' }
-        ];
-        window.currentUser = JSON.parse(localStorage.getItem('tango_current_user')) || null;
-        window.daysList = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-        window.activeDay = window.daysList[new Date().getDay()] || 'Viernes';
-        window.orderedDaysList = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-        window.activeFilter = 'todos';
-
-        function getFlyerImageSrc(m) {
-            if (!m || typeof m !== 'object') return FALLBACK_FLYER_SVG;
-            const candidates = [
-                m.flyer_url, m.flyerUrl, m.flyer,
-                m.imagen_url, m.imagenUrl, m.imagen,
-                m.image_url, m.imageUrl, m.image,
-                m.foto, m.foto_url, m.banner_url
-            ];
-            const raw = candidates.find(v => typeof v === 'string' && v.trim().length > 0);
-            if (!raw) return FALLBACK_FLYER_SVG;
-            const trimmed = raw.trim();
-            if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/') || trimmed.startsWith('blob:')) {
-                return trimmed;
-            }
-            if (/^[A-Za-z0-9+/=]{120,}$/.test(trimmed)) {
-                return 'data:image/jpeg;base64,' + trimmed;
-            }
-            return trimmed;
-        }
-
-        function handleImgFallback(imgEl) {
-            if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
-            imgEl.dataset.fallbackApplied = '1';
-            imgEl.src = FALLBACK_FLYER_SVG;
-        }
-
-        function markPendingChanges(isPending) {
-            const badge = document.getElementById('configStatusBadge');
-            if (!badge) return;
-            badge.textContent = isPending ? 'Cambios sin confirmar' : 'Confirmado y guardado';
-            badge.classList.toggle('saved', !isPending);
-        }
-
-        function getSectionVisibilityMap() {
-            const defaults = { cartelera_dia: true, galeria_flyers: true, servicios_tienda: true, super_entradas: true, usuarios_milongueros: true };
-            try { return { ...defaults, ...JSON.parse(localStorage.getItem(VISIBILITY_STORAGE_KEY) || '{}') }; } catch (_) { return defaults; }
-        }
-
-        function getSectionMaintenanceMap() {
-            const defaults = { cartelera_dia: false, galeria_flyers: false, servicios_tienda: false, super_entradas: false, usuarios_milongueros: false };
-            try { return { ...defaults, ...JSON.parse(localStorage.getItem(MAINTENANCE_STORAGE_KEY) || '{}') }; } catch (_) { return defaults; }
-        }
-
-        function getSectionMaintenanceMessages() {
-            const defaults = {
-                cartelera_dia: '# SECCIÓN EN MANTENIMIENTO',
-                galeria_flyers: '# SECCIÓN EN MANTENIMIENTO',
-                servicios_tienda: '# SECCIÓN EN MANTENIMIENTO',
-                super_entradas: '# SECCIÓN EN MANTENIMIENTO',
-                usuarios_milongueros: '# SECCIÓN EN MANTENIMIENTO'
-            };
-            try { return { ...defaults, ...JSON.parse(localStorage.getItem(MAINTENANCE_MSG_STORAGE_KEY) || '{}') }; } catch (_) { return defaults; }
-        }
-
-        function syncAdminVisibilityInputs() {
-            const visMap = getSectionVisibilityMap();
-            const maintMap = getSectionMaintenanceMap();
-            const msgMap = getSectionMaintenanceMessages();
-
-            Object.keys(SECTION_DOM_MAP).forEach(key => {
-                const visEl = document.querySelector(`.section-toggle[data-section-id="${key}"]`);
-                const maintEl = document.querySelector(`.section-maintenance-toggle[data-section-id="${key}"]`);
-                const msgEl = document.querySelector(`.maintenance-msg-input[data-section-id="${key}"]`);
-                if (visEl) visEl.checked = visMap[key] !== false;
-                if (maintEl) maintEl.checked = maintMap[key] === true || visMap[key] === false;
-                if (msgEl) msgEl.value = msgMap[key] || '# SECCIÓN EN MANTENIMIENTO';
-            });
-        }
-
-        function formatMaintenanceMessage(rawMsg, fallbackLabel) {
-            const clean = (rawMsg || '').trim();
-            if (!clean) return { heading: '# SECCIÓN EN MANTENIMIENTO', body: `${fallbackLabel} en actualización.` };
-            const lines = clean.split('\n');
-            const first = lines[0].replace(/^#+\s*/, '').trim() || 'SECCIÓN EN MANTENIMIENTO';
-            const rest = lines.slice(1).join('\n').trim();
-            return { heading: `# ${first.toUpperCase()}`, body: rest || `${fallbackLabel} en actualización.` };
-        }
-
-        function applySectionStatesToPublic() {
-            const visMap = getSectionVisibilityMap();
-            const maintMap = getSectionMaintenanceMap();
-            const msgMap = getSectionMaintenanceMessages();
-
-            Object.entries(SECTION_DOM_MAP).forEach(([key, cfg]) => {
-                const isOff = visMap[key] === false;
-                const isMaint = maintMap[key] === true || isOff;
-
-                const btn = document.getElementById(cfg.btnId);
-                const pill = document.getElementById(`pillMaint_${key}`);
-                if (btn) btn.classList.toggle('in-maintenance', isMaint);
-                if (pill) pill.style.display = isMaint ? 'inline-block' : 'none';
-
-                const container = document.getElementById(cfg.containerId);
-                if (!container) return;
-
-                let banner = container.querySelector('.maintenance-banner');
-                if (isMaint) {
-                    const fmt = formatMaintenanceMessage(msgMap[key], cfg.label);
-                    if (!banner) {
-                        banner = document.createElement('div');
-                        banner.className = 'maintenance-banner';
-                        container.prepend(banner);
-                    }
-                    banner.innerHTML = `
-                        <div class="maint-tag"><i class="fa-solid fa-triangle-exclamation"></i> ${isOff && maintMap[key] !== true ? 'Sección apagada' : 'En mantenimiento'}</div>
-                        <h3>${fmt.heading}</h3>
-                        <p>${fmt.body}</p>
-                    `;
-                } else if (banner) {
-                    banner.remove();
-                }
-
-                Array.from(container.children).forEach(child => {
-                    if (child === banner) return;
-                    child.style.display = isMaint ? 'none' : '';
-                });
-            });
-        }
-
-        async function confirmSectionChanges() {
-            const visMap = getSectionVisibilityMap();
-            const maintMap = getSectionMaintenanceMap();
-            const msgMap = getSectionMaintenanceMessages();
-
-            const rows = Object.keys(SECTION_DOM_MAP).map(sectionId => {
-                const visChecked = document.querySelector(`.section-toggle[data-section-id="${sectionId}"]`)?.checked ?? true;
-                const maintChecked = document.querySelector(`.section-maintenance-toggle[data-section-id="${sectionId}"]`)?.checked ?? false;
-                const rawMsg = (document.querySelector(`.maintenance-msg-input[data-section-id="${sectionId}"]`)?.value || '').trim();
-
-                visMap[sectionId] = visChecked;
-                maintMap[sectionId] = maintChecked || !visChecked;
-                msgMap[sectionId] = rawMsg || '# SECCIÓN EN MANTENIMIENTO';
-
-                return {
-                    id: sectionId,
-                    visible: visMap[sectionId],
-                    maintenance: maintMap[sectionId],
-                    maintenance_message: msgMap[sectionId],
-                    updated_at: new Date().toISOString()
-                };
-            });
-
-            localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(visMap));
-            localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
-            localStorage.setItem(MAINTENANCE_MSG_STORAGE_KEY, JSON.stringify(msgMap));
-
-            applySectionStatesToPublic();
-            markPendingChanges(false);
-
-            if (window.supabaseClient) {
-                let { error } = await window.supabaseClient.from('app_config').upsert(rows);
-                if (error && /maintenance_message|column/i.test(error.message || '')) {
-                    const fallbackRows = rows.map(({ id, visible, maintenance, updated_at }) => ({ id, visible, maintenance, updated_at }));
-                    const retry = await window.supabaseClient.from('app_config').upsert(fallbackRows);
-                    error = retry.error;
-                }
-                if (error) {
-                    alert('Cambios confirmados en este navegador (Supabase devolvió: ' + error.message + ').');
-                    return;
-                }
-            }
-
-            alert('Cambios confirmados y guardados.');
-        }
-
-        async function loadSectionVisibility() {
-            const visMap = getSectionVisibilityMap();
-            const maintMap = getSectionMaintenanceMap();
-            const msgMap = getSectionMaintenanceMessages();
-
-            try {
-                if (window.supabaseClient) {
-                    const { data, error } = await window.supabaseClient.from('app_config').select('*');
-                    if (!error && Array.isArray(data) && data.length > 0) {
-                        data.forEach(row => {
-                            if (!row || !row.id || !SECTION_DOM_MAP[row.id]) return;
-                            if (typeof row.visible === 'boolean') visMap[row.id] = row.visible;
-                            if (typeof row.maintenance === 'boolean') maintMap[row.id] = row.maintenance;
-                            if (typeof row.maintenance_message === 'string' && row.maintenance_message.trim()) {
-                                msgMap[row.id] = row.maintenance_message;
-                            }
-                        });
-                        localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(visMap));
-                        localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
-                        localStorage.setItem(MAINTENANCE_MSG_STORAGE_KEY, JSON.stringify(msgMap));
-                    }
-                }
-            } catch (_) {}
-
-            syncAdminVisibilityInputs();
-            applySectionStatesToPublic();
-            markPendingChanges(false);
-        }
-
-        function setPublicDisplayMode(mode) {
-            const map = {
-                list: ['listModeContainer', 'btnModeList'],
-                flyers: ['flyersModeContainer', 'btnModeFlyers'],
-                store: ['storeModeContainer', 'btnModeStore'],
-                passes: ['passesModeContainer', 'btnModePasses'],
-                community: ['communityModeContainer', 'btnModeCommunity']
-            };
-            Object.values(map).forEach(([divId, btnId]) => {
-                document.getElementById(divId).style.display = 'none';
-                document.getElementById(btnId).classList.remove('active');
-            });
-            const target = map[mode] || map.list;
-            document.getElementById(target[0]).style.display = 'block';
-            document.getElementById(target[1]).classList.add('active');
-            if (mode === 'flyers') renderFlyersGrid();
-            if (mode === 'store') renderStoreItems();
-            if (mode === 'list') renderMilongas();
-            applySectionStatesToPublic();
-        }
-
-        function toggleTheme() {
-            const next = document.documentElement.className === 'light' ? 'dark' : 'light';
-            document.documentElement.className = next;
-            localStorage.setItem('tango_theme', next);
-            updateThemeIcon(next);
-        }
-        function updateThemeIcon(theme) {
-            const icon = document.getElementById('themeIcon');
-            if (icon) icon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-        }
-        function openLoginModal() {
-            if (currentUser) { switchView('dashboard'); return; }
-            document.getElementById('loginModal').classList.add('active');
-        }
-        function closeLoginModal() { document.getElementById('loginModal').classList.remove('active'); }
-        function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('loginUser').value.trim();
-            const p = document.getElementById('loginPass').value.trim();
-            const found = users.find(x => x.username === u && x.pass === p);
-            if (!found) { alert('Credenciales inválidas'); return; }
-            currentUser = found;
-            localStorage.setItem('tango_current_user', JSON.stringify(currentUser));
-            closeLoginModal();
-            updateAuthUI();
-            switchView('dashboard');
-        }
-        function logout() {
-            currentUser = null;
-            localStorage.removeItem('tango_current_user');
-            updateAuthUI();
-            switchView('public');
-        }
-        function updateAuthUI() {
-            const el = document.getElementById('authBtnText');
-            if (el) el.innerText = currentUser ? `${currentUser.username} (Admin)` : 'Ingresar';
-        }
-        function switchView(view) {
-            const isDash = view === 'dashboard' && currentUser;
-            document.getElementById('publicView').style.display = isDash ? 'none' : 'block';
-            document.getElementById('dashboardView').style.display = isDash ? 'block' : 'none';
-            if (isDash) {
-                syncAdminVisibilityInputs();
-                renderAdminMilongas();
-            } else {
-                renderMilongas();
-                renderFlyersGrid();
-                renderStoreItems();
-                applySectionStatesToPublic();
-            }
-        }
-        function switchAdminTab() { renderAdminMilongas(); }
-        function renderDaysPills() {
-            const c = document.getElementById('daysPillsContainer');
-            if (!c) return;
-            c.innerHTML = orderedDaysList.map(d => `<button class="pill-day ${d === activeDay ? 'active' : ''}" onclick="selectDay('${d}')">${d}</button>`).join('');
-        }
-        function selectDay(d) {
-            activeDay = d;
-            document.getElementById('currentBannerDate').innerText = `CARTELERA DEL DÍA ${d.toUpperCase()} — 2026`;
-            renderDaysPills();
-            renderMilongas();
-        }
-        function setFilter(val, ev) {
-            activeFilter = val;
-            document.querySelectorAll('.pill-filter').forEach(b => b.classList.remove('active'));
-            if (ev && ev.target) ev.target.classList.add('active');
-            renderMilongas();
-        }
-        function renderMilongas() {
-            const g = document.getElementById('milongasGrid');
-            if (!g) return;
-            const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-            let list = milongas.filter(m => m.dia === activeDay);
-            if (activeFilter === 'A la gorra') list = list.filter(m => m.tipo === 'A la gorra');
-            if (activeFilter === 'Con entrada') list = list.filter(m => m.tipo === 'Con entrada');
-            if (activeFilter === 'orquesta') list = list.filter(m => m.artista && m.artista.trim() !== '');
-            if (q) list = list.filter(m => (m.nombre || '').toLowerCase().includes(q) || (m.salon || '').toLowerCase().includes(q));
-
-            g.innerHTML = list.length ? list.map(m => `
-                <div class="milonga-card">
-                    <div>
-                        <div class="card-header">
-                            <div class="card-title-group">
-                                <h3>${m.nombre || 'Milonga'}</h3>
-                                <div class="card-salon"><i class="fa-solid fa-building"></i> ${m.salon || ''}</div>
-                            </div>
-                            <span class="badge-price">${m.tipo || 'Entrada'}</span>
-                        </div>
-                        <div class="card-details">
-                            <div class="detail-row"><i class="fa-solid fa-music"></i> <span>${m.milonga || ''}</span></div>
-                            <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion || ''}</span></div>
-                        </div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="${m.map_link || m.mapLink || '#'}" target="_blank" class="map-link"><i class="fa-solid fa-map-location-dot"></i> Mapa</a>
-                        <div class="action-btns">
-                            <button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ver Flyer"><i class="fa-solid fa-image"></i></button>
-                        </div>
-                    </div>
-                </div>
-            `).join('') : `<div class="empty-state">No hay milongas para ${activeDay}.</div>`;
-        }
-
-        function renderFlyersGrid() {
-            const g = document.getElementById('flyersGrid');
-            if (!g) return;
-            const q = (document.getElementById('searchFlyerInput')?.value || '').toLowerCase();
-            const items = milongas.filter(m => !q ||
-                (m.nombre || '').toLowerCase().includes(q) ||
-                (m.dia || '').toLowerCase().includes(q) ||
-                (m.salon || '').toLowerCase().includes(q)
-            );
-
-            g.innerHTML = items.length ? items.map(m => {
-                const imgSrc = getFlyerImageSrc(m);
-                const hasRealFlyer = imgSrc !== FALLBACK_FLYER_SVG;
-                return `
-                    <div class="flyer-card">
-                        <div class="flyer-img-container" onclick="openFlyerDetail('${m.id}')">
-                            <span class="flyer-day-badge">${m.dia || 'Evento'}</span>
-                            <img src="${imgSrc}" alt="${m.nombre || 'Flyer'}" loading="lazy" onerror="handleImgFallback(this)">
-                        </div>
-                        <div class="flyer-info">
-                            <h4>${m.nombre || 'Milonga'}</h4>
-                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${m.salon || 'Salón a confirmar'}</span></div>
-                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${m.milonga || 'Horario a confirmar'}</span></div>
-                            ${!hasRealFlyer ? `<div class="flyer-meta" style="color:var(--warn);"><i class="fa-solid fa-circle-info"></i> <span>Sin flyer en Supabase</span></div>` : ''}
-                            <div class="card-footer" style="margin-top:0.5rem; padding-top:0.5rem;">
-                                <span class="badge-price">${m.tipo || 'Entrada'}</span>
-                                <button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ampliar"><i class="fa-solid fa-expand"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('') : `<div class="empty-state">No hay flyers cargados todavía.</div>`;
-        }
-
-        function openFlyerDetail(id) {
-            const m = milongas.find(x => String(x.id) === String(id));
-            if (!m) return;
-            const imgSrc = getFlyerImageSrc(m);
-            document.getElementById('modalFlyerTitle').innerText = `${m.nombre || 'Flyer'} (${m.dia || ''})`;
-            document.getElementById('modalFlyerBody').innerHTML = `
-                <div style="text-align:center; margin-bottom:1rem;">
-                    <img src="${imgSrc}" onerror="handleImgFallback(this)" style="max-width:100%; max-height:440px; border-radius:6px; border:1px solid var(--border-color);">
-                </div>
-                <div class="card-details">
-                    <div class="detail-row"><i class="fa-solid fa-building"></i> <span><strong>Salón:</strong> ${m.salon || '—'}</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-music"></i> <span><strong>Horario:</strong> ${m.milonga || '—'}</span></div>
-                    <div class="detail-row"><i class="fa-solid fa-location-dot"></i> <span>${m.direccion || '—'}</span></div>
-                </div>
-            `;
-            document.getElementById('flyerDetailModal').classList.add('active');
-        }
-        function closeFlyerModal() { document.getElementById('flyerDetailModal').classList.remove('active'); }
-
-        function renderStoreItems() {
-            const g = document.getElementById('storeGrid');
-            if (!g) return;
-            g.innerHTML = storeItems.length ? storeItems.map(s => `
-                <div class="store-card">
-                    ${s.imagen_url ? `<div class="store-img-container"><img src="${s.imagen_url}" alt="${s.titulo || 'Servicio'}" onerror="handleImgFallback(this)"></div>` : ''}
-                    <div class="flyer-info">
-                        <h4>${s.titulo || 'Servicio'}</h4>
-                        <div class="flyer-meta"><span>${s.precio || ''}</span></div>
-                    </div>
-                </div>
-            `).join('') : `<div class="empty-state">Próximamente.</div>`;
-        }
-
-        function renderMilonguerosPublicList() {
-            const el = document.getElementById('milonguerosPublicList');
-            if (el) el.innerHTML = milongueros.length ? milongueros.map(p => `<div>${p.nombre} ${p.apellido}</div>`).join('') : `<p style="color:var(--text-muted)">Sin registros aún.</p>`;
-        }
-
-        function renderAdminMilongas() {
-            const g = document.getElementById('adminMilongasGrid');
-            if (g) g.innerHTML = milongas.length ? milongas.map(m => `<div class="milonga-card"><h3>${m.nombre} (${m.dia})</h3></div>`).join('') : `<div class="empty-state">Sin milongas.</div>`;
-        }
-
-        document.querySelectorAll('.section-toggle, .section-maintenance-toggle, .maintenance-msg-input').forEach(el => {
-            el.addEventListener('change', () => markPendingChanges(true));
-            el.addEventListener('input', () => markPendingChanges(true));
-        });
-    </script>
-
-    <script type="module">
-        const SUPABASE_URL = "https://ccamfdmhzlbekzuzunpn.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_i7y7fxAdSLk9SVGvwR61WA_sC9GSkXp";
-        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        async function initSupabaseData() {
-            try {
-                const { data: mData } = await window.supabaseClient.from('milongas').select('*');
-                if (Array.isArray(mData) && mData.length > 0) window.milongas = mData;
-
-                const { data: sData } = await window.supabaseClient.from('ventas').select('*');
-                if (Array.isArray(sData) && sData.length > 0) {
-                    window.storeItems = sData;
-                    localStorage.setItem('tango_store_items', JSON.stringify(sData));
-                }
-
-                const { data: mlData } = await window.supabaseClient.from('milongueros').select('*');
-                if (Array.isArray(mlData) && mlData.length > 0) {
-                    window.milongueros = mlData;
-                    localStorage.setItem('tango_milongueros_users', JSON.stringify(mlData));
-                }
-            } catch (_) {}
-
-            const savedTheme = localStorage.getItem('tango_theme') || 'light';
-            document.documentElement.className = savedTheme;
-            updateThemeIcon(savedTheme);
-
-            document.getElementById('currentBannerDate').innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
-            renderDaysPills();
-            renderMilongas();
-            renderFlyersGrid();
-            renderStoreItems();
-            renderMilonguerosPublicList();
-            await loadSectionVisibility();
-            updateAuthUI();
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initSupabaseData);
-        } else {
-            initSupabaseData();
-        }
-    </script>
-</body>
-</html>
-
+            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TI
