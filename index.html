@@ -589,28 +589,35 @@
 
         .maintenance-banner h3 {
             color: var(--accent);
-            font-size: 1.05rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.45rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.5rem;
         }
 
         .maintenance-banner p {
             color: var(--text-muted);
-            font-size: 0.86rem;
+            font-size: 0.9rem;
+            white-space: pre-line;
         }
 
         .visibility-row {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.55rem 0.75rem;
+            flex-direction: column;
+            gap: 0.55rem;
+            padding: 0.7rem 0.85rem;
             background: rgba(255,255,255,0.04);
             border: 1px solid #333;
             border-radius: 6px;
+        }
+
+        .visibility-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
 
@@ -627,6 +634,29 @@
             align-items: center;
             gap: 0.35rem;
             cursor: pointer;
+        }
+
+        .maintenance-msg-box {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .maintenance-msg-input {
+            flex: 1;
+            min-width: 220px;
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #111;
+            color: #f8fafc;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .maintenance-msg-input:focus {
+            border-color: #f4c430;
         }
 
         .file-upload-box {
@@ -1148,42 +1178,76 @@
 
             <div id="admin-visibility-panel" style="background: #1a1a1a; padding: 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #333;">
                 <h3 style="margin-top: 0; color: #f4c430;">👁️ Visibilidad y Mantenimiento de Secciones (ON / OFF)</h3>
-                <p style="font-size: 0.9rem; color: #aaa; margin-bottom: 12px;">Apagá o prendé qué secciones ven los usuarios, o activá el cartel de mantenimiento.</p>
+                <p style="font-size: 0.9rem; color: #aaa; margin-bottom: 12px;">Los cambios se guardan de forma permanente hasta que vuelvas a modificarlos. Al activar Mantenimiento podés publicar un mensaje.</p>
 
-                <div style="display: grid; gap: 10px; max-width: 620px;">
+                <div style="display: grid; gap: 10px; max-width: 720px;">
                     <div class="visibility-row">
-                        <span style="color: #fff; font-size: 0.88rem;">🛍️ Servicios / Tienda</span>
-                        <div class="visibility-controls">
-                            <label><input type="checkbox" class="section-toggle" data-section-id="servicios_tienda" checked> Visible</label>
-                            <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="servicios_tienda"> Mantenimiento</label>
+                        <div class="visibility-row-top">
+                            <span style="color: #fff; font-size: 0.88rem;">🛍️ Servicios / Tienda</span>
+                            <div class="visibility-controls">
+                                <label><input type="checkbox" class="section-toggle" data-section-id="servicios_tienda" checked> Visible</label>
+                                <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="servicios_tienda"> Mantenimiento</label>
+                            </div>
+                        </div>
+                        <div class="maintenance-msg-box">
+                            <input type="text" class="maintenance-msg-input" data-section-id="servicios_tienda" placeholder="# SECCIÓN EN MANTENIMIENTO — Estamos actualizando los servicios">
+                            <button type="button" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem; color: #fff; border-color: #555;" onclick="saveMaintenanceMessage('servicios_tienda')">Publicar mensaje</button>
                         </div>
                     </div>
+
                     <div class="visibility-row">
-                        <span style="color: #fff; font-size: 0.88rem;">🎟️ Súper Entradas / Abonos</span>
-                        <div class="visibility-controls">
-                            <label><input type="checkbox" class="section-toggle" data-section-id="super_entradas" checked> Visible</label>
-                            <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="super_entradas"> Mantenimiento</label>
+                        <div class="visibility-row-top">
+                            <span style="color: #fff; font-size: 0.88rem;">🎟️ Súper Entradas / Abonos</span>
+                            <div class="visibility-controls">
+                                <label><input type="checkbox" class="section-toggle" data-section-id="super_entradas" checked> Visible</label>
+                                <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="super_entradas"> Mantenimiento</label>
+                            </div>
+                        </div>
+                        <div class="maintenance-msg-box">
+                            <input type="text" class="maintenance-msg-input" data-section-id="super_entradas" placeholder="# SECCIÓN EN MANTENIMIENTO — Pases en actualización">
+                            <button type="button" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem; color: #fff; border-color: #555;" onclick="saveMaintenanceMessage('super_entradas')">Publicar mensaje</button>
                         </div>
                     </div>
+
                     <div class="visibility-row">
-                        <span style="color: #fff; font-size: 0.88rem;">👥 Usuarios Milongueros</span>
-                        <div class="visibility-controls">
-                            <label><input type="checkbox" class="section-toggle" data-section-id="usuarios_milongueros" checked> Visible</label>
-                            <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="usuarios_milongueros"> Mantenimiento</label>
+                        <div class="visibility-row-top">
+                            <span style="color: #fff; font-size: 0.88rem;">👥 Usuarios Milongueros</span>
+                            <div class="visibility-controls">
+                                <label><input type="checkbox" class="section-toggle" data-section-id="usuarios_milongueros" checked> Visible</label>
+                                <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="usuarios_milongueros"> Mantenimiento</label>
+                            </div>
+                        </div>
+                        <div class="maintenance-msg-box">
+                            <input type="text" class="maintenance-msg-input" data-section-id="usuarios_milongueros" placeholder="# SECCIÓN EN MANTENIMIENTO — Registro pausado temporalmente">
+                            <button type="button" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem; color: #fff; border-color: #555;" onclick="saveMaintenanceMessage('usuarios_milongueros')">Publicar mensaje</button>
                         </div>
                     </div>
+
                     <div class="visibility-row">
-                        <span style="color: #fff; font-size: 0.88rem;">📅 Cartelera por Día</span>
-                        <div class="visibility-controls">
-                            <label><input type="checkbox" class="section-toggle" data-section-id="cartelera_dia" checked> Visible</label>
-                            <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="cartelera_dia"> Mantenimiento</label>
+                        <div class="visibility-row-top">
+                            <span style="color: #fff; font-size: 0.88rem;">📅 Cartelera por Día</span>
+                            <div class="visibility-controls">
+                                <label><input type="checkbox" class="section-toggle" data-section-id="cartelera_dia" checked> Visible</label>
+                                <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="cartelera_dia"> Mantenimiento</label>
+                            </div>
+                        </div>
+                        <div class="maintenance-msg-box">
+                            <input type="text" class="maintenance-msg-input" data-section-id="cartelera_dia" placeholder="# SECCIÓN EN MANTENIMIENTO — Cartelera en revisión">
+                            <button type="button" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem; color: #fff; border-color: #555;" onclick="saveMaintenanceMessage('cartelera_dia')">Publicar mensaje</button>
                         </div>
                     </div>
+
                     <div class="visibility-row">
-                        <span style="color: #fff; font-size: 0.88rem;">🖼️ Galería de Flyers</span>
-                        <div class="visibility-controls">
-                            <label><input type="checkbox" class="section-toggle" data-section-id="galeria_flyers" checked> Visible</label>
-                            <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="galeria_flyers"> Mantenimiento</label>
+                        <div class="visibility-row-top">
+                            <span style="color: #fff; font-size: 0.88rem;">🖼️ Galería de Flyers</span>
+                            <div class="visibility-controls">
+                                <label><input type="checkbox" class="section-toggle" data-section-id="galeria_flyers" checked> Visible</label>
+                                <label><input type="checkbox" class="section-maintenance-toggle" data-section-id="galeria_flyers"> Mantenimiento</label>
+                            </div>
+                        </div>
+                        <div class="maintenance-msg-box">
+                            <input type="text" class="maintenance-msg-input" data-section-id="galeria_flyers" placeholder="# SECCIÓN EN MANTENIMIENTO — Galería en actualización">
+                            <button type="button" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.75rem; color: #fff; border-color: #555;" onclick="saveMaintenanceMessage('galeria_flyers')">Publicar mensaje</button>
                         </div>
                     </div>
                 </div>
@@ -2283,6 +2347,7 @@
                 if (usersTab) {
                     usersTab.style.display = currentUser.role === 'admin' ? 'inline-block' : 'none';
                 }
+                syncAdminVisibilityInputs();
                 switchAdminTab('milongas');
             }
         }
@@ -2711,13 +2776,14 @@
            ========================================== */
         const VISIBILITY_STORAGE_KEY = 'tango_section_visibility';
         const MAINTENANCE_STORAGE_KEY = 'tango_section_maintenance';
+        const MAINTENANCE_MSG_STORAGE_KEY = 'tango_section_maintenance_messages';
 
         const SECTION_DOM_MAP = {
-            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore' },
-            super_entradas: { containerId: 'passesModeContainer', btnId: 'btnModePasses' },
-            usuarios_milongueros: { containerId: 'communityModeContainer', btnId: 'btnModeCommunity' },
-            cartelera_dia: { containerId: 'listModeContainer', btnId: 'btnModeList' },
-            galeria_flyers: { containerId: 'flyersModeContainer', btnId: 'btnModeFlyers' }
+            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TIENDA' },
+            super_entradas: { containerId: 'passesModeContainer', btnId: 'btnModePasses', label: 'SÚPER ENTRADAS / ABONOS' },
+            usuarios_milongueros: { containerId: 'communityModeContainer', btnId: 'btnModeCommunity', label: 'USUARIOS MILONGUEROS' },
+            cartelera_dia: { containerId: 'listModeContainer', btnId: 'btnModeList', label: 'CARTELERA POR DÍA' },
+            galeria_flyers: { containerId: 'flyersModeContainer', btnId: 'btnModeFlyers', label: 'GALERÍA DE FLYERS' }
         };
 
         function getSectionVisibilityMap() {
@@ -2750,6 +2816,38 @@
             }
         }
 
+        function getSectionMaintenanceMessages() {
+            const defaults = {
+                servicios_tienda: '# SECCIÓN EN MANTENIMIENTO',
+                super_entradas: '# SECCIÓN EN MANTENIMIENTO',
+                usuarios_milongueros: '# SECCIÓN EN MANTENIMIENTO',
+                cartelera_dia: '# SECCIÓN EN MANTENIMIENTO',
+                galeria_flyers: '# SECCIÓN EN MANTENIMIENTO'
+            };
+            try {
+                return { ...defaults, ...JSON.parse(localStorage.getItem(MAINTENANCE_MSG_STORAGE_KEY) || '{}') };
+            } catch (_) {
+                return defaults;
+            }
+        }
+
+        function syncAdminVisibilityInputs() {
+            const visMap = getSectionVisibilityMap();
+            const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
+
+            Object.keys(SECTION_DOM_MAP).forEach(key => {
+                const visToggle = document.querySelector(`.section-toggle[data-section-id="${key}"]`);
+                if (visToggle) visToggle.checked = visMap[key] !== false;
+
+                const maintToggle = document.querySelector(`.section-maintenance-toggle[data-section-id="${key}"]`);
+                if (maintToggle) maintToggle.checked = maintMap[key] === true;
+
+                const msgInput = document.querySelector(`.maintenance-msg-input[data-section-id="${key}"]`);
+                if (msgInput) msgInput.value = msgMap[key] || '# SECCIÓN EN MANTENIMIENTO';
+            });
+        }
+
         function applySectionVisibility(configMap = getSectionVisibilityMap()) {
             Object.entries(SECTION_DOM_MAP).forEach(([key, cfg]) => {
                 const isVisible = configMap[key] !== false;
@@ -2761,7 +2859,16 @@
             });
         }
 
-        function renderMaintenanceBanners(maintMap = getSectionMaintenanceMap()) {
+        function formatMaintenanceMessage(rawMsg, fallbackLabel) {
+            const clean = (rawMsg || '').trim();
+            if (!clean) return { heading: `# SECCIÓN EN MANTENIMIENTO`, body: `${fallbackLabel} en actualización.` };
+            const lines = clean.split('\n');
+            const first = lines[0].replace(/^#+\s*/, '').trim() || 'SECCIÓN EN MANTENIMIENTO';
+            const rest = lines.slice(1).join('\n').trim();
+            return { heading: `# ${first.toUpperCase()}`, body: rest };
+        }
+
+        function renderMaintenanceBanners(maintMap = getSectionMaintenanceMap(), msgMap = getSectionMaintenanceMessages()) {
             Object.entries(SECTION_DOM_MAP).forEach(([key, cfg]) => {
                 const container = document.getElementById(cfg.containerId);
                 if (!container) return;
@@ -2769,15 +2876,18 @@
                 const isMaint = maintMap[key] === true;
                 let banner = container.querySelector('.maintenance-banner');
 
-                if (isMaint && !banner) {
-                    banner = document.createElement('div');
-                    banner.className = 'maintenance-banner';
+                if (isMaint) {
+                    const formatted = formatMaintenanceMessage(msgMap[key], cfg.label);
+                    if (!banner) {
+                        banner = document.createElement('div');
+                        banner.className = 'maintenance-banner';
+                        container.prepend(banner);
+                    }
                     banner.innerHTML = `
-                        <h3><i class="fa-solid fa-screwdriver-wrench"></i> Sección en mantenimiento</h3>
-                        <p>Estamos actualizando esta sección. Volvé a intentarlo en unos minutos.</p>
+                        <h3><i class="fa-solid fa-screwdriver-wrench"></i> ${formatted.heading}</h3>
+                        <p>${formatted.body || 'Estamos realizando tareas de mantenimiento. Volvé a intentarlo en unos minutos.'}</p>
                     `;
-                    container.prepend(banner);
-                } else if (!isMaint && banner) {
+                } else if (banner) {
                     banner.remove();
                 }
 
@@ -2791,21 +2901,77 @@
             });
         }
 
+        async function persistSectionConfig(sectionId, partial = {}) {
+            const visMap = getSectionVisibilityMap();
+            const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
+
+            if (typeof partial.visible === 'boolean') visMap[sectionId] = partial.visible;
+            if (typeof partial.maintenance === 'boolean') maintMap[sectionId] = partial.maintenance;
+            if (typeof partial.maintenance_message === 'string') msgMap[sectionId] = partial.maintenance_message;
+
+            localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(visMap));
+            localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
+            localStorage.setItem(MAINTENANCE_MSG_STORAGE_KEY, JSON.stringify(msgMap));
+
+            applySectionVisibility(visMap);
+            renderMaintenanceBanners(maintMap, msgMap);
+
+            if (!window.supabaseClient) return;
+
+            const payload = {
+                id: sectionId,
+                visible: visMap[sectionId] !== false,
+                maintenance: maintMap[sectionId] === true,
+                maintenance_message: msgMap[sectionId],
+                updated_at: new Date().toISOString()
+            };
+
+            let { error } = await window.supabaseClient.from('app_config').upsert(payload);
+            if (error && /maintenance_message|column/i.test(error.message || '')) {
+                const fallbackPayload = {
+                    id: sectionId,
+                    visible: payload.visible,
+                    maintenance: payload.maintenance,
+                    updated_at: payload.updated_at
+                };
+                const retry = await window.supabaseClient.from('app_config').upsert(fallbackPayload);
+                error = retry.error;
+            }
+
+            if (error) {
+                console.error('Error guardando app_config en Supabase:', error);
+                alert('Cambio guardado en este navegador; revisá sesión/RLS o columnas de app_config en Supabase.');
+            }
+        }
+
+        async function saveMaintenanceMessage(sectionId) {
+            const input = document.querySelector(`.maintenance-msg-input[data-section-id="${sectionId}"]`);
+            const message = (input?.value || '').trim() || '# SECCIÓN EN MANTENIMIENTO';
+            await persistSectionConfig(sectionId, { maintenance_message: message });
+            alert('Mensaje de mantenimiento publicado.');
+        }
+
         async function loadSectionVisibility() {
             const configMap = getSectionVisibilityMap();
             const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
 
             try {
                 if (window.supabaseClient) {
                     const { data, error } = await window.supabaseClient.from('app_config').select('*');
-                    if (!error && Array.isArray(data)) {
+                    if (!error && Array.isArray(data) && data.length > 0) {
                         data.forEach(row => {
                             if (!row || !row.id) return;
                             if (typeof row.visible === 'boolean') configMap[row.id] = row.visible;
                             if (typeof row.maintenance === 'boolean') maintMap[row.id] = row.maintenance;
+                            if (typeof row.maintenance_message === 'string' && row.maintenance_message.trim()) {
+                                msgMap[row.id] = row.maintenance_message;
+                            }
                         });
                         localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(configMap));
                         localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
+                        localStorage.setItem(MAINTENANCE_MSG_STORAGE_KEY, JSON.stringify(msgMap));
                     }
                 }
             } catch (err) {
@@ -2813,62 +2979,32 @@
             }
 
             applySectionVisibility(configMap);
-            renderMaintenanceBanners(maintMap);
+            renderMaintenanceBanners(maintMap, msgMap);
+            syncAdminVisibilityInputs();
         }
 
         document.querySelectorAll('.section-toggle').forEach(toggle => {
             toggle.addEventListener('change', async (e) => {
                 const sectionId = e.target.dataset.sectionId;
-                const isVisible = e.target.checked;
-
-                const configMap = getSectionVisibilityMap();
-                configMap[sectionId] = isVisible;
-                localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(configMap));
-                applySectionVisibility(configMap);
-
-                try {
-                    if (window.supabaseClient) {
-                        const { error } = await window.supabaseClient
-                            .from('app_config')
-                            .upsert({ id: sectionId, visible: isVisible, updated_at: new Date().toISOString() });
-                        if (error) {
-                            console.error('Error guardando visibilidad en Supabase:', error);
-                            alert('Guardado local; revisá las políticas RLS de app_config en Supabase.');
-                        }
-                    }
-                } catch (err) {
-                    console.error('Error de red al guardar visibilidad:', err);
-                }
+                await persistSectionConfig(sectionId, { visible: e.target.checked });
             });
         });
 
         document.querySelectorAll('.section-maintenance-toggle').forEach(toggle => {
             toggle.addEventListener('change', async (e) => {
                 const sectionId = e.target.dataset.sectionId;
-                const isMaint = e.target.checked;
-
-                const maintMap = getSectionMaintenanceMap();
-                maintMap[sectionId] = isMaint;
-                localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
-                renderMaintenanceBanners(maintMap);
-
-                try {
-                    if (window.supabaseClient) {
-                        const { error } = await window.supabaseClient
-                            .from('app_config')
-                            .upsert({ id: sectionId, maintenance: isMaint, updated_at: new Date().toISOString() });
-                        if (error) {
-                            console.error('Error guardando mantenimiento en Supabase:', error);
-                            alert('Mantenimiento guardado local; revisá las políticas RLS de app_config en Supabase.');
-                        }
-                    }
-                } catch (err) {
-                    console.error('Error de red al guardar mantenimiento:', err);
-                }
+                await persistSectionConfig(sectionId, { maintenance: e.target.checked });
             });
         });
 
-        document.addEventListener('DOMContentLoaded', loadSectionVisibility);
+        document.addEventListener('DOMContentLoaded', () => {
+            applySectionVisibility();
+            renderMaintenanceBanners();
+            syncAdminVisibilityInputs();
+            if (window.supabaseClient) {
+                loadSectionVisibility();
+            }
+        });
     </script>
 </body>
 </html>
