@@ -444,6 +444,7 @@
         .flyer-img-container, .store-img-container {
             position: relative;
             width: 100%;
+            min-height: 280px;
             aspect-ratio: 4 / 5;
             background: var(--pill-bg);
             overflow: hidden;
@@ -479,6 +480,7 @@
             padding: 0.25rem 0.6rem;
             border-radius: 4px;
             text-transform: uppercase;
+            z-index: 2;
         }
 
         .flyer-info {
@@ -924,10 +926,27 @@
         <p>© 2026 Cartelera Semanal de Milongas CABA • Supabase Cloud</p>
     </footer>
 
-    <script type="module">
-        const SUPABASE_URL = "https://ccamfdmhzlbekzuzunpn.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_i7y7fxAdSLk9SVGvwR61WA_sC9GSkXp";
-        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    <script>
+        const FALLBACK_FLYER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+                <rect width="600" height="750" fill="#151921"/>
+                <rect x="28" y="28" width="544" height="694" rx="16" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="10 8"/>
+                <text x="300" y="340" text-anchor="middle" fill="#f8fafc" font-family="Montserrat, Arial, sans-serif" font-size="30" font-weight="700">INFO MILONGUERA</text>
+                <text x="300" y="390" text-anchor="middle" fill="#94a3b8" font-family="Montserrat, Arial, sans-serif" font-size="20">Flyer sin imagen cargada</text>
+            </svg>
+        `);
+
+        const VISIBILITY_STORAGE_KEY = 'tango_section_visibility';
+        const MAINTENANCE_STORAGE_KEY = 'tango_section_maintenance';
+        const MAINTENANCE_MSG_STORAGE_KEY = 'tango_section_maintenance_messages';
+
+        const SECTION_DOM_MAP = {
+            cartelera_dia: { containerId: 'listModeContainer', btnId: 'btnModeList', label: 'CARTELERA POR DÍA' },
+            galeria_flyers: { containerId: 'flyersModeContainer', btnId: 'btnModeFlyers', label: 'GALERÍA DE FLYERS' },
+            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TIENDA' },
+            super_entradas: { containerId: 'passesModeContainer', btnId: 'btnModePasses', label: 'SÚPER ENTRADAS / ABONOS' },
+            usuarios_milongueros: { containerId: 'communityModeContainer', btnId: 'btnModeCommunity', label: 'USUARIOS MILONGUEROS' }
+        };
 
         window.milongas = [];
         window.storeItems = JSON.parse(localStorage.getItem('tango_store_items')) || [];
@@ -942,57 +961,33 @@
         window.orderedDaysList = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
         window.activeFilter = 'todos';
 
-        async function initSupabaseData() {
-            try {
-                const { data: mData } = await window.supabaseClient.from('milongas').select('*');
-                if (mData && mData.length > 0) window.milongas = mData;
-
-                const { data: sData } = await window.supabaseClient.from('ventas').select('*');
-                if (sData && sData.length > 0) {
-                    window.storeItems = sData;
-                    localStorage.setItem('tango_store_items', JSON.stringify(sData));
-                }
-
-                const { data: mlData } = await window.supabaseClient.from('milongueros').select('*');
-                if (mlData && mlData.length > 0) {
-                    window.milongueros = mlData;
-                    localStorage.setItem('tango_milongueros_users', JSON.stringify(mlData));
-                }
-            } catch (_) {}
-
-            const savedTheme = localStorage.getItem('tango_theme') || 'light';
-            document.documentElement.className = savedTheme;
-            updateThemeIcon(savedTheme);
-
-            document.getElementById('currentBannerDate').innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
-            renderDaysPills();
-            renderMilongas();
-            renderFlyersGrid();
-            renderStoreItems();
-            renderMilonguerosPublicList();
-            await loadSectionVisibility();
-            updateAuthUI();
+        function getFlyerImageSrc(m) {
+            if (!m || typeof m !== 'object') return FALLBACK_FLYER_SVG;
+            const candidates = [
+                m.flyer_url, m.flyerUrl, m.flyer,
+                m.imagen_url, m.imagenUrl, m.imagen,
+                m.image_url, m.imageUrl, m.image,
+                m.foto, m.foto_url, m.banner_url
+            ];
+            const raw = candidates.find(v => typeof v === 'string' && v.trim().length > 0);
+            if (!raw) return FALLBACK_FLYER_SVG;
+            const trimmed = raw.trim();
+            if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/') || trimmed.startsWith('blob:')) {
+                return trimmed;
+            }
+            if (/^[A-Za-z0-9+/=]{120,}$/.test(trimmed)) {
+                return 'data:image/jpeg;base64,' + trimmed;
+            }
+            return trimmed;
         }
-        window.onload = initSupabaseData;
-    </script>
 
-    <script>
-        const VISIBILITY_STORAGE_KEY = 'tango_section_visibility';
-        const MAINTENANCE_STORAGE_KEY = 'tango_section_maintenance';
-        const MAINTENANCE_MSG_STORAGE_KEY = 'tango_section_maintenance_messages';
-
-        const SECTION_DOM_MAP = {
-            cartelera_dia: { containerId: 'listModeContainer', btnId: 'btnModeList', label: 'CARTELERA POR DÍA' },
-            galeria_flyers: { containerId: 'flyersModeContainer', btnId: 'btnModeFlyers', label: 'GALERÍA DE FLYERS' },
-            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TIENDA' },
-            super_entradas: { containerId: 'passesModeContainer', btnId: 'btnModePasses', label: 'SÚPER ENTRADAS / ABONOS' },
-            usuarios_milongueros: { containerId: 'communityModeContainer', btnId: 'btnModeCommunity', label: 'USUARIOS MILONGUEROS' }
-        };
-
-        let hasPendingVisibilityChanges = false;
+        function handleImgFallback(imgEl) {
+            if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+            imgEl.dataset.fallbackApplied = '1';
+            imgEl.src = FALLBACK_FLYER_SVG;
+        }
 
         function markPendingChanges(isPending) {
-            hasPendingVisibilityChanges = isPending;
             const badge = document.getElementById('configStatusBadge');
             if (!badge) return;
             badge.textContent = isPending ? 'Cambios sin confirmar' : 'Confirmado y guardado';
@@ -1160,11 +1155,6 @@
             markPendingChanges(false);
         }
 
-        document.querySelectorAll('.section-toggle, .section-maintenance-toggle, .maintenance-msg-input').forEach(el => {
-            el.addEventListener('change', () => markPendingChanges(true));
-            el.addEventListener('input', () => markPendingChanges(true));
-        });
-
         function setPublicDisplayMode(mode) {
             const map = {
                 list: ['listModeContainer', 'btnModeList'],
@@ -1270,7 +1260,7 @@
                     <div>
                         <div class="card-header">
                             <div class="card-title-group">
-                                <h3>${m.nombre}</h3>
+                                <h3>${m.nombre || 'Milonga'}</h3>
                                 <div class="card-salon"><i class="fa-solid fa-building"></i> ${m.salon || ''}</div>
                             </div>
                             <span class="badge-price">${m.tipo || 'Entrada'}</span>
@@ -1301,17 +1291,19 @@
             );
 
             g.innerHTML = items.length ? items.map(m => {
-                const imgSrc = m.flyer_url || m.flyerUrl || 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
+                const imgSrc = getFlyerImageSrc(m);
+                const hasRealFlyer = imgSrc !== FALLBACK_FLYER_SVG;
                 return `
                     <div class="flyer-card">
                         <div class="flyer-img-container" onclick="openFlyerDetail('${m.id}')">
                             <span class="flyer-day-badge">${m.dia || 'Evento'}</span>
-                            <img src="${imgSrc}" alt="${m.nombre || 'Flyer'}" onerror="this.src='https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80'">
+                            <img src="${imgSrc}" alt="${m.nombre || 'Flyer'}" loading="lazy" onerror="handleImgFallback(this)">
                         </div>
                         <div class="flyer-info">
                             <h4>${m.nombre || 'Milonga'}</h4>
-                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${m.salon || ''}</span></div>
-                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${m.milonga || ''}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${m.salon || 'Salón a confirmar'}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${m.milonga || 'Horario a confirmar'}</span></div>
+                            ${!hasRealFlyer ? `<div class="flyer-meta" style="color:var(--warn);"><i class="fa-solid fa-circle-info"></i> <span>Sin flyer en Supabase</span></div>` : ''}
                             <div class="card-footer" style="margin-top:0.5rem; padding-top:0.5rem;">
                                 <span class="badge-price">${m.tipo || 'Entrada'}</span>
                                 <button class="btn-action-sm" onclick="openFlyerDetail('${m.id}')" title="Ampliar"><i class="fa-solid fa-expand"></i></button>
@@ -1325,11 +1317,11 @@
         function openFlyerDetail(id) {
             const m = milongas.find(x => String(x.id) === String(id));
             if (!m) return;
-            const imgSrc = m.flyer_url || m.flyerUrl || 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=600&q=80';
+            const imgSrc = getFlyerImageSrc(m);
             document.getElementById('modalFlyerTitle').innerText = `${m.nombre || 'Flyer'} (${m.dia || ''})`;
             document.getElementById('modalFlyerBody').innerHTML = `
                 <div style="text-align:center; margin-bottom:1rem;">
-                    <img src="${imgSrc}" style="max-width:100%; max-height:440px; border-radius:6px; border:1px solid var(--border-color);">
+                    <img src="${imgSrc}" onerror="handleImgFallback(this)" style="max-width:100%; max-height:440px; border-radius:6px; border:1px solid var(--border-color);">
                 </div>
                 <div class="card-details">
                     <div class="detail-row"><i class="fa-solid fa-building"></i> <span><strong>Salón:</strong> ${m.salon || '—'}</span></div>
@@ -1346,7 +1338,7 @@
             if (!g) return;
             g.innerHTML = storeItems.length ? storeItems.map(s => `
                 <div class="store-card">
-                    ${s.imagen_url ? `<div class="store-img-container"><img src="${s.imagen_url}" alt="${s.titulo || 'Servicio'}"></div>` : ''}
+                    ${s.imagen_url ? `<div class="store-img-container"><img src="${s.imagen_url}" alt="${s.titulo || 'Servicio'}" onerror="handleImgFallback(this)"></div>` : ''}
                     <div class="flyer-info">
                         <h4>${s.titulo || 'Servicio'}</h4>
                         <div class="flyer-meta"><span>${s.precio || ''}</span></div>
@@ -1364,6 +1356,56 @@
             const g = document.getElementById('adminMilongasGrid');
             if (g) g.innerHTML = milongas.length ? milongas.map(m => `<div class="milonga-card"><h3>${m.nombre} (${m.dia})</h3></div>`).join('') : `<div class="empty-state">Sin milongas.</div>`;
         }
+
+        document.querySelectorAll('.section-toggle, .section-maintenance-toggle, .maintenance-msg-input').forEach(el => {
+            el.addEventListener('change', () => markPendingChanges(true));
+            el.addEventListener('input', () => markPendingChanges(true));
+        });
+    </script>
+
+    <script type="module">
+        const SUPABASE_URL = "https://ccamfdmhzlbekzuzunpn.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_i7y7fxAdSLk9SVGvwR61WA_sC9GSkXp";
+        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function initSupabaseData() {
+            try {
+                const { data: mData } = await window.supabaseClient.from('milongas').select('*');
+                if (Array.isArray(mData) && mData.length > 0) window.milongas = mData;
+
+                const { data: sData } = await window.supabaseClient.from('ventas').select('*');
+                if (Array.isArray(sData) && sData.length > 0) {
+                    window.storeItems = sData;
+                    localStorage.setItem('tango_store_items', JSON.stringify(sData));
+                }
+
+                const { data: mlData } = await window.supabaseClient.from('milongueros').select('*');
+                if (Array.isArray(mlData) && mlData.length > 0) {
+                    window.milongueros = mlData;
+                    localStorage.setItem('tango_milongueros_users', JSON.stringify(mlData));
+                }
+            } catch (_) {}
+
+            const savedTheme = localStorage.getItem('tango_theme') || 'light';
+            document.documentElement.className = savedTheme;
+            updateThemeIcon(savedTheme);
+
+            document.getElementById('currentBannerDate').innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
+            renderDaysPills();
+            renderMilongas();
+            renderFlyersGrid();
+            renderStoreItems();
+            renderMilonguerosPublicList();
+            await loadSectionVisibility();
+            updateAuthUI();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSupabaseData);
+        } else {
+            initSupabaseData();
+        }
     </script>
 </body>
 </html>
+
