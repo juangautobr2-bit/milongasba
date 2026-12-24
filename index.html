@@ -121,7 +121,7 @@
             background-color: var(--accent);
             color: #ffffff !important;
             border: none;
-            padding: 0.5rem 1rem;
+            padding: 0.55rem 1.05rem;
             border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 600;
@@ -150,14 +150,14 @@
             background-color: var(--whatsapp);
             color: #ffffff !important;
             border: none;
-            padding: 0.45rem 0.85rem;
+            padding: 0.55rem 0.95rem;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.45rem;
             text-decoration: none;
         }
 
@@ -325,465 +325,88 @@
             font-size: 0.9rem;
         }
 
-        /* === CARTELERA EDITORIAL (SOLO TEXTO, COMPACTA Y ESCANEABLE) === */
-        .editorial-feed {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .slot-group {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-
-        .slot-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.65rem 1.1rem;
-            background: var(--pill-bg);
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-        }
-
-        .slot-count {
-            font-variant-numeric: tabular-nums;
-            padding: 0.1rem 0.5rem;
-            border-radius: 999px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--accent);
-        }
-
-        .editorial-row {
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .editorial-row:last-child {
-            border-bottom: none;
-        }
-
-        .editorial-row-main {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: inherit;
-            text-align: left;
-            padding: 0.95rem 1.1rem;
-            display: grid;
-            grid-template-columns: 78px 1fr auto;
-            gap: 0.9rem;
-            align-items: start;
-            cursor: pointer;
-        }
-
-        .editorial-row-main:hover {
-            background: rgba(37, 99, 235, 0.04);
-        }
-
-        .editorial-time {
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--accent);
-            font-variant-numeric: tabular-nums;
-            padding-top: 0.1rem;
-        }
-
-        .editorial-body {
-            min-width: 0;
-        }
-
-        .editorial-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-
-        .editorial-sub {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            margin-top: 0.18rem;
-        }
-
-        .editorial-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 0.45rem;
-            font-size: 0.74rem;
-            color: var(--text-muted);
-        }
-
-        .editorial-tag {
-            padding: 0.14rem 0.5rem;
-            border-radius: 4px;
-            background: var(--pill-bg);
-            border: 1px solid var(--border-color);
-            font-weight: 600;
-        }
-
-        .editorial-side {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.45rem;
-        }
-
-        .badge-price {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            padding: 0.24rem 0.55rem;
-            border-radius: 4px;
-            background: var(--pill-bg);
-            color: var(--accent);
-            border: 1px solid var(--border-color);
-            white-space: nowrap;
-        }
-
-        .editorial-chevron {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            transition: transform 0.2s ease;
-        }
-
-        .editorial-row.open .editorial-chevron {
-            transform: rotate(180deg);
-            color: var(--accent);
-        }
-
-        .editorial-drawer {
-            display: none;
-            padding: 0 1.1rem 1rem calc(78px + 2rem);
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
-        .editorial-row.open .editorial-drawer {
-            display: block;
-        }
-
+        /* === CARTELERA EDITORIAL === */
+        .editorial-feed { display: flex; flex-direction: column; gap: 1.5rem; }
+        .slot-group { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); }
+        .slot-header { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 1.1rem; background: var(--pill-bg); border-bottom: 1px solid var(--border-color); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+        .slot-count { font-variant-numeric: tabular-nums; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--accent); }
+        .editorial-row { border-bottom: 1px solid var(--border-color); }
+        .editorial-row:last-child { border-bottom: none; }
+        .editorial-row-main { width: 100%; background: transparent; border: none; color: inherit; text-align: left; padding: 0.95rem 1.1rem; display: grid; grid-template-columns: 78px 1fr auto; gap: 0.9rem; align-items: start; cursor: pointer; }
+        .editorial-row-main:hover { background: rgba(37, 99, 235, 0.04); }
+        .editorial-time { font-size: 0.86rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 0.1rem; }
+        .editorial-body { min-width: 0; }
+        .editorial-title { font-size: 1rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+        .editorial-sub { font-size: 0.84rem; color: var(--text-muted); font-weight: 500; margin-top: 0.18rem; }
+        .editorial-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.45rem; font-size: 0.74rem; color: var(--text-muted); }
+        .editorial-tag { padding: 0.14rem 0.5rem; border-radius: 4px; background: var(--pill-bg); border: 1px solid var(--border-color); font-weight: 600; }
+        .editorial-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
+        .badge-price { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.24rem 0.55rem; border-radius: 4px; background: var(--pill-bg); color: var(--accent); border: 1px solid var(--border-color); white-space: nowrap; }
+        .editorial-chevron { color: var(--text-muted); font-size: 0.8rem; transition: transform 0.2s ease; }
+        .editorial-row.open .editorial-chevron { transform: rotate(180deg); color: var(--accent); }
+        .editorial-drawer { display: none; padding: 0 1.1rem 1rem calc(78px + 2rem); font-size: 0.82rem; color: var(--text-muted); }
+        .editorial-row.open .editorial-drawer { display: block; }
         @media (max-width: 640px) {
-            .editorial-row-main {
-                grid-template-columns: 64px 1fr auto;
-                gap: 0.65rem;
-                padding: 0.85rem 0.85rem;
-            }
-            .editorial-drawer {
-                padding: 0 0.85rem 0.9rem 0.85rem;
-            }
+            .editorial-row-main { grid-template-columns: 64px 1fr auto; gap: 0.65rem; padding: 0.85rem 0.85rem; }
+            .editorial-drawer { padding: 0 0.85rem 0.9rem 0.85rem; }
         }
+        .drawer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.7rem; }
+        .btn-mini { background: var(--pill-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 0.38rem 0.72rem; border-radius: 5px; font-size: 0.76rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
 
-        .drawer-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 0.7rem;
-        }
+        /* === PASES & COMUNIDAD === */
+        .passes-layout { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+        @media (min-width: 860px) { .passes-layout { grid-template-columns: 1.25fr 0.85fr; } }
+        .panel-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.35rem; box-shadow: var(--shadow); }
+        .pass-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin-top: 1rem; }
+        .pass-plan { border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; cursor: pointer; background: var(--bg-main); }
+        .pass-plan.selected { border-color: var(--accent); background: rgba(37, 99, 235, 0.08); }
+        .pass-plan-price { font-size: 1.15rem; font-weight: 700; color: var(--accent); margin-top: 0.35rem; font-variant-numeric: tabular-nums; }
+        .milonga-check-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; margin-top: 0.75rem; max-height: 260px; overflow-y: auto; }
+        .milonga-check-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.7rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; cursor: pointer; background: var(--bg-main); }
+        .pass-summary-box { border: 1px dashed var(--accent); border-radius: 8px; padding: 1rem; background: var(--bg-main); margin-top: 0.85rem; }
+        .community-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+        @media (min-width: 860px) { .community-grid { grid-template-columns: 0.9fr 1.3fr; } }
+        .member-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.85rem; }
+        .member-card { border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem; background: var(--bg-main); display: flex; flex-direction: column; gap: 0.35rem; }
 
-        .btn-mini {
-            background: var(--pill-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 0.38rem 0.72rem;
-            border-radius: 5px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
+        .flyers-grid, .store-grid, .milongas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+        .milonga-card, .flyer-card, .store-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+        .milonga-card { padding: 1.25rem; justify-content: space-between; }
+        .flyer-img-container, .store-img-container { position: relative; width: 100%; min-height: 280px; aspect-ratio: 4 / 5; background: var(--pill-bg); overflow: hidden; cursor: pointer; border-bottom: 1px solid var(--border-color); }
+        .store-img-container { aspect-ratio: 4 / 3; }
+        .flyer-img-container img, .store-img-container img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+        .flyer-day-badge { position: absolute; top: 0.75rem; right: 0.75rem; background: var(--accent); color: #ffffff !important; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px; text-transform: uppercase; z-index: 2; }
+        .flyer-info { padding: 1rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+        .flyer-info h4 { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+        .flyer-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.4rem; }
+        .flyer-meta i { color: var(--accent); width: 14px; text-align: center; }
 
-        .btn-mini:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
+        .empty-state { text-align: center; padding: 2.5rem 1.5rem; color: var(--text-muted); font-size: 0.9rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; }
+        .coming-soon-banner { background: var(--bg-card); border: 2px dashed var(--accent); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.85rem; }
+        .coming-soon-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--accent); color: #ffffff !important; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; width: fit-content; }
+        .maintenance-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), var(--bg-card)); border: 2px solid var(--warn); border-radius: 10px; padding: 2.25rem 1.5rem; margin-bottom: 1.5rem; text-align: center; box-shadow: var(--shadow); }
+        .maintenance-banner .maint-tag { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--warn); color: #0f172a; font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem; text-transform: uppercase; }
+        .maintenance-banner h3 { color: var(--text-main); font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .maintenance-banner p { color: var(--text-muted); font-size: 0.92rem; white-space: pre-line; max-width: 640px; margin: 0 auto; }
 
-        .flyers-grid, .store-grid, .milongas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.25rem;
-        }
+        .admin-visibility-header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 10px; }
+        .pending-badge { font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid #f59e0b; }
+        .pending-badge.saved { background: rgba(22, 163, 74, 0.18); color: #4ade80; border-color: #16a34a; }
+        .visibility-row { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.75rem 0.9rem; background: rgba(255,255,255,0.04); border: 1px solid #333; border-radius: 6px; }
+        .visibility-row-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        .visibility-controls { display: flex; align-items: center; gap: 0.9rem; font-size: 0.8rem; color: #ddd; }
+        .visibility-controls label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+        .maintenance-msg-input { width: 100%; padding: 0.45rem 0.65rem; border-radius: 6px; border: 1px solid #444; background: #111; color: #f8fafc; font-size: 0.8rem; outline: none; }
 
-        .milonga-card, .flyer-card, .store-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .milonga-card {
-            padding: 1.25rem;
-            justify-content: space-between;
-        }
-
-        .flyer-img-container, .store-img-container {
-            position: relative;
-            width: 100%;
-            min-height: 280px;
-            aspect-ratio: 4 / 5;
-            background: var(--pill-bg);
-            overflow: hidden;
-            cursor: pointer;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .store-img-container {
-            aspect-ratio: 4 / 3;
-        }
-
-        .flyer-img-container img, .store-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .flyer-day-badge {
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            background: var(--accent);
-            color: #ffffff !important;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            text-transform: uppercase;
-            z-index: 2;
-        }
-
-        .flyer-info {
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-            flex: 1;
-        }
-
-        .flyer-info h4 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .flyer-meta {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .flyer-meta i {
-            color: var(--accent);
-            width: 14px;
-            text-align: center;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 2.5rem 1.5rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-        }
-
-        .coming-soon-banner {
-            background: var(--bg-card);
-            border: 2px dashed var(--accent);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
-
-        .coming-soon-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: var(--accent);
-            color: #ffffff !important;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 0.3rem 0.75rem;
-            border-radius: 999px;
-            width: fit-content;
-        }
-
-        .maintenance-banner {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), var(--bg-card));
-            border: 2px solid var(--warn);
-            border-radius: 10px;
-            padding: 2.25rem 1.5rem;
-            margin-bottom: 1.5rem;
-            text-align: center;
-            box-shadow: var(--shadow);
-        }
-
-        .maintenance-banner .maint-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: var(--warn);
-            color: #0f172a;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            margin-bottom: 0.75rem;
-            text-transform: uppercase;
-        }
-
-        .maintenance-banner h3 {
-            color: var(--text-main);
-            font-size: 1.35rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-        }
-
-        .maintenance-banner p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            white-space: pre-line;
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        .admin-visibility-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            margin-bottom: 10px;
-        }
-
-        .pending-badge {
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 0.35rem 0.7rem;
-            border-radius: 999px;
-            background: rgba(245, 158, 11, 0.18);
-            color: #fbbf24;
-            border: 1px solid #f59e0b;
-        }
-
-        .pending-badge.saved {
-            background: rgba(22, 163, 74, 0.18);
-            color: #4ade80;
-            border-color: #16a34a;
-        }
-
-        .visibility-row {
-            display: flex;
-            flex-direction: column;
-            gap: 0.55rem;
-            padding: 0.75rem 0.9rem;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid #333;
-            border-radius: 6px;
-        }
-
-        .visibility-row-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        .visibility-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.9rem;
-            font-size: 0.8rem;
-            color: #ddd;
-        }
-
-        .visibility-controls label {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            cursor: pointer;
-        }
-
-        .maintenance-msg-input {
-            width: 100%;
-            padding: 0.45rem 0.65rem;
-            border-radius: 6px;
-            border: 1px solid #444;
-            background: #111;
-            color: #f8fafc;
-            font-size: 0.8rem;
-            outline: none;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.75);
-            z-index: 1000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            width: 100%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 1.5rem;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
-        }
-
-        .form-group { margin-bottom: 1rem; }
-        .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 1.5rem; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+        .form-group { margin-bottom: 0.85rem; }
+        .form-group label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem; }
         .form-control { width: 100%; padding: 0.6rem 0.75rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-main); font-size: 0.85rem; }
-        .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; border-top: 1px solid var(--border-color); padding-top: 1rem; }
         .btn-secondary { background: none; border: 1px solid var(--border-color); color: var(--text-main); padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
         .admin-nav { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; flex-wrap: wrap; }
         .tab-btn { background: none; border: none; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 0.4rem 0.8rem; border-radius: 4px; }
@@ -835,6 +458,7 @@
                 </button>
             </div>
 
+            <!-- 1. CARTELERA POR DÍA -->
             <div id="listModeContainer">
                 <div class="controls-section">
                     <div class="days-pills" id="daysPillsContainer"></div>
@@ -852,6 +476,7 @@
                 <div class="editorial-feed" id="milongasGrid"></div>
             </div>
 
+            <!-- 2. GALERÍA DE FLYERS -->
             <div id="flyersModeContainer" style="display: none;">
                 <div class="search-bar">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -860,6 +485,7 @@
                 <div class="flyers-grid" id="flyersGrid"></div>
             </div>
 
+            <!-- 3. SERVICIOS / TIENDA -->
             <div id="storeModeContainer" style="display: none;">
                 <div class="coming-soon-banner">
                     <span class="coming-soon-badge"><i class="fa-solid fa-clock"></i> PRÓXIMAMENTE</span>
@@ -874,21 +500,94 @@
                 <div class="store-grid" id="storeGrid"></div>
             </div>
 
+            <!-- 4. SÚPER ENTRADAS / ABONOS -->
             <div id="passesModeContainer" style="display: none;">
-                <div class="milonga-card">
-                    <h3>Generador de Súper Entradas y Abonos</h3>
-                    <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.4rem;">Seleccioná tus milongas o abonos mensuales desde la cartelera activa.</p>
+                <div class="passes-layout">
+                    <div class="panel-card">
+                        <h3 style="font-size:1.05rem; font-weight:700;">Armá tu Súper Entrada o Abono</h3>
+                        <p style="color:var(--text-muted); font-size:0.84rem; margin-top:0.25rem;">Elegí un plan y marcá las milongas que te interesan para generar tu solicitud.</p>
+
+                        <div class="pass-plans" id="passPlansContainer"></div>
+
+                        <div style="margin-top:1.15rem;">
+                            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:0.35rem;">Milongas incluidas / seleccionadas:</div>
+                            <div class="milonga-check-list" id="passMilongasChecklist"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3 style="font-size:1.05rem; font-weight:700;">Resumen del Pase</h3>
+                        <div class="form-group" style="margin-top:0.85rem;">
+                            <label>Nombre completo</label>
+                            <input type="text" id="passBuyerName" class="form-control" placeholder="Ej: Lucía Fernández" oninput="renderPassSummary()">
+                        </div>
+                        <div class="form-group">
+                            <label>Cantidad de pases</label>
+                            <input type="number" id="passQty" class="form-control" min="1" max="20" value="1" oninput="renderPassSummary()">
+                        </div>
+                        <div class="pass-summary-box" id="passSummaryBox"></div>
+                        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;">
+                            <button type="button" class="btn-primary" onclick="generatePassCode()"><i class="fa-solid fa-qrcode"></i> Generar código</button>
+                            <a id="passWhatsappBtn" href="#" target="_blank" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Reservar por WhatsApp</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
+            <!-- 5. USUARIOS / COMUNIDAD MILONGUERA -->
             <div id="communityModeContainer" style="display: none;">
-                <div class="milonga-card">
-                    <h3>Comunidad Milonguera</h3>
-                    <div id="milonguerosPublicList" style="margin-top:0.75rem;"></div>
+                <div class="community-grid">
+                    <div class="panel-card">
+                        <h3 style="font-size:1.05rem; font-weight:700; margin-bottom:0.25rem;">Sumate a la Comunidad</h3>
+                        <p style="color:var(--text-muted); font-size:0.82rem; margin-bottom:0.9rem;">Creá tu perfil milonguero para conectar con bailarines, DJs y organizadores.</p>
+                        <form onsubmit="handleCommunityRegister(event)">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Nombre *</label>
+                                    <input type="text" id="commNombre" class="form-control" required placeholder="Carlos">
+                                </div>
+                                <div class="form-group">
+                                    <label>Apellido *</label>
+                                    <input type="text" id="commApellido" class="form-control" required placeholder="Gómez">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Rol</label>
+                                    <select id="commRol" class="form-control">
+                                        <option value="Bailarín/a/e">Bailarín/a/e</option>
+                                        <option value="Organizador/a">Organizador/a</option>
+                                        <option value="DJ / Musicalizador">DJ / Musicalizador</option>
+                                        <option value="Docente">Docente</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Barrio / Zona</label>
+                                    <input type="text" id="commBarrio" class="form-control" placeholder="Villa Urquiza / Almagro">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp o Instagram (opcional)</label>
+                                <input type="text" id="commContacto" class="form-control" placeholder="@milonguero_ba">
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+                                <i class="fa-solid fa-user-plus"></i> Guardar perfil milonguero
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="panel-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                            <h3 style="font-size:1.05rem; font-weight:700;">Perfiles activos (<span id="commCount">0</span>)</h3>
+                            <input type="text" id="commSearch" class="form-control" style="max-width:260px;" placeholder="Filtrar por nombre, rol o barrio..." oninput="renderMilonguerosPublicList()">
+                        </div>
+                        <div class="member-cards" id="milonguerosPublicList"></div>
+                    </div>
                 </div>
             </div>
         </div>
 
+        <!-- PANEL ADMIN -->
         <div id="dashboardView" style="display: none;">
             <div class="admin-nav">
                 <button class="tab-btn active" id="tabMilongas" onclick="switchAdminTab('milongas')">Mis Milongas</button>
@@ -1027,7 +726,675 @@
         const MAINTENANCE_STORAGE_KEY = 'tango_section_maintenance';
         const MAINTENANCE_MSG_STORAGE_KEY = 'tango_section_maintenance_messages';
 
+        const PASS_PLANS = [
+            { id: 'pack4', name: 'Pack 4 Milongas', price: 32000, desc: 'Válido 30 días en salones adheridos' },
+            { id: 'pack8', name: 'Pack 8 Milongas', price: 58000, desc: 'Ideal para bailar toda la semana' },
+            { id: 'mensual', name: 'Abono Mensual CABA', price: 95000, desc: 'Acceso preferencial + beneficios' }
+        ];
+
         const SECTION_DOM_MAP = {
             cartelera_dia: { containerId: 'listModeContainer', btnId: 'btnModeList', label: 'CARTELERA POR DÍA' },
             galeria_flyers: { containerId: 'flyersModeContainer', btnId: 'btnModeFlyers', label: 'GALERÍA DE FLYERS' },
-            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TI
+            servicios_tienda: { containerId: 'storeModeContainer', btnId: 'btnModeStore', label: 'SERVICIOS / TIENDA' },
+            super_entradas: { containerId: 'passesModeContainer', btnId: 'btnModePasses', label: 'SÚPER ENTRADAS / ABONOS' },
+            usuarios_milongueros: { containerId: 'communityModeContainer', btnId: 'btnModeCommunity', label: 'USUARIOS MILONGUEROS' }
+        };
+
+        window.milongas = [];
+        window.storeItems = JSON.parse(localStorage.getItem('tango_store_items')) || [];
+        window.milongueros = JSON.parse(localStorage.getItem('tango_milongueros_users')) || [];
+        window.users = [
+            { username: 'admin', pass: 'admin2026', role: 'admin' },
+            { username: 'malena', pass: 'tango2026', role: 'organizer' }
+        ];
+        window.currentUser = JSON.parse(localStorage.getItem('tango_current_user')) || null;
+        window.daysList = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+        window.activeDay = window.daysList[new Date().getDay()] || 'Viernes';
+        window.orderedDaysList = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+        window.activeFilter = 'todos';
+
+        let selectedPassPlanId = 'pack4';
+        let selectedPassMilongaIds = new Set();
+        let lastGeneratedPassCode = 'PASE-2026-BA';
+
+        function escapeHtml(v) {
+            return String(v || '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+        }
+
+        function formatARS(num) {
+            return '$' + Number(num || 0).toLocaleString('es-AR');
+        }
+
+        function extractStartHour(m) {
+            const text = `${m.milonga || ''} ${m.horario || ''}`;
+            const match = text.match(/\b([01]?\d|2[0-3])[:.]?([0-5]\d)?\b/);
+            if (!match) return { label: 'A conf.', hour: 21 };
+            const h = parseInt(match[1], 10);
+            const min = match[2] || '00';
+            return { label: `${String(h).padStart(2, '0')}:${min}`, hour: h };
+        }
+
+        function getTimeSlot(hour) {
+            if (hour >= 14 && hour < 21) return 'Tarde / Práctica';
+            if (hour >= 21 || hour < 2) return 'Noche';
+            return 'Trasnoche';
+        }
+
+        function getFlyerImageSrc(m) {
+            if (!m || typeof m !== 'object') return FALLBACK_FLYER_SVG;
+            const candidates = [
+                m.flyer_url, m.flyerUrl, m.flyer,
+                m.imagen_url, m.imagenUrl, m.imagen,
+                m.image_url, m.imageUrl, m.image,
+                m.foto, m.foto_url, m.banner_url
+            ];
+            const raw = candidates.find(v => typeof v === 'string' && v.trim().length > 0);
+            if (!raw) return FALLBACK_FLYER_SVG;
+            const trimmed = raw.trim();
+            if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('data:image/') || trimmed.startsWith('blob:')) {
+                return trimmed;
+            }
+            if (/^[A-Za-z0-9+/=]{120,}$/.test(trimmed)) {
+                return 'data:image/jpeg;base64,' + trimmed;
+            }
+            return trimmed;
+        }
+
+        function handleImgFallback(imgEl) {
+            if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+            imgEl.dataset.fallbackApplied = '1';
+            imgEl.src = FALLBACK_FLYER_SVG;
+        }
+
+        function markPendingChanges(isPending) {
+            const badge = document.getElementById('configStatusBadge');
+            if (!badge) return;
+            badge.textContent = isPending ? 'Cambios sin confirmar' : 'Confirmado y guardado';
+            badge.classList.toggle('saved', !isPending);
+        }
+
+        function getSectionVisibilityMap() {
+            const defaults = { cartelera_dia: true, galeria_flyers: true, servicios_tienda: true, super_entradas: true, usuarios_milongueros: true };
+            try { return { ...defaults, ...JSON.parse(localStorage.getItem(VISIBILITY_STORAGE_KEY) || '{}') }; } catch (_) { return defaults; }
+        }
+
+        function getSectionMaintenanceMap() {
+            const defaults = { cartelera_dia: false, galeria_flyers: false, servicios_tienda: false, super_entradas: false, usuarios_milongueros: false };
+            try { return { ...defaults, ...JSON.parse(localStorage.getItem(MAINTENANCE_STORAGE_KEY) || '{}') }; } catch (_) { return defaults; }
+        }
+
+        function getSectionMaintenanceMessages() {
+            const defaults = {
+                cartelera_dia: '# SECCIÓN EN MANTENIMIENTO',
+                galeria_flyers: '# SECCIÓN EN MANTENIMIENTO',
+                servicios_tienda: '# SECCIÓN EN MANTENIMIENTO',
+                super_entradas: '# SECCIÓN EN MANTENIMIENTO',
+                usuarios_milongueros: '# SECCIÓN EN MANTENIMIENTO'
+            };
+            try { return { ...defaults, ...JSON.parse(localStorage.getItem(MAINTENANCE_MSG_STORAGE_KEY) || '{}') }; } catch (_) { return defaults; }
+        }
+
+        function syncAdminVisibilityInputs() {
+            const visMap = getSectionVisibilityMap();
+            const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
+
+            Object.keys(SECTION_DOM_MAP).forEach(key => {
+                const visEl = document.querySelector(`.section-toggle[data-section-id="${key}"]`);
+                const maintEl = document.querySelector(`.section-maintenance-toggle[data-section-id="${key}"]`);
+                const msgEl = document.querySelector(`.maintenance-msg-input[data-section-id="${key}"]`);
+                if (visEl) visEl.checked = visMap[key] !== false;
+                if (maintEl) maintEl.checked = maintMap[key] === true || visMap[key] === false;
+                if (msgEl) msgEl.value = msgMap[key] || '# SECCIÓN EN MANTENIMIENTO';
+            });
+        }
+
+        function formatMaintenanceMessage(rawMsg, fallbackLabel) {
+            const clean = (rawMsg || '').trim();
+            if (!clean) return { heading: '# SECCIÓN EN MANTENIMIENTO', body: `${fallbackLabel} en actualización.` };
+            const lines = clean.split('\n');
+            const first = lines[0].replace(/^#+\s*/, '').trim() || 'SECCIÓN EN MANTENIMIENTO';
+            const rest = lines.slice(1).join('\n').trim();
+            return { heading: `# ${first.toUpperCase()}`, body: rest || `${fallbackLabel} en actualización.` };
+        }
+
+        function applySectionStatesToPublic() {
+            const visMap = getSectionVisibilityMap();
+            const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
+
+            Object.entries(SECTION_DOM_MAP).forEach(([key, cfg]) => {
+                const isOff = visMap[key] === false;
+                const isMaint = maintMap[key] === true || isOff;
+
+                const btn = document.getElementById(cfg.btnId);
+                const pill = document.getElementById(`pillMaint_${key}`);
+                if (btn) btn.classList.toggle('in-maintenance', isMaint);
+                if (pill) pill.style.display = isMaint ? 'inline-block' : 'none';
+
+                const container = document.getElementById(cfg.containerId);
+                if (!container) return;
+
+                let banner = container.querySelector('.maintenance-banner');
+                if (isMaint) {
+                    const fmt = formatMaintenanceMessage(msgMap[key], cfg.label);
+                    if (!banner) {
+                        banner = document.createElement('div');
+                        banner.className = 'maintenance-banner';
+                        container.prepend(banner);
+                    }
+                    banner.innerHTML = `
+                        <div class="maint-tag"><i class="fa-solid fa-triangle-exclamation"></i> ${isOff && maintMap[key] !== true ? 'Sección apagada' : 'En mantenimiento'}</div>
+                        <h3>${fmt.heading}</h3>
+                        <p>${fmt.body}</p>
+                    `;
+                } else if (banner) {
+                    banner.remove();
+                }
+
+                Array.from(container.children).forEach(child => {
+                    if (child === banner) return;
+                    child.style.display = isMaint ? 'none' : '';
+                });
+            });
+        }
+
+        async function confirmSectionChanges() {
+            const visMap = getSectionVisibilityMap();
+            const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
+
+            const rows = Object.keys(SECTION_DOM_MAP).map(sectionId => {
+                const visChecked = document.querySelector(`.section-toggle[data-section-id="${sectionId}"]`)?.checked ?? true;
+                const maintChecked = document.querySelector(`.section-maintenance-toggle[data-section-id="${sectionId}"]`)?.checked ?? false;
+                const rawMsg = (document.querySelector(`.maintenance-msg-input[data-section-id="${sectionId}"]`)?.value || '').trim();
+
+                visMap[sectionId] = visChecked;
+                maintMap[sectionId] = maintChecked || !visChecked;
+                msgMap[sectionId] = rawMsg || '# SECCIÓN EN MANTENIMIENTO';
+
+                return {
+                    id: sectionId,
+                    visible: visMap[sectionId],
+                    maintenance: maintMap[sectionId],
+                    maintenance_message: msgMap[sectionId],
+                    updated_at: new Date().toISOString()
+                };
+            });
+
+            localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(visMap));
+            localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
+            localStorage.setItem(MAINTENANCE_MSG_STORAGE_KEY, JSON.stringify(msgMap));
+
+            applySectionStatesToPublic();
+            markPendingChanges(false);
+
+            if (window.supabaseClient) {
+                let { error } = await window.supabaseClient.from('app_config').upsert(rows);
+                if (error && /maintenance_message|column/i.test(error.message || '')) {
+                    const fallbackRows = rows.map(({ id, visible, maintenance, updated_at }) => ({ id, visible, maintenance, updated_at }));
+                    const retry = await window.supabaseClient.from('app_config').upsert(fallbackRows);
+                    error = retry.error;
+                }
+                if (error) {
+                    alert('Cambios confirmados en este navegador (Supabase devolvió: ' + error.message + ').');
+                    return;
+                }
+            }
+
+            alert('Cambios confirmados y guardados.');
+        }
+
+        async function loadSectionVisibility() {
+            const visMap = getSectionVisibilityMap();
+            const maintMap = getSectionMaintenanceMap();
+            const msgMap = getSectionMaintenanceMessages();
+
+            try {
+                if (window.supabaseClient) {
+                    const { data, error } = await window.supabaseClient.from('app_config').select('*');
+                    if (!error && Array.isArray(data) && data.length > 0) {
+                        data.forEach(row => {
+                            if (!row || !row.id || !SECTION_DOM_MAP[row.id]) return;
+                            if (typeof row.visible === 'boolean') visMap[row.id] = row.visible;
+                            if (typeof row.maintenance === 'boolean') maintMap[row.id] = row.maintenance;
+                            if (typeof row.maintenance_message === 'string' && row.maintenance_message.trim()) {
+                                msgMap[row.id] = row.maintenance_message;
+                            }
+                        });
+                        localStorage.setItem(VISIBILITY_STORAGE_KEY, JSON.stringify(visMap));
+                        localStorage.setItem(MAINTENANCE_STORAGE_KEY, JSON.stringify(maintMap));
+                        localStorage.setItem(MAINTENANCE_MSG_STORAGE_KEY, JSON.stringify(msgMap));
+                    }
+                }
+            } catch (_) {}
+
+            syncAdminVisibilityInputs();
+            applySectionStatesToPublic();
+            markPendingChanges(false);
+        }
+
+        function setPublicDisplayMode(mode) {
+            const map = {
+                list: ['listModeContainer', 'btnModeList'],
+                flyers: ['flyersModeContainer', 'btnModeFlyers'],
+                store: ['storeModeContainer', 'btnModeStore'],
+                passes: ['passesModeContainer', 'btnModePasses'],
+                community: ['communityModeContainer', 'btnModeCommunity']
+            };
+            Object.values(map).forEach(([divId, btnId]) => {
+                document.getElementById(divId).style.display = 'none';
+                document.getElementById(btnId).classList.remove('active');
+            });
+            const target = map[mode] || map.list;
+            document.getElementById(target[0]).style.display = 'block';
+            document.getElementById(target[1]).classList.add('active');
+            if (mode === 'flyers') renderFlyersGrid();
+            if (mode === 'store') renderStoreItems();
+            if (mode === 'list') renderMilongas();
+            if (mode === 'passes') renderPassesSection();
+            if (mode === 'community') renderMilonguerosPublicList();
+            applySectionStatesToPublic();
+        }
+
+        function toggleTheme() {
+            const next = document.documentElement.className === 'light' ? 'dark' : 'light';
+            document.documentElement.className = next;
+            localStorage.setItem('tango_theme', next);
+            updateThemeIcon(next);
+        }
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        }
+        function openLoginModal() {
+            if (currentUser) { switchView('dashboard'); return; }
+            document.getElementById('loginModal').classList.add('active');
+        }
+        function closeLoginModal() { document.getElementById('loginModal').classList.remove('active'); }
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('loginUser').value.trim();
+            const p = document.getElementById('loginPass').value.trim();
+            const found = users.find(x => x.username === u && x.pass === p);
+            if (!found) { alert('Credenciales inválidas'); return; }
+            currentUser = found;
+            localStorage.setItem('tango_current_user', JSON.stringify(currentUser));
+            closeLoginModal();
+            updateAuthUI();
+            switchView('dashboard');
+        }
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('tango_current_user');
+            updateAuthUI();
+            switchView('public');
+        }
+        function updateAuthUI() {
+            const el = document.getElementById('authBtnText');
+            if (el) el.innerText = currentUser ? `${currentUser.username} (Admin)` : 'Ingresar';
+        }
+        function switchView(view) {
+            const isDash = view === 'dashboard' && currentUser;
+            document.getElementById('publicView').style.display = isDash ? 'none' : 'block';
+            document.getElementById('dashboardView').style.display = isDash ? 'block' : 'none';
+            if (isDash) {
+                syncAdminVisibilityInputs();
+                renderAdminMilongas();
+            } else {
+                renderMilongas();
+                renderFlyersGrid();
+                renderStoreItems();
+                renderPassesSection();
+                renderMilonguerosPublicList();
+                applySectionStatesToPublic();
+            }
+        }
+        function switchAdminTab() { renderAdminMilongas(); }
+        function renderDaysPills() {
+            const c = document.getElementById('daysPillsContainer');
+            if (!c) return;
+            c.innerHTML = orderedDaysList.map(d => `<button class="pill-day ${d === activeDay ? 'active' : ''}" onclick="selectDay('${d}')">${d}</button>`).join('');
+        }
+        function selectDay(d) {
+            activeDay = d;
+            document.getElementById('currentBannerDate').innerText = `CARTELERA DEL DÍA ${d.toUpperCase()} — 2026`;
+            renderDaysPills();
+            renderMilongas();
+        }
+        function setFilter(val, ev) {
+            activeFilter = val;
+            document.querySelectorAll('.pill-filter').forEach(b => b.classList.remove('active'));
+            if (ev && ev.target) ev.target.classList.add('active');
+            renderMilongas();
+        }
+        function toggleEditorialRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) row.classList.toggle('open');
+        }
+
+        function renderMilongas() {
+            const g = document.getElementById('milongasGrid');
+            if (!g) return;
+            const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+            let list = milongas.filter(m => m.dia === activeDay);
+            if (activeFilter === 'A la gorra') list = list.filter(m => m.tipo === 'A la gorra');
+            if (activeFilter === 'Con entrada') list = list.filter(m => m.tipo === 'Con entrada');
+            if (activeFilter === 'orquesta') list = list.filter(m => m.artista && m.artista.trim() !== '');
+            if (q) {
+                list = list.filter(m =>
+                    (m.nombre || '').toLowerCase().includes(q) ||
+                    (m.salon || '').toLowerCase().includes(q) ||
+                    (m.artista || '').toLowerCase().includes(q) ||
+                    (m.milonga || '').toLowerCase().includes(q)
+                );
+            }
+
+            if (!list.length) {
+                g.innerHTML = `<div class="empty-state">No hay milongas para ${escapeHtml(activeDay)} con ese filtro.</div>`;
+                return;
+            }
+
+            const slots = { 'Tarde / Práctica': [], 'Noche': [], 'Trasnoche': [] };
+            list.forEach(m => {
+                const timeInfo = extractStartHour(m);
+                const slot = getTimeSlot(timeInfo.hour);
+                slots[slot].push({ m, timeInfo });
+            });
+
+            g.innerHTML = Object.entries(slots)
+                .filter(([, rows]) => rows.length > 0)
+                .map(([slotName, rows]) => `
+                    <section class="slot-group">
+                        <div class="slot-header">
+                            <span>${escapeHtml(slotName)}</span>
+                            <span class="slot-count">${rows.length}</span>
+                        </div>
+                        ${rows.map(({ m, timeInfo }, idx) => {
+                            const rowId = `row_${slotName.replace(/\W+/g, '')}_${m.id || idx}`;
+                            const mapUrl = m.map_link || m.mapLink || '#';
+                            return `
+                                <article class="editorial-row" id="${rowId}">
+                                    <button type="button" class="editorial-row-main" onclick="toggleEditorialRow('${rowId}')">
+                                        <div class="editorial-time">${escapeHtml(timeInfo.label)}</div>
+                                        <div class="editorial-body">
+                                            <div class="editorial-title">${escapeHtml(m.nombre || 'Milonga')}</div>
+                                            <div class="editorial-sub">${escapeHtml(m.salon || 'Salón a confirmar')}${m.direccion ? ` · ${escapeHtml(m.direccion)}` : ''}</div>
+                                            <div class="editorial-meta">
+                                                ${m.milonga ? `<span class="editorial-tag">${escapeHtml(m.milonga)}</span>` : ''}
+                                                ${m.artista ? `<span class="editorial-tag"><i class="fa-solid fa-music"></i> ${escapeHtml(m.artista)}</span>` : ''}
+                                            </div>
+                                        </div>
+                                        <div class="editorial-side">
+                                            <span class="badge-price">${escapeHtml(m.tipo || 'Entrada')}</span>
+                                            <i class="fa-solid fa-chevron-down editorial-chevron"></i>
+                                        </div>
+                                    </button>
+                                    <div class="editorial-drawer">
+                                        <div><strong>Dirección:</strong> ${escapeHtml(m.direccion || 'No especificada')}</div>
+                                        ${m.organizador ? `<div><strong>Organiza:</strong> ${escapeHtml(m.organizador)}</div>` : ''}
+                                        <div class="drawer-actions">
+                                            ${mapUrl !== '#' ? `<a href="${escapeHtml(mapUrl)}" target="_blank" class="btn-mini"><i class="fa-solid fa-map-location-dot"></i> Abrir mapa</a>` : ''}
+                                            <button type="button" class="btn-mini" onclick="openFlyerDetail('${escapeHtml(m.id)}')"><i class="fa-solid fa-image"></i> Ver flyer</button>
+                                        </div>
+                                    </div>
+                                </article>
+                            `;
+                        }).join('')}
+                    </section>
+                `).join('');
+        }
+
+        function renderFlyersGrid() {
+            const g = document.getElementById('flyersGrid');
+            if (!g) return;
+            const q = (document.getElementById('searchFlyerInput')?.value || '').toLowerCase();
+            const items = milongas.filter(m => !q ||
+                (m.nombre || '').toLowerCase().includes(q) ||
+                (m.dia || '').toLowerCase().includes(q) ||
+                (m.salon || '').toLowerCase().includes(q)
+            );
+
+            g.innerHTML = items.length ? items.map(m => {
+                const imgSrc = getFlyerImageSrc(m);
+                const hasRealFlyer = imgSrc !== FALLBACK_FLYER_SVG;
+                return `
+                    <div class="flyer-card">
+                        <div class="flyer-img-container" onclick="openFlyerDetail('${escapeHtml(m.id)}')">
+                            <span class="flyer-day-badge">${escapeHtml(m.dia || 'Evento')}</span>
+                            <img src="${imgSrc}" alt="${escapeHtml(m.nombre || 'Flyer')}" loading="lazy" onerror="handleImgFallback(this)">
+                        </div>
+                        <div class="flyer-info">
+                            <h4>${escapeHtml(m.nombre || 'Milonga')}</h4>
+                            <div class="flyer-meta"><i class="fa-solid fa-building"></i> <span>${escapeHtml(m.salon || 'Salón a confirmar')}</span></div>
+                            <div class="flyer-meta"><i class="fa-solid fa-clock"></i> <span>${escapeHtml(m.milonga || 'Horario a confirmar')}</span></div>
+                            ${!hasRealFlyer ? `<div class="flyer-meta" style="color:var(--warn);"><i class="fa-solid fa-circle-info"></i> <span>Sin flyer en Supabase</span></div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('') : `<div class="empty-state">No hay flyers cargados todavía.</div>`;
+        }
+
+        function openFlyerDetail(id) {
+            const m = milongas.find(x => String(x.id) === String(id));
+            if (!m) return;
+            const imgSrc = getFlyerImageSrc(m);
+            document.getElementById('modalFlyerTitle').innerText = `${m.nombre || 'Flyer'} (${m.dia || ''})`;
+            document.getElementById('modalFlyerBody').innerHTML = `
+                <div style="text-align:center; margin-bottom:1rem;">
+                    <img src="${imgSrc}" onerror="handleImgFallback(this)" style="max-width:100%; max-height:440px; border-radius:6px; border:1px solid var(--border-color);">
+                </div>
+                <div class="editorial-meta">
+                    <span class="editorial-tag"><i class="fa-solid fa-building"></i> ${escapeHtml(m.salon || '—')}</span>
+                    <span class="editorial-tag"><i class="fa-solid fa-clock"></i> ${escapeHtml(m.milonga || '—')}</span>
+                    <span class="editorial-tag"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(m.direccion || '—')}</span>
+                </div>
+            `;
+            document.getElementById('flyerDetailModal').classList.add('active');
+        }
+        function closeFlyerModal() { document.getElementById('flyerDetailModal').classList.remove('active'); }
+
+        function renderStoreItems() {
+            const g = document.getElementById('storeGrid');
+            if (!g) return;
+            g.innerHTML = storeItems.length ? storeItems.map(s => `
+                <div class="store-card">
+                    ${s.imagen_url ? `<div class="store-img-container"><img src="${s.imagen_url}" alt="${escapeHtml(s.titulo || 'Servicio')}" onerror="handleImgFallback(this)"></div>` : ''}
+                    <div class="flyer-info">
+                        <h4>${escapeHtml(s.titulo || 'Servicio')}</h4>
+                        <div class="flyer-meta"><span>${escapeHtml(s.precio || '')}</span></div>
+                    </div>
+                </div>
+            `).join('') : `<div class="empty-state">Próximamente.</div>`;
+        }
+
+        /* === SÚPER ENTRADAS / ABONOS === */
+        function renderPassesSection() {
+            const plansEl = document.getElementById('passPlansContainer');
+            const listEl = document.getElementById('passMilongasChecklist');
+            if (!plansEl || !listEl) return;
+
+            plansEl.innerHTML = PASS_PLANS.map(p => `
+                <div class="pass-plan ${p.id === selectedPassPlanId ? 'selected' : ''}" onclick="selectPassPlan('${p.id}')">
+                    <div style="font-weight:700; font-size:0.9rem;">${escapeHtml(p.name)}</div>
+                    <div class="pass-plan-price">${formatARS(p.price)}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">${escapeHtml(p.desc)}</div>
+                </div>
+            `).join('');
+
+            const uniqueMilongas = milongas.slice(0, 24);
+            listEl.innerHTML = uniqueMilongas.length ? uniqueMilongas.map((m, i) => {
+                const key = String(m.id ?? `${m.nombre}_${i}`);
+                const checked = selectedPassMilongaIds.has(key);
+                return `
+                    <label class="milonga-check-item">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePassMilonga('${escapeHtml(key)}')">
+                        <span><strong>${escapeHtml(m.nombre || 'Milonga')}</strong> <small style="color:var(--text-muted);">(${escapeHtml(m.dia || '')})</small></span>
+                    </label>
+                `;
+            }).join('') : `<div style="color:var(--text-muted); font-size:0.82rem;">Cargando milongas desde Supabase...</div>`;
+
+            renderPassSummary();
+        }
+
+        function selectPassPlan(planId) {
+            selectedPassPlanId = planId;
+            renderPassesSection();
+        }
+
+        function togglePassMilonga(key) {
+            if (selectedPassMilongaIds.has(key)) selectedPassMilongaIds.delete(key);
+            else selectedPassMilongaIds.add(key);
+            renderPassSummary();
+        }
+
+        function generatePassCode() {
+            const rnd = Math.floor(1000 + Math.random() * 9000);
+            lastGeneratedPassCode = `PASE-${new Date().getFullYear()}-${rnd}`;
+            renderPassSummary();
+        }
+
+        function renderPassSummary() {
+            const box = document.getElementById('passSummaryBox');
+            const waBtn = document.getElementById('passWhatsappBtn');
+            if (!box || !waBtn) return;
+
+            const plan = PASS_PLANS.find(p => p.id === selectedPassPlanId) || PASS_PLANS[0];
+            const buyer = (document.getElementById('passBuyerName')?.value || '').trim() || 'Milonguero/a';
+            const qty = Math.max(1, parseInt(document.getElementById('passQty')?.value || '1', 10));
+            const total = plan.price * qty;
+
+            box.innerHTML = `
+                <div style="font-size:0.75rem; font-weight:700; color:var(--accent);">CÓDIGO: ${escapeHtml(lastGeneratedPassCode)}</div>
+                <div style="font-weight:700; margin-top:0.25rem;">${escapeHtml(plan.name)} × ${qty}</div>
+                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.2rem;">Titular: ${escapeHtml(buyer)}</div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Milongas marcadas: ${selectedPassMilongaIds.size}</div>
+                <div style="font-size:1.1rem; font-weight:700; color:var(--text-main); margin-top:0.45rem;">Total estimado: ${formatARS(total)}</div>
+            `;
+
+            const msg = `Hola! Quiero consultar por ${qty}x ${plan.name} (${formatARS(total)}). Código: ${lastGeneratedPassCode}. Titular: ${buyer}. Milongas marcadas: ${selectedPassMilongaIds.size}.`;
+            waBtn.href = `https://wa.me/5491124082960?text=${encodeURIComponent(msg)}`;
+        }
+
+        /* === COMUNIDAD MILONGUERA === */
+        async function handleCommunityRegister(e) {
+            e.preventDefault();
+            const profile = {
+                id: 'm_' + Date.now(),
+                nombre: document.getElementById('commNombre').value.trim(),
+                apellido: document.getElementById('commApellido').value.trim(),
+                rol: document.getElementById('commRol').value,
+                barrio: document.getElementById('commBarrio').value.trim() || 'CABA',
+                contacto: document.getElementById('commContacto').value.trim()
+            };
+            if (!profile.nombre || !profile.apellido) return;
+
+            milongueros.unshift(profile);
+            localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
+
+            if (window.supabaseClient) {
+                try {
+                    await window.supabaseClient.from('milongueros').insert([{
+                        nombre: profile.nombre,
+                        apellido: profile.apellido,
+                        rol: profile.rol,
+                        barrio: profile.barrio,
+                        contacto: profile.contacto
+                    }]);
+                } catch (_) {}
+            }
+
+            e.target.reset();
+            renderMilonguerosPublicList();
+            alert('Perfil guardado en la comunidad milonguera.');
+        }
+
+        function removeCommunityMember(id) {
+            milongueros = milongueros.filter(p => String(p.id) !== String(id));
+            localStorage.setItem('tango_milongueros_users', JSON.stringify(milongueros));
+            renderMilonguerosPublicList();
+        }
+
+        function renderMilonguerosPublicList() {
+            const el = document.getElementById('milonguerosPublicList');
+            const countEl = document.getElementById('commCount');
+            if (!el) return;
+            const q = (document.getElementById('commSearch')?.value || '').toLowerCase();
+            const list = milongueros.filter(p => !q ||
+                (p.nombre || '').toLowerCase().includes(q) ||
+                (p.apellido || '').toLowerCase().includes(q) ||
+                (p.rol || '').toLowerCase().includes(q) ||
+                (p.barrio || '').toLowerCase().includes(q)
+            );
+            if (countEl) countEl.textContent = String(list.length);
+
+            el.innerHTML = list.length ? list.map(p => `
+                <div class="member-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                        <strong>${escapeHtml(p.nombre)} ${escapeHtml(p.apellido)}</strong>
+                        <button type="button" class="btn-action-sm" onclick="removeCommunityMember('${escapeHtml(p.id)}')" title="Quitar"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    <span class="badge-price" style="width:fit-content;">${escapeHtml(p.rol || 'Milonguero/a/e')}</span>
+                    <div style="font-size:0.78rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(p.barrio || 'CABA')}</div>
+                    ${p.contacto ? `<div style="font-size:0.78rem; color:var(--accent);">${escapeHtml(p.contacto)}</div>` : ''}
+                </div>
+            `).join('') : `<p style="color:var(--text-muted); font-size:0.85rem;">Sin perfiles aún. ¡Sumate con el formulario!</p>`;
+        }
+
+        function renderAdminMilongas() {
+            const g = document.getElementById('adminMilongasGrid');
+            if (g) g.innerHTML = milongas.length ? milongas.map(m => `<div class="milonga-card"><h3>${escapeHtml(m.nombre)} (${escapeHtml(m.dia)})</h3></div>`).join('') : `<div class="empty-state">Sin milongas.</div>`;
+        }
+
+        document.querySelectorAll('.section-toggle, .section-maintenance-toggle, .maintenance-msg-input').forEach(el => {
+            el.addEventListener('change', () => markPendingChanges(true));
+            el.addEventListener('input', () => markPendingChanges(true));
+        });
+    </script>
+
+    <script type="module">
+        const SUPABASE_URL = "https://ccamfdmhzlbekzuzunpn.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_i7y7fxAdSLk9SVGvwR61WA_sC9GSkXp";
+        window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function initSupabaseData() {
+            try {
+                const { data: mData } = await window.supabaseClient.from('milongas').select('*');
+                if (Array.isArray(mData) && mData.length > 0) window.milongas = mData;
+
+                const { data: sData } = await window.supabaseClient.from('ventas').select('*');
+                if (Array.isArray(sData) && sData.length > 0) {
+                    window.storeItems = sData;
+                    localStorage.setItem('tango_store_items', JSON.stringify(sData));
+                }
+
+                const { data: mlData } = await window.supabaseClient.from('milongueros').select('*');
+                if (Array.isArray(mlData) && mlData.length > 0) {
+                    window.milongueros = mlData;
+                    localStorage.setItem('tango_milongueros_users', JSON.stringify(mlData));
+                }
+            } catch (_) {}
+
+            const savedTheme = localStorage.getItem('tango_theme') || 'light';
+            document.documentElement.className = savedTheme;
+            updateThemeIcon(savedTheme);
+
+            document.getElementById('currentBannerDate').innerText = `CARTELERA DEL DÍA ${window.activeDay.toUpperCase()} — 2026`;
+            renderDaysPills();
+            renderMilongas();
+            renderFlyersGrid();
+            renderStoreItems();
+            renderPassesSection();
+            renderMilonguerosPublicList();
+            await loadSectionVisibility();
+            updateAuthUI();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSupabaseData);
+        } else {
+            initSupabaseData();
+        }
+    </script>
+</body>
+</html>
